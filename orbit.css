@@ -14,6 +14,7 @@
   top: 24%;
   overflow: visible;
   pointer-events: none;
+  transition: transform .22s ease-out;
 }
 .orbit .satellite,
 .orbit .ring,

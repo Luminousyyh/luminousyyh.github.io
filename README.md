@@ -7,8 +7,9 @@ My bilingual homepage brings together my open-source work and my [Hexagon prepri
 ### How the homepage works
 
 - Four parallel text streams sample short introductions from a small set of hand-written alternatives. Click any decoded token to inspect its simulated probability. Reward is the fraction of two target terms that occur in each text.
-- The little planet blinks and follows the pointer. Click the illustration or press Enter or Space to cycle through five greetings. The winter tree is drawn on a character grid in `winter.js`. The page respects the browser’s reduced-motion setting.
-- Click the line from John Donne under the heading to replay the handwriting. The curves in `lettering.js` are drawn for this line, with a varying pen width inspired by [Charles Babbage’s handwriting](https://www.historyforsale.com/charles-babbage-autograph-note-signed-5-23/dc350482). The wording and punctuation follow my preferred rendering.
+- The little planet blinks and follows the pointer. Hover for a wink, click or use Enter or Space to cycle through five greetings, and tap three times quickly for a shower of stars. The winter tree is drawn on a character grid in `winter.js`.
+- Handwriting and token playback loop while visible. Use Pause to stop the automatic motion. The page respects the browser’s reduced-motion setting.
+- Click the line from John Donne under the heading to replay the handwriting, or drag across it to control the pen. The curves in `lettering.js` are drawn for this line, with a varying pen width inspired by [Charles Babbage’s handwriting](https://www.historyforsale.com/charles-babbage-autograph-note-signed-5-23/dc350482).
 - The triangle on the research page illustrates the shifts in the paper. It does not test prime counts.
 - Notes can be moved with a pointer or the keyboard. The selected language, theme and note positions stay in local storage. There is no analytics service or model API.
 

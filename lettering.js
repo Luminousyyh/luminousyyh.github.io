@@ -65,7 +65,8 @@
       const end = Math.max(1, Math.round(progress * count) + 1);
       line.setAttribute('d','M' + front.slice(0,end).join(' ') + ' ' + back.slice(-end).join(' ') + 'Z');
     }
-    return { line, paint, duration: Math.max(62, length * 1.22), pause };
+    const left = Math.min(...pts.map(p => p.x)), right = Math.max(...pts.map(p => p.x));
+    return { line, paint, left, right, duration: Math.max(62, length * 1.22), pause };
   }
   const ending = document.createElementNS(ns, 'g');
   const pen = strokes.map(trace);
@@ -82,35 +83,117 @@
   text.classList.add('visually-hidden');
   svg.removeAttribute('hidden');
   function localize() {
-    button.title = document.documentElement.lang === 'zh-CN' ? '重播手写动画' : 'Replay handwriting';
+    button.title = document.documentElement.lang === 'zh-CN'
+      ? '点击重写，左右拖动控制笔迹' : 'Click to replay or drag to control the pen';
   }
   localize();
   document.querySelector('#lang').addEventListener('click',localize);
-  let frame;
-  function write() {
+
+  const readTime = 4700, fadeTime = 550;
+  let duration = 0;
+  for (const s of pen) {
+    s.start = duration;
+    duration += s.duration + s.pause;
+  }
+  let frame, timer, pointer, inView = true, dragged = false;
+  function renderAt(ms) {
+    for (const stroke of pen) {
+      const t = ms >= duration ? 1 : Math.max(0, Math.min(1, (ms - stroke.start)/stroke.duration));
+      if (t === stroke.progress) continue;
+      stroke.progress = t;
+      if (t === 0) stroke.line.removeAttribute('d');
+      else stroke.paint(t - .033 * Math.sin(2 * Math.PI * t));
+    }
+  }
+  function stop() {
     cancelAnimationFrame(frame);
-    if (reduced.matches) {
-      pen.forEach(s => s.paint(1));
+    clearTimeout(timer);
+    button.classList.remove('fading');
+  }
+  function autoplay() {
+    return inView && !document.hidden && !reduced.matches &&
+      !document.documentElement.classList.contains('paused');
+  }
+  function write(from = 0, manual = false) {
+    stop();
+    if (reduced.matches || (!manual && !autoplay())) {
+      renderAt(duration);
       return;
     }
-    pen.forEach(s => s.line.removeAttribute('d'));
-    let start = performance.now() + 90;
-    let current = 0;
+    const start = performance.now() - from;
     function draw(now) {
-      while (current < pen.length) {
-        const stroke = pen[current];
-        const t = Math.min(1, (now - start)/stroke.duration);
-        if (t <= 0) break;
-        stroke.paint(t - .033 * Math.sin(2 * Math.PI * t));
-        if (t < 1) break;
-        current++;
-        start += stroke.duration + stroke.pause;
+      const elapsed = now - start;
+      renderAt(elapsed);
+      if (elapsed < duration) frame = requestAnimationFrame(draw);
+      else if (autoplay()) {
+        timer = setTimeout(() => {
+          button.classList.add('fading');
+          timer = setTimeout(() => write(), fadeTime);
+        }, readTime);
       }
-      if (current < pen.length) frame = requestAnimationFrame(draw);
     }
     frame = requestAnimationFrame(draw);
   }
-  button.addEventListener('click', write);
-  reduced.addEventListener('change', write);
+  function sync() {
+    if (!pointer) write();
+  }
+  document.addEventListener('motionchange', sync);
+  document.addEventListener('visibilitychange', sync);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting === inView) return;
+      inView = entry.isIntersecting;
+      sync();
+    }).observe(button);
+  }
+
+  // A tap replays the phrase. A horizontal drag moves the pen both ways.
+  // Match the pointer to each stroke’s span, including the tablet line break.
+  function seek(event) {
+    const box = svg.getBoundingClientRect();
+    const second = narrow.matches && event.clientY > box.top + box.height * .53;
+    const x = (event.clientX - box.left) / box.width * svg.viewBox.baseVal.width + (second ? 380 : 0);
+    const range = narrow.matches ? (second ? [9,pen.length] : [0,9]) : [0,pen.length];
+    let value = pen[range[0]].start;
+    for (let i = range[0]; i < range[1]; i++) {
+      const stroke = pen[i];
+      if (x < stroke.left) break;
+      if (x >= stroke.right) value = stroke.start + stroke.duration;
+      else {
+        const progress = (x - stroke.left)/(stroke.right - stroke.left);
+        value = stroke.start + stroke.duration * progress;
+        break;
+      }
+    }
+    pointer.ms = value;
+    renderAt(value);
+  }
+  button.addEventListener('pointerdown', event => {
+    if (event.button !== 0 || !event.isPrimary || reduced.matches) return;
+    pointer = { x: event.clientX, id: event.pointerId };
+    dragged = false;
+    button.setPointerCapture(event.pointerId);
+  });
+  button.addEventListener('pointermove', event => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    if (!dragged && Math.abs(event.clientX - pointer.x) < 6) return;
+    if (!dragged) {
+      dragged = true;
+      stop();
+      button.classList.add('scrubbing');
+    }
+    seek(event);
+  });
+  button.addEventListener('lostpointercapture', event => {
+    if (!pointer || pointer.id !== event.pointerId) return;
+    const ms = pointer.ms;
+    pointer = null;
+    button.classList.remove('scrubbing');
+    if (dragged) write(ms, true);
+  });
+  button.addEventListener('click', event => {
+    if (!dragged || !event.detail) write(0, true);
+    dragged = false;
+  });
   write();
 })();

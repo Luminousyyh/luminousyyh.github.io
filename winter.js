@@ -1,7 +1,7 @@
 // An original winter pine on a character grid.
 (()=>{
 const scene=document.querySelector('#scene'), canvas=scene.querySelector('canvas'),ctx=canvas.getContext('2d');
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let winter=false,burst=-100,visible=true,t=0,frameId=0;
 const mask=document.createElement('canvas');mask.width=600;mask.height=336;
 const brush=mask.getContext('2d',{willReadFrequently:true});
@@ -73,6 +73,10 @@ function restart(){
  if(!calm&&visible)frameId=requestAnimationFrame(frame)
 }
 window.drawScene=dark=>{winter=dark;burst=-100;restart()};
+document.addEventListener('motionchange',()=>{
+ calm=document.documentElement.classList.contains('paused');
+ restart();
+});
 scene.addEventListener('click',()=>{
  if(!winter)return;
  burst=t;if(calm){t+=.48;render();setTimeout(()=>{t+=2;render()},800)}

@@ -4,7 +4,8 @@ const store={
  get(k){try{return localStorage.getItem('yyh.'+k)}catch{return null}},
  set(k,v){try{localStorage.setItem('yyh.'+k,v)}catch{}}
 };
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let reduce=motionPreference.matches;
 const root=document.documentElement;
 let zh=store.get('lang')==='zh', winter=store.get('season')==='winter';
 const lang=(en,cn)=>zh?cn:en;
@@ -75,7 +76,7 @@ function drawTokens(i,entry){
  return {parts,hits,entry,end:end<0?Math.max(0,lastWord):end,score:hits.filter(h=>entry.toLowerCase().includes(h.toLowerCase())).length/2}
 }
 function buildRuns(animate){
- clearInterval(timer);inspecting=null;
+ clearTimeout(timer);inspecting=null;
  $('#stories').replaceChildren();$('#scores').replaceChildren();$('#plots').replaceChildren();
  runs=lanes.map((row,i)=>{
   const letter='ABCD'[i], name=row[0][+zh], message=row[2][choices[i]][+zh];
@@ -126,13 +127,35 @@ function render(){
  $('#traceLabel').textContent=inspecting?('ABCD'[inspecting.i]+' · log p = '+Math.log(runs[inspecting.i].parts[inspecting.j].p).toFixed(3)):lang('Step ','步数 ')+String(t).padStart(2,'0')+' / '+total;
  $('#prev').disabled=t<=1;$('#next').disabled=t>=total;
 }
+// Leave completed introductions in place for reading before the next pass.
+// Replaying the same sample preserves token widths and keeps the page still.
+let simulationVisible=true;
+function scheduleStep(){
+ clearTimeout(timer);
+ if(!playing||document.hidden||!simulationVisible)return;
+ timer=setTimeout(()=>{
+  if(t===total&&reduce){setPlaying(false);return}
+  t=t===total?1:t+1;
+  render();scheduleStep()
+ }, t===total?7300:Math.floor(4100/total))
+}
+if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
+ simulationVisible=entry.isIntersecting;scheduleStep()
+}).observe($('#sim'));
+document.addEventListener('visibilitychange',scheduleStep);
 function setPlaying(v){
- clearInterval(timer);playing=v;
+ playing=v;
  icon('#playback',playing?'pause':t===total?'refresh':'play');
  $('#playback span').textContent=playing?lang('Pause','暂停'):t===total?lang('Replay','重播'):lang('Play','继续');
- if(v)timer=setInterval(()=>{t=Math.min(t+1,total);render();if(t===total)setPlaying(false)},Math.floor(4100/total));
+ $('#playback').title=playing?lang('Pause animations','暂停页面动效'):lang('Play animations','播放页面动效');
+ const paused=!playing||reduce;
+ if(root.classList.contains('paused')!==paused){
+  root.classList.toggle('paused',paused);
+  document.dispatchEvent(new Event('motionchange'));
+ }
+ scheduleStep();
 }
-$('#playback').onclick=()=>{inspecting=null;if(t===total)t=1;render();setPlaying(!playing)};
+$('#playback').onclick=()=>{inspecting=null;if(!playing&&t===total)t=1;render();setPlaying(!playing)};
 $('#resample').onclick=()=>{batch++;choices=choices.map(v=>(v+1+Math.floor(Math.random()*2))%3);buildRuns(!reduce)};
 for(const [id,inc] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{
  inspecting=null;t=Math.max(1,Math.min(total,t+inc));render();setPlaying(false)
@@ -243,8 +266,12 @@ function display(animate){
  $('#repos').innerHTML=projects.map(([path,name,en,cn])=>'<a class="project" href="'+repoURL+path+'"><strong>'+name+'</strong>'+arrow+'<p>'+lang(en,cn)+'</p></a>').join('');
  setSeason();buildRuns(animate);fillBoard();scrollSection()
 }
-$('#lang').onclick=()=>{zh=!zh;store.set('lang',zh?'zh':'en');display(false)};
+$('#lang').onclick=()=>{zh=!zh;store.set('lang',zh?'zh':'en');display(playing&&!reduce)};
+motionPreference.addEventListener('change',event=>{
+ reduce=event.matches;
+ buildRuns(!reduce);
+});
 display(false);
-if(!reduce&&!location.hash)document.fonts.ready.then(()=>{if(!batch&&!location.hash&&!playing&&!inspecting)buildRuns(true)});
+if(!reduce)document.fonts.ready.then(()=>{if(!reduce&&!batch&&!playing&&!inspecting)buildRuns(true)});
 document.fonts.ready.then(()=>{if(location.hash&&navLinks.some(a=>a.hash===location.hash))$(location.hash).scrollIntoView({behavior:'instant'})});
 

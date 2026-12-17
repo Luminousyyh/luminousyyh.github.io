@@ -320,8 +320,16 @@ nav a:hover {
   color: #63442f;
   font: italic 21px/1.2 var(--serif);
   text-align: left;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: pointer;
   transition: color .18s;
 }
+#inscription.scrubbing { cursor: ew-resize; }
+#inscription svg { transition: opacity .55s ease-in-out; }
+#inscription.fading svg { opacity: .06; }
+#inscription.scrubbing svg { transition: none; }
 #inscription svg {
   display: block;
   width: 100%;
