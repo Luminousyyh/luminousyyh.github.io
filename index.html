@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f9fbff">
+<title>Yuhao Yao · Luminousyyh</title>
+<meta name="description" content="Yuhao Yao, a student at Zhejiang University. Research notes and open-source projects in AI agents, diffusion models and number theory.">
+<link rel="canonical" href="https://luminousyyh.github.io/">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="ocean.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+<svg style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true"><defs>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.11.8-.25.8-.56v-2.2c-3.23.7-3.91-1.36-3.91-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.73.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.04 1.77 2.71 1.26 3.38.96.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.2 11.2 0 0 1 5.81 0c2.22-1.5 3.19-1.19 3.19-1.19.63 1.6.23 2.78.11 3.07a4.51 4.51 0 0 1 1.19 3.12c0 4.47-2.72 5.44-5.31 5.73.42.36.79 1.06.79 2.14v3.23c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  <symbol id="go" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M7 5v14l12-7z" fill="currentColor"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="3.7" d="M8 5v14m8-14v14"/></symbol>
+  <symbol id="refresh" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8.5 8.5 0 1 1 1 6"/></symbol>
+  <symbol id="snow" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10M3.34 17 20.66 7M9 4l3 3 3-3m-6 16 3-3 3 3M3.6 10.6l4-1-1-4m10.8 12.8-1-4 4-1M6.6 18.4l1-4-4-1m16.8-2.8-4-1 1-4"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.5 2.5m11 11L20 20M20 4l-2.5 2.5m-11 11L4 20"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+</defs></svg>
+<a class="skip" href="#research">Skip to research</a>
+<header>
+  <div class="wrap navrow">
+    <a href="#about" class="brand"><img src="favicon.svg" width="37" height="37" alt="">Yuhao Yao</a>
+    <nav id="nav" aria-label="Main">
+      <a href="#about" class="current" data-zh="关于">About</a><a href="#research" data-zh="研究">Research</a><a href="#projects" data-zh="项目">Projects</a><a href="#notes" data-zh="便签">Notes</a>
+    </nav>
+    <div class="tools">
+      <button class="theme" id="theme"><svg class="icon"><use href="#snow"/></svg><span>Winter</span></button>
+      <button class="lang" id="lang" aria-label="切换到中文"><span>EN</span> / <span>中</span></button>
+      <a class="gh" href="https://github.com/Luminousyyh" aria-label="GitHub"><svg class="icon"><use href="#github"/></svg></a>
+      <button class="menu" aria-controls="nav" aria-label="Menu" aria-expanded="false" id="menu"><svg class="icon"><use href="#bars"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+<section id="about" class="wrap">
+  <div class="hero">
+    <div class="heading">
+      <div class="kicker"><i></i>@Luminousyyh</div>
+      <h1 data-zh="关于<em>我。</em>">About <em>me.</em></h1>
+    </div>
+    <div class="intro">
+      <p data-zh="我是 Yuhao，来自<mark>浙江大学</mark>。我做智能体工具，研究图像修复，也在探索素数里的规律。">I’m Yuhao, a student at <mark>Zhejiang University</mark>. I build tools for AI agents and look for patterns in images and primes.</p>
+      <div class="actions">
+        <button id="playback" class="primary"><svg class="icon"><use href="#pause"/></svg><span>Pause</span></button>
+        <button id="resample"><svg class="icon"><use href="#refresh"/></svg><span data-zh="重新采样">Resample</span></button>
+      </div>
+    </div>
+    <button id="scene" type="button" aria-label="Make a splash"><canvas width="750" height="420"></canvas></button>
+  </div>
+  <div class="sim" id="sim">
+    <div class="stories" id="stories">
+      <noscript><a href="#research">See my research and projects below.</a></noscript>
+    </div>
+    <aside class="policy" aria-label="Illustration of token probabilities">
+      <div class="cap">
+        <span data-zh="词元概率">Token probabilities</span>
+        <button id="info" aria-label="About the simulation" aria-expanded="false" aria-controls="explainer">i</button>
+        <span class="sim-label" data-zh="模拟">SIM</span>
+        <div id="explainer" hidden data-zh="这是浏览器中的生成模拟。文案来自我的公开项目，柱高与对数概率用于演示。奖励只计算关键词命中率。点击文字可查看每个词元的数值。">This is a local simulation. The text comes from my public projects. Token probabilities are illustrative. Reward measures keyword matches. Select a word to inspect its probability.</div>
+      </div>
+      <div class="branch">
+        <div id="plots"></div>
+        <svg class="paths" viewBox="0 0 80 280" preserveAspectRatio="none" fill="none" aria-hidden="true">
+          <path d="M0 35C48 35 32 140 80 140"/><path d="M0 105C40 105 43 140 80 140"/>
+          <path d="M0 175C40 175 43 140 80 140"/><path d="M0 245C48 245 32 140 80 140"/>
+        </svg>
+        <div class="pi"><span>π<sub>θ</sub></span><small>Policy</small></div>
+      </div>
+      <div class="stepper">
+        <span id="traceLabel"></span>
+        <button id="prev" aria-label="Previous step"><svg class="icon"><use href="#go"/></svg></button>
+        <button id="next" aria-label="Next step"><svg class="icon"><use href="#go"/></svg></button>
+      </div>
+    </aside>
+  </div>
+  <div class="rewards">
+    <div class="score-head"><h2 data-zh="奖励">Reward</h2><span id="count"></span><span class="mean"><span data-zh="批次均值">Batch mean</span> <b id="mean">—</b></span></div>
+    <div id="scores"></div>
+  </div>
+  <div class="tail"><a href="#research"><svg class="icon"><use href="#go"/></svg><span data-zh="继续阅读">Scroll to explore</span></a><span data-zh="四路并行采样 · 模拟概率">4 parallel rollouts · simulated probabilities</span></div>
+</section>
+<div class="wrap below">
+  <aside class="bio">
+    <img src="favicon.svg" width="56" height="56" alt="">
+    <h2>Yuhao Yao</h2><p class="school" data-zh="浙江大学">Zhejiang University</p>
+    <p data-zh="最近在做三件事：给智能体设计好用的工具，从残缺的图像中恢复信息，研究素数表示中的共同平方位移。">I work on tools for coding agents, image inpainting with diffusion models, and square shifts in prime representations.</p>
+    <a href="https://github.com/Luminousyyh"><svg class="icon"><use href="#github"/></svg>@Luminousyyh</a>
+    <div class="email"><a href="mailto:yaoyuhao03@zju.edu.cn"><svg class="icon"><use href="#mail"/></svg>yaoyuhao03@zju.edu.cn</a>
+    <button id="copyEmail" aria-label="Copy email address"><svg class="icon"><use href="#copy"/></svg></button></div>
+    <div id="notice" role="status"></div>
+  </aside>
+  <div class="content">
+    <section id="research">
+      <h2><small>01.</small><span data-zh="研究手稿">Research</span></h2>
+      <div class="paper-meta" data-zh="Hexagon 2612.02892v1　/　2026.12.16　/　预印本">Hexagon 2612.02892v1　/　Dec 16, 2026　/　Preprint</div>
+      <h3><a href="https://hexagonmath.org/2612.02892">Exceptional Sets and Additive Energy for Simultaneous Prime Triples Along Pythagorean Square Shifts <svg class="icon"><use href="#arrow"/></svg></a></h3>
+      <p data-zh="两组三素数计数，能否用同一个很小的平方位移同时实现？这份手稿研究了可能失败的偶数有多少，以及它们的加性结构。文中提出的 25/128 指数仍待独立数学复核。">Can the same small square shift work for two prime-triple counts? This draft studies how many even integers could fail and what additive structure those exceptions must have. The proposed exponent of 25/128 awaits independent mathematical review.</p>
+      <div class="links"><a href="https://hexagonmath.org/2612.02892v1">Hexagon ↗</a><a href="https://hexagonmath.org/pdf/2612.02892v1">PDF ↗</a><a href="https://github.com/Luminousyyh/pythagorean-prime-triples/blob/main/verify.py" data-zh="有限核验 ↗">Finite checks ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/10144" data-zh="讨论 ↗">Discussion ↗</a></div>
+      <figure class="triangle">
+        <svg viewBox="0 0 190 146" aria-hidden="true"><path d="M36 18V118H169Z" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.5"/><path d="M36 106H48V118" stroke="currentColor" fill="none"/><text x="17" y="73">3</text><text x="98" y="139">4</text><text x="110" y="60">5</text></svg>
+        <figcaption>
+          <span data-zh="位移背后的 3–4–5 三角形">The 3–4–5 triangle behind the shifts</span>
+          <div class="formula">18k² + 32k² = 50k²</div>
+          <output id="numbers" for="k">16,200 + 28,800 = 45,000</output>
+          <label><span id="kVal">k = 30</span><input type="range" min="30" max="300" step="30" value="30" id="k" aria-label="Square shift parameter k"></label>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="projects">
+      <h2><small>02.</small><span data-zh="开源项目">Selected projects</span></h2>
+      <div id="repos"></div>
+      <a class="all" href="https://github.com/Luminousyyh?tab=repositories" data-zh="查看全部 GitHub 仓库 ↗">All repositories on GitHub ↗</a>
+    </section>
+    <section id="notes">
+      <h2><small>03.</small><span data-zh="便签">Notes</span></h2>
+      <div class="notes-guide"><span data-zh="拖动便签或用方向键移动，位置保存在本机。">Drag a note or use the arrow keys. Positions stay in this browser.</span><button id="reset" data-zh="重置">Reset</button></div>
+      <div id="board"></div>
+    </section>
+  </div>
+</div>
+</main>
+<footer><div class="wrap"><span>© Yuhao Yao</span><a href="https://kmno4.me/" data-zh="交互灵感来自 KMnO4-zx ↗">Inspired by KMnO4-zx ↗</a><a href="#about" data-zh="返回顶部 ↑">Back to top ↑</a></div></footer>
+</body>
+</html>
