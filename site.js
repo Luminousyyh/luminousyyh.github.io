@@ -25,14 +25,14 @@ const featured=[
   ]
  },
  {
-  name:['Sentifox','Sentifox'], topic:['Agent simulation','多智能体仿真'],
-  path:'Sentifox', href:'https://luminousyyh.github.io/Sentifox/', action:['Replay a handoff','重放交接'],
-  detail:['Trace task 14883 through a network of 100,000 agents. Then see which contacts recur in five held-out days of office data.','在十万智能体中追踪任务 14883。再用五天留出的办公室记录，检验能否找出下一周会再次见面的人。'],
-  terms:[['agents','teams'],['智能体','组队']],
+  name:['SentiFox','SentiFox'], topic:['Community networks','社区网络'],
+  path:'Sentifox', href:'https://luminousyyh.github.io/Sentifox/', action:['Explore the data','查看真实数据'],
+  detail:['Explore 964,437 answers and comments from Ask Ubuntu. Pick an account to see its activity across 87 months.','探索 Ask Ubuntu 的 964,437 条回答和评论。点选账号，即可回看它在 87 个月内的活跃记录。'],
+  terms:[['accounts','replies'],['账号','回复']],
   samples:[
-    ['How do 100,000 simulated agents form teams when each can talk only to its neighbors?','十万个仿真智能体只能和各自的邻居交流。它们如何组队？'],
-    ['Follow one task as agents pass it to neighbors with different skills.','跟踪一项任务，看智能体怎样把它交给拥有不同技能的邻居。'],
-    ['Trust and skill shape which agents join teams and when they move on.','技能和信任影响智能体如何组队，也影响它们何时离队。']
+    ['Which of 159,316 accounts exchanged replies on Ask Ubuntu?','Ask Ubuntu 的 159,316 个账号之间，谁在回复谁？'],
+    ['Explore seven years of replies across 159,316 Ask Ubuntu accounts.','回看 159,316 个账号在 Ask Ubuntu 上七年间的回复。'],
+    ['How often do people reply to their own posts? I tracked replies across 159,316 accounts.','人们多久会回复自己的帖子？我分析了 159,316 个账号的记录。']
   ]
  },
  {
@@ -75,7 +75,7 @@ function renderProjects(){
    if(i===0)links.push([code+'/blob/main/paper/CoRe.pdf','PDF']);
    if(i===3)links.push(['https://hexagonmath.org/2612.02892','Hexagon']);
    if(code!==p.href)links.push([code,'GitHub']);
-   const metric=[lang('512 updates','512 次更新'),lang('60 trials','60 次对照'),lang('CLI plugin','命令行插件'),lang('Preprint','预印本')][i];
+   const metric=[lang('512 updates','512 次更新'),lang('87 months','87 个月'),lang('CLI plugin','命令行插件'),lang('Preprint','预印本')][i];
    const info='<a class="work-repo" href="'+code+'" aria-label="'+target+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>'+metric+'</span>'+arrow+'</a>';
    return '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+i+'" aria-label="'+target+'" hidden></button><div><div class="work-heading"><h3><a href="'+p.href+'">'+target+'</a></h3>'+info+'</div><p>'+p.detail[+zh]+'</p><div class="work-links">'+
      links.map(([url,label])=>'<a href="'+url+'">'+label+arrow+'</a>').join('')+'</div></div></article>'
@@ -84,7 +84,7 @@ function renderProjects(){
 }
 const notes=[
  ['An answer can be right at step 3 and gone by step 16.','第 3 步的正确答案，到了第 16 步可能已经消失。','CoRe'],
- ['Who gets the next task if everyone only knows their neighbors?','如果每个人都只认识邻居，下一项任务会交给谁？','Sentifox'],
+ ['Which accounts come back to answer questions?','哪些账号会回来回答问题？','SentiFox'],
  ['Before trusting a task report, read the diff.','收到任务报告，先看看实际改了什么。','wb-exec'],
  ['“Almost all” still leaves room for a single exception.','“几乎所有”仍然允许存在一个反例。','primes']
 ];

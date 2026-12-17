@@ -166,43 +166,34 @@
   }
 
   function network(el) {
-    // Recorded handoffs at simulation ticks 22, 23, 24. Satellite positions
-    // and edges are an illustration, not a reconstruction of the full graph.
-    const agents = [[41,101,18],[116,57,17],[191,102,20],[267,55,22]];
-    const route = agents.slice(1).map(([x,y],i) =>
-      'M'+agents[i][0]+' '+agents[i][1]+'C'+(agents[i][0]+33)+' '+agents[i][1]+' '+(x-33)+' '+y+' '+x+' '+y);
-    const clusters = agents.map(([x,y,id],j) => {
-      const points = Array.from({length:9},(_,i) => {
-        const angle = (i+.15*j)*Math.PI*2/9, r= i%2 ? 35 : 26;
-        return [x+Math.cos(angle)*r,y+Math.sin(angle)*r];
-      });
-      return '<g stroke="var(--b)" stroke-opacity=".32" stroke-width=".9">'+
-        points.map(([a,b],i)=>'<path d="M'+x+' '+y+'L'+a+' '+b+'L'+points[(i+1)%9].join(' ')+'" fill="none"/>'+
-          '<circle cx="'+a+'" cy="'+b+'" r="'+(i%3===0?3.7:2.4)+'" fill="var(--b)" fill-opacity=".45"/>').join('')+'</g>';
-    }).join('');
-    el.innerHTML = svg(clusters+
-      route.map(d => '<path d="'+d+'" fill="none" stroke="var(--b)" stroke-opacity=".48" stroke-width="1.6" stroke-dasharray="3 3"/>').join('')+
-      route.map(d => '<path class="wp-route" d="'+d+'" pathLength="1" fill="none" stroke="var(--b)" stroke-width="2.6" stroke-dasharray="1 1"/>').join('')+
-      agents.map(([x,y,id])=>'<g class="wp-agent" transform="translate('+x+' '+y+')"><circle r="13" stroke="var(--b)" stroke-width="1.4"/>'+
-        '<text font-size="12" font-weight="600" text-anchor="middle" y="4">'+id+'</text></g>').join('')+
-      '<g class="wp-parcel"><circle r="10" fill="var(--a)" fill-opacity=".17"/><circle r="5" stroke="var(--paper)" stroke-width="1.7" fill="var(--a)"/></g>'+
-      '<text x="16" y="25" class="wp-label">'+tr('Task','任务')+' #14883</text>'+
-      '<text x="153" y="144" class="wp-hop" text-anchor="middle" fill="var(--b)"></text>');
-    const paths = [...el.querySelectorAll('.wp-route')], lengths = paths.map(p => p.getTotalLength());
-    const nodes = [...el.querySelectorAll('.wp-agent')], packet=el.querySelector('.wp-parcel');
-    const caption = el.querySelector('.wp-hop');
-    let last = '';
-    return t => {
-      const pos = ((t+950)%6800)/2000, i=Math.min(2,Math.floor(pos)), f=ease((pos-i-.12)/.76);
-      const point=paths[i].getPointAtLength(lengths[i]*f);
-      set(packet, 'transform','translate('+point.x+' '+point.y+')');
-      set(packet, 'opacity',Math.min(1, f*8, (1-f)*8));
-      paths.forEach((p,j) => set(p,'stroke-dashoffset',j<i?0:j===i?1-f:1));
-      const key = i+'/'+(f===1);
-      if (key===last) return;
-      last=key;
-      nodes.forEach((n,j) => n.classList.toggle('arrived',j<=i+Number(f===1)));
-      caption.textContent = tr('Handoff','交接')+'   '+agents[i][2]+' → '+agents[i+1][2];
+    // Public Ask Ubuntu observations, Jan 2009 through Mar 2016, in UTC.
+    // Columns are all records and cross-account records. Source and CSV at
+    // https://luminousyyh.github.io/Sentifox/#evidence
+    const months = [[1,1],[4,4],[0,0],[0,0],[1,0],[0,0],[8,7],[0,0],[0,0],[0,0],[0,0],[2,2],[1,1],[0,0],[0,0],[0,0],[2,2],[0,0],[711,613],[3963,3371],[2253,1871],[7237,5970],[6967,5716],[5231,4203],[5720,4490],[5604,4416],[5601,4363],[6288,5086],[9964,7946],[7239,5655],[5422,4253],[6147,4742],[5754,4537],[11374,8991],[11407,9018],[9505,7507],[10276,8157],[10928,8719],[10626,8524],[12980,10300],[19422,15199],[17607,13755],[15839,12317],[15870,12484],[13016,10123],[15383,11994],[14678,11496],[13674,10616],[15457,11903],[14115,10832],[14530,11075],[13699,10503],[16127,12271],[14905,11458],[14650,11300],[14806,11408],[14294,11061],[16521,12838],[14743,11387],[15899,12015],[18486,13907],[16134,11999],[18226,13660],[20839,15472],[21115,15559],[17479,12980],[18516,13580],[18441,13630],[16316,12137],[16116,11934],[13626,10229],[15968,11757],[15824,11654],[15883,11462],[19721,14246],[22739,16220],[23699,16835],[22106,15814],[20248,14508],[20187,14491],[19612,14028],[21358,15170],[20788,14724],[19239,13719],[21636,15493],[20153,14391],[3531,2562]];
+    const scale = 76 / Math.max(...months.map(r=>r[0]));
+    const x = i => 15+i*3.32;
+    const bars = months.map(([total,cross],i)=>
+      '<path d="M'+x(i)+' 119v-'+(total*scale).toFixed(2)+'" stroke="var(--mid)" stroke-width="2.5"/>'+
+      '<path d="M'+x(i)+' 119v-'+(cross*scale).toFixed(2)+'" stroke="var(--b)" stroke-width="2.5"/>').join('');
+    el.innerHTML=svg(
+      '<text class="wp-label" x="14" y="24">Ask Ubuntu</text>'+
+      '<text class="wp-date" x="253" y="24" text-anchor="end" font-size="12"></text>'+
+      '<path d="M13 119H304" stroke="var(--rule)"/>'+bars+
+      '<g class="wp-cursor" fill="var(--a)"><path d="M0 37V123" stroke="var(--a)" stroke-width="1.8"/>'+
+      '<circle r="4.4" stroke="var(--paper)" stroke-width="1.5"/></g>'+
+      '<text x="14" y="144" class="wp-count" font-size="12.4"></text>');
+    const marker=el.querySelector('.wp-cursor'), dot=marker.querySelector('circle');
+    const caption=el.querySelector('.wp-count'), date=el.querySelector('.wp-date');
+    let prev=-1;
+    return t=>{
+      const i=18+((54+Math.floor(t/480))%(months.length-18));
+      if(prev===i)return;
+      prev=i;
+      const [total,cross]=months[i];
+      set(marker,'transform','translate('+x(i)+' 0)');
+      set(dot,'cy',119-cross*scale);
+      date.textContent=(2009+Math.floor(i/12))+'-'+String(i%12+1).padStart(2,'0');
+      caption.textContent=num(cross)+tr(' cross-account / ',' 条跨账号互动 / 共 ')+num(total)+tr(' total',' 条');
     };
   }
 
@@ -267,7 +258,7 @@
     }
     const descriptions = [
       tr('CoRe training loss and the predicted Sudoku','CoRe 训练损失与数独预测'),
-      tr('Sentifox task 14883 on a schematic network','Sentifox 任务 14883 交接，网络为示意'),
+      tr('SentiFox, observed Ask Ubuntu interactions by month','SentiFox，Ask Ubuntu 逐月真实互动记录'),
       tr('wb-exec example patch and review','wb-exec 补丁与审查示例'),
       tr('Prime Triples, rearranging square tiles','素数三元组，重排方格')
     ];

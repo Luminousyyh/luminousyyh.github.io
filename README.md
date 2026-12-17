@@ -7,7 +7,7 @@ I’m Yuhao Yao, a student at Zhejiang University. My projects explore recursive
 | Featured work | Explore |
 |:--|:--|
 | [CoRe](https://github.com/Luminousyyh/CoRE) | [Inspect a solver’s board at each training update](https://luminousyyh.github.io/#core-motion) |
-| [Sentifox](https://github.com/Luminousyyh/Sentifox) | [Follow task handoffs among 100,000 simulated agents](https://luminousyyh.github.io/Sentifox/) |
+| [Sentifox](https://github.com/Luminousyyh/Sentifox) | [Explore 159,316 accounts on Ask Ubuntu](https://luminousyyh.github.io/Sentifox/) |
 | [wb-exec](https://github.com/Luminousyyh/skill-wb-exec) | Delegate a coding task and inspect the resulting diff |
 | [Prime Triples](https://github.com/Luminousyyh/pythagorean-prime-triples) | [Read the Hexagon preprint](https://hexagonmath.org/2612.02892) · [Explore the shared shifts](https://luminousyyh.github.io/#prime-triples) |
 
@@ -33,7 +33,7 @@ Run `python tools/prime_counts.py` to regenerate [the finite example](prime-coun
 - The silver tabby in the header and above the open book blinks, twitches its ears, sways its tail and follows the pointer. Click or tap for a wave, a wink, a jump or a heart. The winter tree is drawn on a character grid in `winter.js`.
 - Handwriting and token playback loop while visible. Use Pause to stop the automatic motion. The page respects the browser’s reduced-motion setting.
 - Click the line from John Donne under the heading to replay the handwriting, or drag across it to control the pen. The curves in `lettering.js` are drawn for this line, with a varying pen width inspired by [Charles Babbage’s handwriting](https://www.historyforsale.com/charles-babbage-autograph-note-signed-5-23/dc350482).
-- Each [project preview](https://luminousyyh.github.io/#projects) can be paused independently. CoRe samples the recorded training updates. Sentifox shows [task 14883](https://luminousyyh.github.io/Sentifox/#replay) at ticks 22–24 on a schematic network. The wb-exec patch is illustrative. Prime Triples reuses the paper’s geometry.
+- Each [project preview](https://luminousyyh.github.io/#projects) can be paused independently. CoRe samples the recorded training updates. SentiFox compares [observed monthly interactions](https://luminousyyh.github.io/Sentifox/askubuntu.csv) across accounts against all Ask Ubuntu answers and comments recorded by [Stanford SNAP](https://snap.stanford.edu/data/sx-askubuntu.html). The wb-exec patch is illustrative. Prime Triples reuses the paper’s geometry.
 - Both paper headings use original hand lettering. When served over HTTP, the headings retrace their strokes at the edge of the viewport and stay complete in the reading area, on hover and on focus. The static images include full alt text. The PDFs retain conventional typography.
 - [Notes](https://luminousyyh.github.io/#notes) lets each visitor write, edit, tag and move notes in their own browser. Drag the tape or use arrow keys. Arrange preserves the contents. Undo restores the last deletion before reload. Export a JSON backup to move notes to another device. Import adds new entries without overwriting the board. Clearing site data removes local notes. No server receives note content. There is no analytics service or model API.
 
