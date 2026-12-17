@@ -74,7 +74,7 @@ function renderProjects(){
    if(i===0)links.push([code+'/blob/main/paper/CoRe.pdf','PDF']);
    if(i===3)links.push(['https://hexagonmath.org/2612.02892','Hexagon']);
    if(code!==p.href)links.push([code,'GitHub']);
-   return '<article class="work" data-lane="'+i+'">'+projectMark(i)+'<div><h3><a href="'+p.href+'">'+target+'</a></h3><p>'+p.detail[+zh]+'</p><div class="work-links">'+
+   return '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+i+'" aria-label="'+target+'" hidden></button><div><h3><a href="'+p.href+'">'+target+'</a></h3><p>'+p.detail[+zh]+'</p><div class="work-links">'+
      links.map(([url,label])=>'<a href="'+url+'">'+label+arrow+'</a>').join('')+'</div></div></article>'
  }).join('');
  $('#more-repos').innerHTML=moreProjects.map(([path,name,en,cn])=>'<a class="project" href="'+repoURL+path+'"><strong>'+name+'</strong>'+arrow+'<p>'+lang(en,cn)+'</p></a>').join('');
@@ -264,12 +264,6 @@ function greet(){
 $('#scene').addEventListener('click',greet);
 $('.brand').addEventListener('click',greet);
 $('#theme').onclick=()=>{winter=!winter;store.set('season',winter?'winter':'daily');setSeason()};
-function updateK(){
- const k=Number($('#k').value); $('#kVal').textContent='k = '+k;
- const val=c=>(k*k*c).toLocaleString('en-US');
- $('#numbers').textContent=val(18)+' + '+val(32)+' = '+val(50);
-}
-$('#k').oninput=updateK;
 let toast;
 $('#copyEmail').onclick=async()=>{
  const mail='yaoyuhao03@zju.edu.cn';
@@ -277,36 +271,8 @@ $('#copyEmail').onclick=async()=>{
  catch{const r=document.createRange();r.selectNodeContents($('.email a'));const s=window.getSelection();s.removeAllRanges();s.addRange(r);$('#notice').textContent=lang('Address selected. Copy it with Ctrl/Cmd+C.','已选中邮箱，按 Ctrl/Cmd+C 复制。')}
  clearTimeout(toast);toast=setTimeout(()=>$('#notice').textContent='',3000)
 };
-let saved=[];
-try{saved=JSON.parse(store.get('notes')||'[]')}catch{}
-const board=$('#board');
-let depth=1;
-function fillBoard(){
- board.replaceChildren();
- notes.forEach((n,i)=>{
-  const card=document.createElement('div');card.tabIndex=0;card.className='note';
-  card.style.setProperty('--angle',[-3,2,2,-3][i]+'deg');
-  card.style.setProperty('--tape',['#e9a484','#a8b494','#e5c37f','#c1b5d3'][i]);
-  card.innerHTML='<span>'+n[+zh]+'</span><small>#'+n[2]+'</small>';board.append(card);
-  const position=(x,y)=>{
-    const clamp=x=>Math.max(0,Math.min(1,x));
-    const a=clamp(x),b=clamp(y);
-    card.style.left='calc('+a*100+'% - '+a*card.offsetWidth+'px)';
-    card.style.top='calc('+b*100+'% - '+b*card.offsetHeight+'px)';
-    saved[i]=[a,b]
-  };
-  position(...(saved[i]||[i%2?.89:.10,i>1?.875:.12]));
-  const move=(x,y)=>position(x/(board.clientWidth-card.offsetWidth),y/(board.clientHeight-card.offsetHeight));
-  let dx,dy;
-  card.onpointerdown=e=>{if(e.button!==0)return;dx=e.clientX-card.offsetLeft;dy=e.clientY-card.offsetTop;card.setPointerCapture(e.pointerId);card.style.zIndex=++depth};
-  card.onpointermove=e=>{if(card.hasPointerCapture(e.pointerId))move(e.clientX-dx,e.clientY-dy)};
-  card.onlostpointercapture=()=>store.set('notes',JSON.stringify(saved));
-  card.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(!d)return;e.preventDefault();card.style.zIndex=++depth;move(card.offsetLeft+d[0],card.offsetTop+d[1]);store.set('notes',JSON.stringify(saved))}
- })
-}
-$('#reset').onclick=()=>{saved=[];fillBoard();store.set('notes','[]')};
 let pendingResize;
-window.addEventListener('resize',()=>{clearTimeout(pendingResize);pendingResize=setTimeout(()=>{fillBoard();scrollSection()},100)});
+window.addEventListener('resize',()=>{clearTimeout(pendingResize);pendingResize=setTimeout(()=>{scrollSection()},100)});
 const translations=$$('[data-zh]').map(el=>[el,el.innerHTML]);
 function display(animate){
  root.lang=zh?'zh-CN':'en';
@@ -315,12 +281,11 @@ function display(animate){
  $('#next').setAttribute('aria-label',lang('Next step','下一步'));
  $('#info').setAttribute('aria-label',lang('About this simulation','关于这次模拟'));
  $('#copyEmail').setAttribute('aria-label',lang('Copy email address','复制邮箱'));
- $('#k').setAttribute('aria-label',lang('Square shift parameter k','平方位移参数 k'));
  $('#menu').setAttribute('aria-label',lang('Menu','菜单'));
  for(const [el,en] of translations)el.innerHTML=zh?el.dataset.zh:en;
  $('#lang').setAttribute('aria-label',lang('切换到中文','Switch to English'));
  renderProjects();
- setSeason();buildRuns(animate);fillBoard();scrollSection()
+ setSeason();buildRuns(animate);scrollSection()
 }
 $('#lang').onclick=()=>{zh=!zh;store.set('lang',zh?'zh':'en');display(playing&&!reduce)};
 motionPreference.addEventListener('change',event=>{

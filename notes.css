@@ -1,0 +1,49 @@
+#notes .notes-guide {display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:11px}
+#new-note,#save-note {margin-right:auto;background:var(--ink);color:var(--paper);border-radius:7px;padding:8px 13px;font:550 13px var(--sans)}
+#new-note:hover,#save-note:hover {background:var(--accent)}
+.note-help,.note-feedback {font:13px/1.55 var(--sans);color:var(--mid)}
+.note-feedback {display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:12px;margin:7px 0 13px}
+#note-status {color:var(--b)}
+#note-status.note-warning,#undo-note,#remove-note {color:var(--a)}
+#undo-note {text-decoration:underline;text-underline-offset:3px}
+#board {display:grid;place-items:center}
+#board .note {width:var(--card-w);height:var(--card-h);touch-action:pan-y;align-items:stretch;justify-content:flex-start;gap:9px;
+  padding:23px 18px 15px;cursor:pointer;color:#28251d;border-radius:1px}
+#board .note::before {content:none}
+#board .note:focus-visible {z-index:10000!important}
+#board .note:hover {box-shadow:0 9px 18px #34250623,0 1px 3px #34250618}
+.note-grip {position:absolute;top:-16px;left:25%;width:50%;height:40px;touch-action:none;cursor:grab}
+.note-grip:active {cursor:grabbing}
+.note-grip::before {content:"";position:absolute;background:var(--tape);opacity:.68;inset:8px 10% 12px;transform:rotate(-3deg)}
+.note-text {white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;max-height:5.2em}
+#board .note small {margin-top:auto;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-right:20px;flex:none}
+#board .note svg {position:absolute;width:15px;height:15px;bottom:16px;right:16px;fill:none;stroke:#766755;stroke-width:1.6;stroke-linejoin:round}
+#board .note:hover svg {stroke:#aa472b}
+#note-editor {color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:15px;width:min(450px,92vw);padding:22px;max-height:90dvh}
+#note-editor::backdrop {background:rgb(25 24 22 / 36%);backdrop-filter:blur(3px)}
+#note-editor form {display:grid;gap:10px;font:13px/1.5 var(--sans)}
+.note-heading,.note-options,.note-actions,#note-colors {display:flex;align-items:center;gap:14px}
+.note-heading {justify-content:space-between;font:500 26px/1.2 var(--serif);letter-spacing:-.025em}
+#close-note {font:24px/1 var(--sans);width:30px;height:30px;color:var(--muted)}
+#note-body,#note-tag {width:100%;display:block;font:16px/1.55 var(--sans);padding:10px 12px;border:1px solid var(--rule);
+  border-radius:7px;color:var(--ink);background:var(--surface);resize:vertical}
+#note-body {min-height:102px;max-height:44dvh}
+#note-tag {margin-top:5px;font-size:16px;padding-block:7px}
+.note-options {justify-content:space-between}
+.note-options label {min-width:0}
+#note-editor fieldset {border:0;padding:0;margin:0}
+#note-colors {height:40px;gap:10px;margin:5px 2px 0}
+#note-colors input {appearance:none;width:21px;height:21px;margin:0;background:var(--tape);border-radius:50%;cursor:pointer}
+#note-colors input:checked {outline:1.5px solid var(--ink);outline-offset:2px}
+#note-colors input:focus-visible {box-shadow:0 0 0 5px var(--rule)}
+.note-actions {margin-top:12px;gap:20px}
+#save-note {margin:0;padding-inline:20px}
+#cancel-note {margin-left:auto}
+@media(max-width:520px){
+ #notes .notes-guide {gap:10px}
+ #new-note {padding:8px;font-size:12px}
+ #board .note {font-size:16px;line-height:1.32}
+ #note-editor {padding:16px}
+ #note-colors {gap:7px}
+}
+

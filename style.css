@@ -948,7 +948,6 @@ footer a:hover {
   text-decoration: underline;
   text-underline-offset: 0.25em;
 }
-.triangle,
 #board {
   background-color: var(--wash);
   background-image: radial-gradient(var(--dots) 0.9px, transparent 1px);
@@ -956,27 +955,9 @@ footer a:hover {
   border-radius: 13px;
   border: 1px solid var(--rule);
 }
-.triangle {
-  display: flex;
-  align-items: center;
-  justify-content: space-evenly;
-  padding: 25px 15px;
-  gap: 15px;
-}
-.triangle svg {
-  width: 29%;
-  color: var(--b);
-  font: italic 22px var(--serif);
-  fill: currentColor;
-}
 figcaption {
   color: var(--mid);
   font-size: 13px;
-}
-.formula {
-  color: var(--ink);
-  font: italic 540 31px var(--serif);
-  margin: 15px 0 6px;
 }
 output,
 figcaption label {
@@ -988,28 +969,6 @@ figcaption label {
   align-items: center;
   margin: 15px 0 0;
 }
-#k {
-  cursor: pointer;
-  accent-color: var(--b);
-  flex: 1;
-  min-width: 0;
-}
-.work {
-  display:grid;
-  align-items:start;
-  grid-template-columns:46px minmax(0,1fr);
-  column-gap:17px;
-  padding:22px 0;
-  border-bottom:1px solid var(--rule);
-}
-.work:first-child{padding-top:0}
-.work .topic {
-  margin-top:3px;
-  width:42px;
-  height:42px;
-  position:static;
-}
-.work:hover .topic {color:var(--tone)}
 .content .work h3 {
   margin:2px 0 6px;
   font:570 26px/1.12 var(--serif);
@@ -1483,24 +1442,12 @@ footer .wrap {
     gap: 12px;
     margin-bottom: 21px;
   }
-  .triangle {
-    padding: 16px 10px;
-  }
-  .triangle svg {
-    width: 26%;
-  }
-  .formula {
-    font-size: 24px;
-  }
   output,
   figcaption label {
     font-size: 10px;
   }
   figcaption {
     font-size: 11px;
-  }
-  #k {
-    width: 100px;
   }
   .notes-guide {
     font-size: 12px;
@@ -1572,16 +1519,6 @@ footer .wrap {
   .stepper span {
     max-width: 83px;
     font-size: 9px;
-  }
-  .triangle svg {
-    width: 21%;
-  }
-  .triangle {
-    gap: 5px;
-    padding-inline: 5px;
-  }
-  .formula {
-    font-size: 21px;
   }
   figcaption {
     min-width: 0;
@@ -1774,8 +1711,6 @@ footer .wrap {
 @media(max-width:420px){ #scene .speech {font-size:9px;right:0;padding:3px 6px} }
 
 @media(max-width:740px){
-  .work{grid-template-columns:34px minmax(0,1fr);column-gap:11px}
-  .work .topic{width:32px;height:32px}
   .content .work h3{font-size:23px}
   .work-links{gap:9px 17px}
   .story-meta{font-size:10.5px}

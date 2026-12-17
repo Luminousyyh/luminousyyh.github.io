@@ -21,15 +21,21 @@ I’m Yuhao Yao, a student at Zhejiang University. My projects explore recursive
 
 The [generator](tools/record_updates.py) uses the [CoRe code at c9cf39a](https://github.com/Luminousyyh/CoRE/tree/c9cf39ac30784b4241606560d53154ec236d7cad). Run it with that checkout on the Python path and its experiment dependencies installed. It writes a fresh file next to the script for comparison with [the public data](core-updates.js). Recorded with PyTorch 2.10.0 on CPU. The page itself runs entirely in the browser.
 
+### A shared square shift
+
+The [second interactive figure](https://luminousyyh.github.io/#prime-motion) moves 9 and 16 tiles into a 5 × 5 square. Each represents 2k². Switch to **Prime triples** and choose a bar to see exact counts and two witnesses using the same k. The witnesses may use different a values.
+
+Run `python tools/prime_counts.py` to regenerate [the finite example](prime-counts.js) for N = 5,000,000. The program sieves up to N and counts both sides in the central third. At k ≥ 330 the common pair would have negative sum. **Additive energy** compares ordered pair sums for two illustrative five-element sets. No conclusion about the exceptional set follows from these examples.
+
 ### How the homepage works
 
 - Four parallel text streams sample short introductions from a small set of hand-written alternatives. Click any decoded token to inspect its simulated probability. Reward is the fraction of two target terms that occur in each text.
 - Tap the illustration or the Clawd logo to get a new greeting. The character is a static SVG. The winter tree is drawn on a character grid in `winter.js`.
 - Handwriting and token playback loop while visible. Use Pause to stop the automatic motion. The page respects the browser’s reduced-motion setting.
 - Click the line from John Donne under the heading to replay the handwriting, or drag across it to control the pen. The curves in `lettering.js` are drawn for this line, with a varying pen width inspired by [Charles Babbage’s handwriting](https://www.historyforsale.com/charles-babbage-autograph-note-signed-5-23/dc350482).
-- The triangle on the research page illustrates the shifts in the paper. It does not test prime counts.
-- The two paper headings use original hand lettering drawn for this site. Their links include the full titles as accessible text. The paper PDFs use conventional typesetting.
-- Notes can be moved with a pointer or the keyboard. The selected language, theme and note positions stay in local storage. There is no analytics service or model API.
+- Each [project preview](https://luminousyyh.github.io/#projects) can be paused independently. CoRe samples the recorded training updates. Sentifox shows [task 14883](https://luminousyyh.github.io/Sentifox/#replay) at ticks 22–24 on a schematic network. The wb-exec patch is illustrative. Prime Triples reuses the paper’s geometry.
+- Both paper headings use original hand lettering. When served over HTTP, the headings retrace their strokes at the edge of the viewport and stay complete in the reading area, on hover and on focus. The static images include full alt text. The PDFs retain conventional typography.
+- [Notes](https://luminousyyh.github.io/#notes) lets each visitor write, edit, tag and move notes in their own browser. Drag the tape or use arrow keys. Arrange preserves the contents. Undo restores the last deletion before reload. Export a JSON backup to move notes to another device. Import adds new entries without overwriting the board. Clearing site data removes local notes. No server receives note content. There is no analytics service or model API.
 
 ### Editing
 

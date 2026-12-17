@@ -15,14 +15,20 @@
 <link rel="icon" type="image/svg+xml" href="clawd.svg">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=work5">
+<link rel="stylesheet" href="style.css?v=motion6">
 <link rel="stylesheet" href="core-motion.css?v=traces2">
+<link rel="stylesheet" href="notes.css?v=motion6">
+<link rel="stylesheet" href="prime-motion.css?v=motion6">
 <script defer src="core-sample.js"></script>
 <script defer src="core-updates.js?v=traces2"></script>
 <script defer src="winter.js?v=hello3"></script>
-<script defer src="site.js?v=work5"></script>
+<script defer src="site.js?v=motion6"></script>
 <script defer src="lettering.js?v=hello3"></script>
+<script defer src="notes.js?v=motion6"></script>
+<script defer src="paper-ink.js?v=motion6"></script>
 <script defer src="core-motion.js?v=traces2"></script>
+<script defer src="prime-counts.js?v=motion6"></script>
+<script defer src="prime-motion.js?v=motion6"></script>
 </head>
 <body>
 <svg style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true"><defs>
@@ -217,17 +223,20 @@
       <div class="links core-links"><a href="https://github.com/Luminousyyh/CoRE/blob/main/paper/CoRe.pdf">PDF ↗</a><a href="https://github.com/Luminousyyh/CoRE/tree/main/paper">LaTeX ↗</a><a href="https://github.com/Luminousyyh/CoRE" data-zh="代码与实验 ↗">Code &amp; experiments ↗</a></div>
       <div class="paper-meta" id="prime-triples" data-zh="Hexagon 2612.02892v1　/　2026.12.16　/　预印本">Hexagon 2612.02892v1　/　Dec 16, 2026　/　Preprint</div>
       <h3 class="pen-title"><a href="https://hexagonmath.org/2612.02892"><img src="primes-title.svg" alt="Exceptional Sets and Additive Energy for Simultaneous Prime Triples Along Pythagorean Square Shifts"></a></h3>
+      <figure id="prime-motion" hidden>
+        <div class="pm-tabs"></div>
+        <div class="pm-stage"></div>
+        <div class="pm-controls">
+          <button type="button" class="pm-toggle"></button>
+          <button type="button" class="pm-prev"><svg class="icon" aria-hidden="true"><use href="#go"/></svg></button>
+          <button type="button" class="pm-next"><svg class="icon" aria-hidden="true"><use href="#go"/></svg></button>
+          <input type="range" id="pm-range" min="30" step="30" max="300" value="30">
+          <span class="pm-value"></span>
+        </div>
+        <figcaption></figcaption>
+      </figure>
       <p data-zh="两组三素数计数，能否用同一个很小的平方位移同时实现？这份手稿研究了可能失败的偶数有多少，以及它们的加性结构。文中提出的 25/128 指数仍待独立数学复核。">Can the same small square shift work for two prime-triple counts? This draft studies how many even integers could fail and what additive structure those exceptions must have. The proposed exponent of 25/128 awaits independent mathematical review.</p>
       <div class="links"><a href="https://hexagonmath.org/2612.02892v1">Hexagon ↗</a><a href="https://hexagonmath.org/pdf/2612.02892v1">PDF ↗</a><a href="https://github.com/Luminousyyh/pythagorean-prime-triples/blob/main/verify.py" data-zh="有限核验 ↗">Finite checks ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/10144" data-zh="讨论 ↗">Discussion ↗</a></div>
-      <figure class="triangle">
-        <svg viewBox="0 0 190 146" aria-hidden="true"><path d="M36 18V118H169Z" fill="currentColor" fill-opacity=".08" stroke="currentColor" stroke-width="1.5"/><path d="M36 106H48V118" stroke="currentColor" fill="none"/><text x="17" y="73">3</text><text x="98" y="139">4</text><text x="110" y="60">5</text></svg>
-        <figcaption>
-          <span data-zh="位移背后的 3–4–5 三角形">The 3–4–5 triangle behind the shifts</span>
-          <div class="formula">18k² + 32k² = 50k²</div>
-          <output id="numbers" for="k">16,200 + 28,800 = 45,000</output>
-          <label><span id="kVal">k = 30</span><input type="range" min="30" max="300" step="30" value="30" id="k" aria-label="Square shift parameter k"></label>
-        </figcaption>
-      </figure>
     </section>
     <section id="projects">
       <h2><small>02.</small><span data-zh="代表项目">Selected projects</span></h2>
@@ -240,8 +249,32 @@
     </section>
     <section id="notes">
       <h2><small>03.</small><span data-zh="便签">Notes</span></h2>
-      <div class="notes-guide"><span data-zh="拖动便签或用方向键移动，位置保存在本机。">Drag a note or use the arrow keys. Positions stay in this browser.</span><button id="reset" data-zh="重置">Reset</button></div>
+      <div class="notes-guide">
+        <button type="button" id="new-note" data-zh="＋ 新建便签">＋ New note</button>
+        <button type="button" id="reset" data-zh="整理位置">Arrange</button>
+        <button type="button" id="export-notes" data-zh="导出">Export</button>
+        <button type="button" id="import-notes" data-zh="导入">Import</button>
+        <input type="file" id="note-file" accept="application/json,.json" hidden>
+      </div>
+      <div class="note-help" data-zh="点击便签编辑，拖动胶带或用方向键移动。内容仅存于当前浏览器，清除站点数据前请先导出。">Click to edit. Drag the tape or use arrow keys to move. Notes stay in this browser. Export before clearing site data.</div>
+      <div class="note-feedback"><span id="note-status" role="status"></span><button id="undo-note" hidden data-zh="撤销删除">Undo delete</button></div>
       <div id="board"></div>
+      <dialog id="note-editor" aria-labelledby="note-heading">
+        <form id="note-form">
+          <div class="note-heading"><strong id="note-heading"></strong><button type="button" id="close-note">×</button></div>
+          <label for="note-body" data-zh="内容">Note</label>
+          <textarea id="note-body" maxlength="2000" rows="6" required autofocus></textarea>
+          <div class="note-options">
+            <label><span data-zh="标签">Tag</span><input type="text" id="note-tag" maxlength="32" placeholder="#ideas"></label>
+            <fieldset><legend data-zh="胶带颜色">Tape</legend><div id="note-colors"></div></fieldset>
+          </div>
+          <div class="note-actions">
+            <button type="button" id="remove-note" data-zh="删除">Delete</button>
+            <button type="button" id="cancel-note" data-zh="取消">Cancel</button>
+            <button type="submit" id="save-note" data-zh="保存">Save</button>
+          </div>
+        </form>
+      </dialog>
     </section>
   </div>
 </div>
