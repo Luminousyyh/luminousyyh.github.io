@@ -78,11 +78,11 @@ function renderProjects(){
    if(code!==p.href)links.push([code,'GitHub']);
    const metric=[lang('512 updates','512 次更新'),lang('100k tasks','十万份任务'),lang('CLI plugin','命令行插件'),lang('Preprint','预印本')][i];
    const info='<a class="work-repo" href="'+code+'" aria-label="'+target+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>'+metric+'</span>'+arrow+'</a>';
-   return '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+i+'" aria-label="'+target+'" hidden></button><div><div class="work-heading"><h3><a href="'+p.href+'">'+target+'</a></h3>'+info+'</div><p>'+p.detail[+zh]+'</p><div class="work-links">'+
+   return '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+p.path+'" aria-label="'+target+'" hidden></button><div><div class="work-heading"><h3><a href="'+p.href+'">'+target+'</a></h3>'+info+'</div><p>'+p.detail[+zh]+'</p><div class="work-links">'+
      links.map(([url,label])=>'<a href="'+url+'">'+label+arrow+'</a>').join('')+'</div></div></article>'
  }).join('');
  $('#more-repos').innerHTML=moreProjects.map(([path,name,en,cn],i)=>
-   '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+(5+i)+'" aria-label="'+name+'" hidden></button><div>'+
+   '<article class="work" data-lane="'+(i%4)+'"><button type="button" class="work-preview" data-preview="'+path+'" aria-label="'+name+'" hidden></button><div>'+
    '<div class="work-heading"><h3><a href="'+repoURL+path+'">'+name+'</a></h3><a class="work-repo" href="'+repoURL+path+'" aria-label="'+name+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>'+arrow+'</a></div>'+
    '<p>'+lang(en,cn)+'</p>'+(path==='IT-Diffusion'?'<div class="work-links"><a href="#it-diffusion">'+lang('Explore the paper','查看论文原理')+arrow+'</a></div>':'')+'</div></article>').join('');
 }

@@ -11,7 +11,8 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const masterPaused = () => document.documentElement.classList.contains('paused') || reduced.matches;
   const clocks = new Map();
-  const preferences = Array.from({length:9}, () => ({paused:false, manual:false, t:0}));
+  const newPlayback = () => ({paused:false, manual:false, t:0});
+  const paperPlayback = newPlayback();
   let raf = 0, previous;
   const inView = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
@@ -40,8 +41,8 @@
       raf = 0;
     }
   }
-  function register(container, index, button, label, draw) {
-    const pref = preferences[index];
+  function register(container, pref, button, label, draw) {
+    const icon = button.querySelector('.work-toggle') || button;
     const c = {pref, draw, visible:false, playing:false};
     c.sync = () => {
       c.playing = !pref.paused && (!masterPaused() || pref.manual);
@@ -49,7 +50,6 @@
       set(button, 'aria-label', action + ' · ' + label);
       button.title = action + ' · ' + label;
       button.dataset.playing = String(c.playing);
-      const icon = index === 4 ? button : button.querySelector('.work-toggle');
       icon.innerHTML = pathIcon(c.playing ? 'pause' : 'play');
       schedule();
     };
@@ -226,6 +226,45 @@
     };
   }
 
+  function lowgear(el){
+    const steps=[tr('Observe','观察桌面'),tr('Propose','提议操作'),tr('Approval','等待确认'),tr('Act','执行操作')];
+    const captions=[tr('Read the screen','读取当前画面'),tr('Suggest a click on Save','提议点击「保存」'),
+      tr('Wait for approval','等待用户允许'),tr('Approved · click Save','已获允许，点击「保存」'),tr('Saved · action logged','已保存，操作已记录')];
+    el.innerHTML=svg(pane(16,15,164,105,8)+
+      dot(29,27,2.5,'a')+dot(38,27,2.5,'d')+dot(47,27,2.5,'b')+label(63,31,tr('Notes','便签'),11,'mid')+
+      '<path d="M16 39H180" stroke="var(--rule)"/>'+
+      '<path d="M30 53H116 M30 63H151 M30 73H85" stroke="var(--rule)" stroke-width="4" stroke-linecap="round"/>'+
+      '<path class="lg-scan" d="M20 40H176" stroke="var(--c)" stroke-width="1.5"/>'+
+      pane(103,84,63,24,5,'paper','b')+'<text class="lg-save" x="134.5" y="100" text-anchor="middle" fill="var(--b)"/>'+
+      '<rect class="lg-focus" x="99" y="80" width="71" height="32" rx="8" stroke="var(--a)" fill="none" stroke-dasharray="4 3"/>'+
+      '<path class="lg-pointer" d="M0 0L1 16L5 12L9 19L12 17L8 10L15 10Z" fill="var(--ink)" stroke="var(--surface)" stroke-linejoin="round"/>'+
+      '<path d="M207 28V109" stroke="var(--rule)" stroke-width="2"/>'+
+      steps.map((s,i)=>'<g class="lg-step" transform="translate(207 '+(28+i*27)+')">'+
+        '<circle r="7" stroke="currentColor" fill="var(--paper)"/><path stroke="currentColor" fill="none" stroke-width="1.6" d="M-3 0l2 2 4-5"/>'+
+        '<text x="15" y="4" fill="currentColor">'+s+'</text></g>').join('')+
+      '<text class="lg-message" x="16" y="143"/>');
+    const q=s=>el.querySelector(s),scan=q('.lg-scan'),focus=q('.lg-focus'),pointer=q('.lg-pointer');
+    const stages=[...el.querySelectorAll('.lg-step')],save=q('.lg-save'),msg=q('.lg-message');
+    let last=-1;
+    return t=>{
+      const u=(t+3400)%8000, i=u<1500?0:u<3000?1:u<4900?2:u<5900?3:4;
+      const move=ease((u-4900)/980);
+      set(pointer,'transform',transform(57+89*move,92+10*move-13*Math.sin(Math.PI*move),0));
+      if(i===0)set(scan,'transform','translate(0 '+74*ease(u/1500)+')');
+      if(i===last)return;
+      last=i;
+      set(scan,'opacity',i===0?1:0);
+      set(focus,'opacity',i>0&&i<4?1:0);
+      stages.forEach((stage,n)=>{
+        set(stage,'color',n<i?'var(--b)':n===i?'var(--a)':'var(--muted)');
+        set(stage.querySelector('circle'),'fill',n===i?'currentColor':'var(--paper)');
+        set(stage.querySelector('path'),'opacity',n<i?1:0);
+      });
+      save.textContent=i===4?tr('✓ Saved','✓ 已保存'):tr('Save','保存');
+      msg.textContent=captions[i];
+    };
+  }
+
   function harness(el){
     el.innerHTML=svg(pane(12,22,115,90,7)+pane(193,22,115,90,7)+
       '<path d="M12 43H127M193 43H308M127 68H193" stroke="var(--rule)"/>'+
@@ -335,32 +374,36 @@
     };
   }
 
-  const repos = document.querySelector('#repos');
+  // Bind the figure, its label and its playback state to the same repository.
+  const preview = (render,en,cn) => ({render,en,cn,playback:newPlayback()});
+  const previews = new Map([
+    ['CoRE',preview(solver,'CoRe training loss and the predicted Sudoku','CoRe 训练损失与数独预测')],
+    ['Sentifox',preview(network,'SentiFox recorded model decisions','SentiFox 模型协作记录')],
+    ['skill-wb-exec',preview(auditPreview,'wb-exec example patch and review','wb-exec 补丁与审查示例')],
+    ['pythagorean-prime-triples',preview(squarePreview,'Prime Triples, rearranging square tiles','素数三元组，重排方格')],
+    ['lowgear',preview(lowgear,'Lowgear desktop approval demo','Lowgear 桌面操作确认示意')],
+    ['ernie-harness',preview(harness,'ERNIE Harness shared goal','ERNIE Harness 共享目标')],
+    ['IT-Diffusion',preview(inpaint,'IT-Diffusion inpainting illustration','IT-Diffusion 图像修复示意')],
+    ['a2a_robustness_project',preview(corruption,'Multimodal corruption illustration','多模态联合扰动示意')],
+    ['laya-decide',preview(gate,'laya-decide example confirmation gate','laya-decide 确认判定示例')]
+  ]);
   function mountProjects() {
     for (const [el] of clocks) {
       if (el.isConnected) continue;
       inView.unobserve(el);
       clocks.delete(el);
     }
-    const descriptions = [
-      tr('CoRe training loss and the predicted Sudoku','CoRe 训练损失与数独预测'),
-      tr('SentiFox recorded model decisions','SentiFox 模型协作记录'),
-      tr('wb-exec example patch and review','wb-exec 补丁与审查示例'),
-      tr('Prime Triples, rearranging square tiles','素数三元组，重排方格'), '',
-      tr('ERNIE Harness shared goal','ERNIE Harness 共享目标'),
-      tr('IT-Diffusion inpainting illustration','IT-Diffusion 图像修复示意'),
-      tr('Multimodal corruption illustration','多模态联合扰动示意'),
-      tr('laya-decide example confirmation gate','laya-decide 确认判定示例')
-    ];
     document.querySelectorAll('#projects [data-preview]').forEach(el => {
-      const i=+el.dataset.preview;
-      const draw=[solver,network,auditPreview,squarePreview,null,harness,inpaint,corruption,gate][i](el);
+      const project=previews.get(el.dataset.preview);
+      if (!project || clocks.has(el)) return;
+      const draw=project.render(el);
       el.insertAdjacentHTML('beforeend','<span class="work-toggle"></span>');
       el.hidden=false;
-      register(el,i,el,descriptions[i],draw);
+      register(el,project.playback,el,tr(project.en,project.cn),draw);
     });
   }
-  new MutationObserver(mountProjects).observe(repos,{childList:true});
+  const projectObserver = new MutationObserver(mountProjects);
+  document.querySelectorAll('#repos, #more-repos').forEach(el=>projectObserver.observe(el,{childList:true}));
   mountProjects();
 
   // The second paper. Keep the same k when switching between the first two views.
@@ -406,7 +449,7 @@
       '<div class="pm-eval"></div><div class="pm-bar"><i></i><i></i></div>'+
       '<div class="pm-remainder"></div></div></div>';
     motion=moveTiles(stage);
-    motion(preferences[4].t);
+    motion(paperPlayback.t);
     paint=() => {
       const sq=rows[row].k**2;
       get('.pm-eval').textContent=num(18*sq)+' + '+num(32*sq)+' = '+num(50*sq);
@@ -511,7 +554,7 @@
     slider.oninput=()=>pick(scene===2?+slider.value:rows.findIndex(r=>r.k===+slider.value));
     mountScene();
     fig.hidden=false;
-    clock=register(fig,4,get('.pm-toggle'),tr('Paper animation','论文动画'),(t,dt)=>{
+    clock=register(fig,paperPlayback,get('.pm-toggle'),tr('Paper animation','论文动画'),(t,dt)=>{
       if (motion) motion(t);
       elapsed+=dt;
       const interval=[3700,3900,1850][scene];
