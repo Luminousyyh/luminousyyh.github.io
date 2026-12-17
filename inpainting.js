@@ -10,6 +10,41 @@
   const w=240,h=150,T=60, size=w*h;
   let step=21,mode=0,seed=438,paused=false,manual=false,visible=false,timer;
   const running=()=>!paused&&(!master()||manual);
+  // Keep native MathML for screen readers and as a no-font fallback. Browsers
+  // otherwise replace the hand-drawn variables with math italic Unicode glyphs.
+  function hand(node){
+    const tag=node.localName;
+    const part=document.createElement('span');
+    part.className='ink-'+tag+' '+(node.getAttribute('class')||'');
+    if(tag==='mover'){
+      part.classList.add(node.lastElementChild.textContent==='^'?'ink-hat':'ink-line');
+      part.append(hand(node.firstElementChild));
+    }else if(node.childElementCount){
+      for(const child of node.children)part.append(hand(child));
+    }else part.textContent=node.textContent;
+    return part;
+  }
+  function fit(){
+    for(const art of fig.querySelectorAll('.ink-math')){
+      if(art.closest('.it-values'))continue;
+      const available=art.parentNode.clientWidth;
+      if(!available)continue;
+      art.style.fontSize='';
+      const width=art.getBoundingClientRect().width;
+      if(width>available-6)art.style.fontSize=(parseFloat(getComputedStyle(art).fontSize)*(available-6)/width)+'px';
+    }
+  }
+  document.fonts.load('26px YaoPenMath','μ0α').then(fonts=>{
+    if(!fonts.length)return;
+    for(const math of fig.querySelectorAll('math')){
+      const ink=hand(math);ink.setAttribute('aria-hidden','true');
+      math.after(ink);
+    }
+    fig.classList.add('has-ink');
+    new ResizeObserver(fit).observe(q('.it-formula'));
+    q('.it-defs').addEventListener('toggle',fit);
+    fit();
+  }).catch(()=>{});
   function random(s){
     return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return (s+0.5)/4294967296;};
   }
@@ -118,10 +153,13 @@
     range.setAttribute('aria-label',tr('Reverse updates','逆扩散步数'));
     view.putImageData(frames[step],0,0);
     q('output').textContent='t = '+(T-step);
-    const [a,b,s]=coeff[step]||[0,1,0];
-    q('.it-expression').textContent=step===T?tr('Complete · t = 0','完成 · t = 0'):
-      'xₜ₋₁ = '+a.toFixed(3)+' xₜ + '+b.toFixed(3)+' x̂₀ + '+s.toFixed(3)+' ε';
-    q('.it-fixed').textContent=tr('Visible pixels fixed','可见像素保持不变');
+    const t=Math.max(T-step,1);
+    q('.it-transition').textContent='t = '+t+' → '+(t-1);
+    const values=coeff[T-t];
+    fig.querySelectorAll('.it-values>div').forEach((cell,k)=>{
+      cell.querySelector('output').textContent=values[k].toFixed(3);
+      cell.querySelector('i').style.transform='scaleX('+values[k]+')';
+    });
     q('.it-prev').setAttribute('aria-label',tr('Previous step','上一步'));
     q('.it-next').setAttribute('aria-label',tr('Next step','下一步'));
     q('.it-prev').disabled=step===0;q('.it-next').disabled=step===T;

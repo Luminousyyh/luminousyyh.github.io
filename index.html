@@ -31,8 +31,9 @@
 <script defer src="core-motion.js?v=traces2"></script>
 <script defer src="prime-counts.js?v=tabby1"></script>
 <link rel="stylesheet" href="portfolio.css?v=5">
-<link rel="stylesheet" href="inpainting.css?v=1">
-<script defer src="inpainting.js?v=1"></script>
+<link rel="preload" href="fonts/pen-math.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="inpainting.css?v=pen3">
+<script defer src="inpainting.js?v=pen3"></script>
 <script defer src="prime-motion.js?v=portfolio4"></script>
 <script defer src="wb-motion.js?v=4"></script>
 </head>
@@ -298,7 +299,21 @@
           <button type="button" class="it-next">→</button>
           <button type="button" class="it-finish" data-zh="看结果">Finish</button>
         </div>
-        <div class="it-math"><span class="it-expression"></span><small class="it-fixed"></small></div>
+        <div class="it-formula">
+          <div class="it-equation-head"><span data-zh="后验均值与掩膜更新">Posterior mean &amp; mask update</span><output class="it-transition"></output></div>
+          <div class="it-mean"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>μ</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mrow class="it-term-state"><mfrac><mrow><msqrt><msub><mi>α</mi><mi>t</mi></msub></msqrt><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>α</mi><mo>¯</mo></mover><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>)</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>α</mi><mo>¯</mo></mover><mi>t</mi></msub></mrow></mfrac><msub><mi>x</mi><mi>t</mi></msub></mrow><mo>+</mo><mrow class="it-term-prior"><mfrac><mrow><msqrt><msub><mover accent="true"><mi>α</mi><mo>¯</mo></mover><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></msqrt><msub><mi>β</mi><mi>t</mi></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>α</mi><mo>¯</mo></mover><mi>t</mi></msub></mrow></mfrac><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub></mrow></math></div>
+          <div class="it-rule"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>x</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>=</mo><mi>M</mi><mo>⊙</mo><msub><mi>x</mi><mn>0</mn></msub><mo>+</mo><mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>M</mi><mo>)</mo></mrow><mo>⊙</mo><mrow><mo>(</mo><msub><mi>μ</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mrow class="it-term-noise"><msub><mi>σ</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mi>ε</mi></mrow><mo>)</mo></mrow></math></div>
+          <div class="it-values">
+            <div class="it-term-state"><span data-zh="当前状态">Current state</span><div><output></output><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>x</mi><mi>t</mi></msub></math></div><div class="it-meter"><i></i></div></div>
+            <div class="it-term-prior"><span data-zh="干净估计">Clean estimate</span><div><output></output><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mover accent="true"><mi>x</mi><mo>^</mo></mover><mn>0</mn></msub></math></div><div class="it-meter"><i></i></div></div>
+            <div class="it-term-noise"><span data-zh="噪声">Noise</span><div><output></output><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mi>ε</mi></math></div><div class="it-meter"><i></i></div></div>
+          </div>
+          <details class="it-defs"><summary data-zh="这些系数如何计算？">How are the coefficients computed?</summary>
+            <div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msub><mi>α</mi><mi>t</mi></msub><mo>=</mo><mn>1</mn><mo>−</mo><msub><mi>β</mi><mi>t</mi></msub><mo>,</mo><mspace width=".7em"/><msub><mover accent="true"><mi>α</mi><mo>¯</mo></mover><mi>t</mi></msub><mo>=</mo><munderover><mo>∏</mo><mrow><mi>s</mi><mo>=</mo><mn>1</mn></mrow><mi>t</mi></munderover><msub><mi>α</mi><mi>s</mi></msub></math></div>
+            <div><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><msup><msub><mi>σ</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mn>2</mn></msup><mo>=</mo><msub><mi>β</mi><mi>t</mi></msub><mfrac><mrow><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>α</mi><mo>¯</mo></mover><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub></mrow><mrow><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>α</mi><mo>¯</mo></mover><mi>t</mi></msub></mrow></mfrac><mo>,</mo><mspace width=".7em"/><mi>ε</mi><mo>∼</mo><mi>𝒩</mi><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mi>I</mi><mo>)</mo></mrow></math></div>
+            <p data-zh="M 为 1 的像素直接保留，M 为 0 的像素按后验更新。三条短线显示相应项的系数，彼此无需相加为 1。这里选用 60 步余弦日程，最终一步的噪声系数为 0。">M equals 1 at visible pixels and 0 inside the mask. The bars show coefficients, which need not sum to one. This demo uses a 60-step cosine schedule. The final update adds no noise.</p>
+          </details>
+        </div>
         <figcaption data-zh="拖动滑块观察缺失区域。每一步都原样复制已知像素，缺失部分根据当前状态、固定的干净估计和高斯噪声更新。示意实验把原画作为理想估计，用来单独观察采样公式，不评估训练模型的修复能力。">Scrub through the missing region. Each step copies the visible pixels and updates the rest using the current state, a clean estimate and Gaussian noise. This illustration uses the original scene as an ideal estimate to isolate the sampling rule. It does not measure a trained model.</figcaption>
       </figure>
       <p data-zh="修复图像时，怎样补全缺失部分，又不改动已知像素？我们把可见区域作为解码时的辅助信息。训练时按信噪比为重建误差加权，采样时把后验更新限制在遮挡区域。">How can a diffusion model fill a hole without changing the pixels we already have? We treat the visible region as side information for decoding. The training loss weights reconstruction errors by signal-to-noise ratio, and the sampler confines its posterior updates to the missing region.</p>
