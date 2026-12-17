@@ -2,7 +2,14 @@
 
 [**luminousyyh.github.io ↗**](https://luminousyyh.github.io/) · [Research](https://luminousyyh.github.io/#research) · [Projects](https://luminousyyh.github.io/#projects) · [Notes](https://luminousyyh.github.io/#notes)
 
-My bilingual homepage brings together my [CoRe paper](https://github.com/Luminousyyh/CoRE), [Hexagon preprint](https://hexagonmath.org/2612.02892) and [Sentifox lab](https://luminousyyh.github.io/Sentifox/). Tap Clawd for a greeting, or switch to winter.
+I’m Yuhao Yao, a student at Zhejiang University. My projects explore recursive reasoning, multi-agent systems and additive number theory.
+
+| Featured work | Explore |
+|:--|:--|
+| [CoRe](https://github.com/Luminousyyh/CoRE) | [Inspect a solver’s board at each training update](https://luminousyyh.github.io/#core-motion) |
+| [Sentifox](https://github.com/Luminousyyh/Sentifox) | [Follow task handoffs among 100,000 simulated agents](https://luminousyyh.github.io/Sentifox/) |
+| [wb-exec](https://github.com/Luminousyyh/skill-wb-exec) | Delegate a coding task and inspect the resulting diff |
+| [Prime Triples](https://github.com/Luminousyyh/pythagorean-prime-triples) | [Read the Hexagon preprint](https://hexagonmath.org/2612.02892) · [Explore the shared shifts](https://luminousyyh.github.io/#prime-triples) |
 
 ### A Sudoku you can scrub
 

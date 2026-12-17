@@ -4,18 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f5">
-<title>Yuhao Yao · Luminousyyh</title>
-<meta name="description" content="Yuhao Yao, a student at Zhejiang University. Research notes and open-source projects in AI agents, diffusion models and number theory.">
+<title>Yuhao Yao · Research and projects</title>
+<meta name="description" content="Yuhao Yao at Zhejiang University. Explore CoRe, Sentifox, wb-exec and a preprint on prime triples along Pythagorean square shifts.">
+<meta name="author" content="Yuhao Yao">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yuhao Yao · Research and projects">
+<meta property="og:description" content="Recursive reasoning, multi-agent systems and additive number theory at Zhejiang University.">
+<meta property="og:url" content="https://luminousyyh.github.io/">
 <link rel="canonical" href="https://luminousyyh.github.io/">
 <link rel="icon" type="image/svg+xml" href="clawd.svg">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=pen4">
+<link rel="stylesheet" href="style.css?v=work5">
 <link rel="stylesheet" href="core-motion.css?v=traces2">
 <script defer src="core-sample.js"></script>
 <script defer src="core-updates.js?v=traces2"></script>
 <script defer src="winter.js?v=hello3"></script>
-<script defer src="site.js?v=pen4"></script>
+<script defer src="site.js?v=work5"></script>
 <script defer src="lettering.js?v=hello3"></script>
 <script defer src="core-motion.js?v=traces2"></script>
 </head>
@@ -52,24 +57,43 @@
   </div>
 </header>
 <svg height="0" width="0" class="stamps" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="topic0" viewBox="0 0 36 36"><g fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 9 2 17.7l8.2 8M26 10l8 8.5-8 8M22 3l-8 30"/></g></symbol>
-<symbol id="topic1" viewBox="0 0 36 36" fill="currentColor"><circle cx="4" cy="4" r="1.9"/><circle cx="11" cy="4" r="1.5"/><circle cx="18" cy="4" r="1.2"/><circle cx="25" cy="4" r="0.9"/><circle cx="32" cy="4" r="0.5"/><circle cx="4" cy="11" r="2.2"/><circle cx="11" cy="11" r="1.9"/><circle cx="18" cy="11" r="1.5"/><circle cx="25" cy="11" r="1.2"/><circle cx="32" cy="11" r="0.9"/><circle cx="4" cy="18" r="2.5"/><circle cx="11" cy="18" r="2.2"/><circle cx="18" cy="18" r="1.9"/><circle cx="25" cy="18" r="1.5"/><circle cx="32" cy="18" r="1.2"/><circle cx="4" cy="25" r="2.9"/><circle cx="11" cy="25" r="2.5"/><circle cx="18" cy="25" r="2.2"/><circle cx="25" cy="25" r="1.9"/><circle cx="32" cy="25" r="1.5"/><circle cx="4" cy="32" r="3.2"/><circle cx="11" cy="32" r="2.9"/><circle cx="18" cy="32" r="2.5"/><circle cx="25" cy="32" r="2.2"/><circle cx="32" cy="32" r="1.9"/></symbol>
-<symbol id="topic2" viewBox="0 0 36 36" fill="currentColor"><path d="m7 24 10-18 12 20-22-2 11-6 11 8m-12-20 1 12" stroke="currentColor" fill="none" stroke-width="2.2"/><circle cx="7" cy="24" r="5.6"/><circle cx="17" cy="6" r="5.4"/><circle cx="29" cy="26" r="6"/><circle cx="18" cy="18" r="3.2"/></symbol>
-<symbol id="topic3" viewBox="0 0 36 36"><g stroke="currentColor" stroke-width="2.6" fill="none" stroke-linejoin="round"><path d="M3 30V5l30 25zM3 22h8v8"/><path d="M17 5v8m-4-4h8M29 12v6m-3-3h6" stroke-width="1.9" stroke-linecap="round"/></g></symbol>
+<symbol id="topic0" viewBox="0 0 36 36">
+  <g stroke="currentColor" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="3" y="4" width="26" height="26" rx="4"/><path d="M12 4v26M20 4v9M3 13h26M3 21h11"/>
+    <path d="M19 25a7 7 0 1 1 7 7m-8-4 1-4 4 1" stroke="var(--tone)" stroke-width="2.6"/>
+  </g><path d="M6 7h3v3H6zM15 16h3v3h-3zM23 7h3v3h-3z" fill="currentColor"/>
+</symbol>
+<symbol id="topic1" viewBox="0 0 36 36">
+  <g fill="none" stroke="currentColor" stroke-width="2.35" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M3 3l10 7h10L33 3l-2 11 3 8-16 11L2 22l3-8Z"/>
+    <path d="M5 14l9 6 4 10 4-10 9-6" stroke="var(--tone)"/>
+  </g><path d="M8 17l5 2-1 2-3-1zm20 0-5 2 1 2 3-1zM15 27h6l-3 4z" fill="currentColor"/>
+</symbol>
+<symbol id="topic2" viewBox="0 0 36 36">
+  <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2.5" y="5" width="27" height="23" rx="4"/><path d="M3 11h26M8 16l4 4-4 4M16 24h4"/>
+    <path d="M22 27h11m-4-4 4 4-4 4" stroke="var(--tone)" stroke-width="3"/>
+  </g>
+</symbol>
+<symbol id="topic3" viewBox="0 0 36 36">
+  <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 30V6l27 24H4Zm0-7h7v7"/><path d="M18 4v8m-4-4h8M29 11v6m-3-3h6" stroke="var(--tone)" stroke-width="2"/>
+  </g>
+</symbol>
 </defs></svg>
 <main>
 <section id="about" class="wrap">
   <div class="hero">
     <div class="heading">
       <a class="kicker" href="https://www.zju.edu.cn/" target="_blank" rel="noopener"><span class="seal"><img src="zju.png" alt="" width="318" height="253"></span><span data-zh="浙江大学 · 在读学生">Zhejiang University <span class="separator">·</span> Student</span></a>
-      <h1 data-zh="关于<em>我。</em>">About <em>me.</em></h1>
+      <h1 lang="en">Yuhao <em>Yao.</em></h1>
     </div>
     <button id="inscription" type="button" lang="en" aria-label="Batter my heart,three-person'd god">
       <span>Batter my heart,three-person'd god</span>
       <svg viewBox="0 0 906 114" aria-hidden="true" hidden></svg>
     </button>
     <div class="intro">
-      <p data-zh="我是 Yuhao。我为编程智能体做工具，用扩散模型修复图像，也在研究素数里的规律。">I’m Yuhao. I build tools for coding agents, restore images with diffusion models, and look for patterns in prime numbers.</p>
+      <p data-zh="我研究递归模型如何解题、智能体如何协作，也关注加法数论中的素数三元组。">I study how recursive models solve puzzles, how agents share work, and how primes line up under square shifts.</p>
       <div class="actions">
         <button id="playback" class="primary"><svg class="icon"><use href="#pause"/></svg><span>Pause</span></button>
         <button id="resample"><svg class="icon"><use href="#refresh"/></svg><span data-zh="重新采样">Resample</span></button>
@@ -97,7 +121,7 @@
         <span data-zh="词元概率">Token probabilities</span>
         <button id="info" aria-label="About the simulation" aria-expanded="false" aria-controls="explainer">i</button>
         <span class="sim-label" data-zh="模拟">SIM</span>
-        <div id="explainer" hidden data-zh="这是浏览器中的生成模拟。文案来自我的公开项目，柱高与对数概率用于演示。奖励只计算关键词命中率。点击文字可查看每个词元的数值。">This is a local simulation. The text comes from my public projects. Token probabilities are illustrative. Reward measures keyword matches. Select a word to inspect its probability.</div>
+        <div id="explainer" hidden data-zh="点项目名进入演示或代码仓库，点词元查看模拟概率。每条介绍有两个目标词，每命中一个得 0.5 分。分数只反映文案，不评价项目。">Select a title to open the project or a word to inspect its simulated probability. Each of two target words earns 0.5 points. The score describes the text, not the project.</div>
       </div>
       <div class="branch">
         <div id="plots"></div>
@@ -105,7 +129,7 @@
           <path d="M0 35C48 35 32 140 80 140"/><path d="M0 105C40 105 43 140 80 140"/>
           <path d="M0 175C40 175 43 140 80 140"/><path d="M0 245C48 245 32 140 80 140"/>
         </svg>
-        <div class="pi"><span>π<sub>θ</sub></span><small>Policy</small></div>
+        <div class="pi"><span>π<sub>θ</sub></span><small data-zh="策略">Policy</small></div>
       </div>
       <div class="stepper">
         <span id="traceLabel"></span>
@@ -115,10 +139,10 @@
     </aside>
   </div>
   <div class="rewards">
-    <div class="score-head"><h2 data-zh="奖励">Reward</h2><span id="count"></span><span class="mean"><span data-zh="批次均值">Batch mean</span> <b id="mean">—</b></span></div>
+    <div class="score-head"><h2 data-zh="关键词奖励">Keyword reward</h2><span id="count"></span><span class="mean"><span data-zh="批次均值">Batch mean</span> <b id="mean">—</b></span></div>
     <div id="scores"></div>
   </div>
-  <div class="tail"><a href="#research"><svg class="icon"><use href="#go"/></svg><span data-zh="继续阅读">Scroll to explore</span></a><span data-zh="四路并行采样 · 模拟概率">4 parallel rollouts · simulated probabilities</span></div>
+  <div class="tail"><a href="#research"><svg class="icon"><use href="#go"/></svg><span data-zh="继续阅读">Scroll to explore</span></a><span data-zh="点击项目名查看详情 · 词元概率为模拟值">Open a title to explore · simulated probabilities</span></div>
 </section>
 <div class="wrap below">
   <aside class="bio">
@@ -126,7 +150,7 @@
       <img class="portrait" src="avatar.jpg" width="94" height="94" alt="Yuhao Yao · @Luminousyyh">
     </a>
     <h2>Yuhao Yao</h2><p class="school"><a href="https://www.zju.edu.cn/" target="_blank" rel="noopener"><span class="seal"><img src="zju.png" alt="" width="318" height="253"></span><span data-zh="浙江大学">Zhejiang University</span></a></p>
-    <p data-zh="最近在做三件事：给智能体设计好用的工具，从残缺的图像中恢复信息，研究素数表示中的共同平方位移。">I work on tools for coding agents, image inpainting with diffusion models, and square shifts in prime representations.</p>
+    <p data-zh="我在浙江大学读书。最近，我用数独研究模型什么时候会丢掉正确答案，也在模拟十万个智能体如何通过局部交流完成分工。">I’m a student at Zhejiang University. I use Sudoku to study when a model loses a correct answer. I also simulate how 100,000 agents divide up work by talking to their neighbors.</p>
     <a href="https://github.com/Luminousyyh"><svg class="icon"><use href="#github"/></svg>@Luminousyyh</a>
     <div class="email"><a href="mailto:yaoyuhao03@zju.edu.cn"><svg class="icon"><use href="#mail"/></svg>yaoyuhao03@zju.edu.cn</a>
     <button id="copyEmail" aria-label="Copy email address"><svg class="icon"><use href="#copy"/></svg></button></div>
@@ -189,9 +213,9 @@
           <button type="button" class="cm-speed">1×</button>
         </div>
       </figure>
-      <p data-zh="递归模型可能在中途解出数独，又在最后一步丢掉正确答案。我用三种训练规则比较不同轨迹如何获得梯度，并研究应该在哪一步读出答案。五组配对微调均有改善，从头训练的结果仍不确定。">A recursive model can solve a Sudoku and then lose the answer. I compare three ways to train competing trajectories and study when to read the solution. Winner replay helped across five matched fine-tunes. The from-scratch comparison was inconclusive.</p>
+      <p data-zh="模型解出数独后，继续推理会把答案改错吗？我对五次验证实验做了事后分析。其中一次，允许每条轨迹各自选择保留答案的时刻，任选四条都至少答对了 2,048 题中的 2,004 题。如果所有题必须在同一步读出，即使对照组可以用标准答案从八条轨迹中挑选，也最多答对 2,000 题。其余四次没有出现这一优势。">Can a solver overwrite a correct answer? In a post-hoc analysis of five Sudoku validation runs, one stood out. With separate read times, every four-chain subset solved at least 2,004 of 2,048 puzzles. Even with the answer key, a selector using all eight chains solved at most 2,000 if every puzzle had to be read at the same step. The other four runs showed no such advantage.</p>
       <div class="links core-links"><a href="https://github.com/Luminousyyh/CoRE/blob/main/paper/CoRe.pdf">PDF ↗</a><a href="https://github.com/Luminousyyh/CoRE/tree/main/paper">LaTeX ↗</a><a href="https://github.com/Luminousyyh/CoRE" data-zh="代码与实验 ↗">Code &amp; experiments ↗</a></div>
-      <div class="paper-meta" data-zh="Hexagon 2612.02892v1　/　2026.12.16　/　预印本">Hexagon 2612.02892v1　/　Dec 16, 2026　/　Preprint</div>
+      <div class="paper-meta" id="prime-triples" data-zh="Hexagon 2612.02892v1　/　2026.12.16　/　预印本">Hexagon 2612.02892v1　/　Dec 16, 2026　/　Preprint</div>
       <h3 class="pen-title"><a href="https://hexagonmath.org/2612.02892"><img src="primes-title.svg" alt="Exceptional Sets and Additive Energy for Simultaneous Prime Triples Along Pythagorean Square Shifts"></a></h3>
       <p data-zh="两组三素数计数，能否用同一个很小的平方位移同时实现？这份手稿研究了可能失败的偶数有多少，以及它们的加性结构。文中提出的 25/128 指数仍待独立数学复核。">Can the same small square shift work for two prime-triple counts? This draft studies how many even integers could fail and what additive structure those exceptions must have. The proposed exponent of 25/128 awaits independent mathematical review.</p>
       <div class="links"><a href="https://hexagonmath.org/2612.02892v1">Hexagon ↗</a><a href="https://hexagonmath.org/pdf/2612.02892v1">PDF ↗</a><a href="https://github.com/Luminousyyh/pythagorean-prime-triples/blob/main/verify.py" data-zh="有限核验 ↗">Finite checks ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/10144" data-zh="讨论 ↗">Discussion ↗</a></div>
@@ -206,9 +230,12 @@
       </figure>
     </section>
     <section id="projects">
-      <h2><small>02.</small><span data-zh="开源项目">Selected projects</span></h2>
-      <a class="fox-lab" href="https://luminousyyh.github.io/Sentifox/"><img src="sentifox.svg" alt="" width="43" height="43"><span><strong>Sentifox</strong><small data-zh="重放十万个智能体的任务交接，比较四种组队策略。">Replay a 100,000-agent simulation and compare four ways to form teams.</small></span><span aria-hidden="true">↗</span></a>
+      <h2><small>02.</small><span data-zh="代表项目">Selected projects</span></h2>
       <div id="repos"></div>
+      <details class="more-work">
+        <summary><span data-zh="其他开源项目">More open-source projects</span><svg class="icon" aria-hidden="true"><use href="#go"/></svg></summary>
+        <div id="more-repos"></div>
+      </details>
       <a class="all" href="https://github.com/Luminousyyh?tab=repositories" data-zh="查看全部 GitHub 仓库 ↗">All repositories on GitHub ↗</a>
     </section>
     <section id="notes">

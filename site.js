@@ -11,50 +11,102 @@ let zh=store.get('lang')==='zh', winter=store.get('season')==='winter';
 const lang=(en,cn)=>zh?cn:en;
 const arrow='<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
 const repoURL='https://github.com/Luminousyyh/';
-const projects=[
- ['skill-wb-exec','wb-exec','A coding agent can hand off a task to another CLI, then inspect the actual changes before accepting them.','让编程智能体把任务交给另一个命令行工具，执行后拿回真实的代码差异，逐项检查。'],
- ['ernie-harness','ERNIE Harness','A terminal and a web workbench for the same coding agent, with persistent goals and evaluation tools.','在终端和网页中使用同一个编程智能体，支持持久化目标与评测工具。'],
- ['IT-Diffusion','IT-Diffusion','Image inpainting with diffusion models. I study how the information left in a damaged image can guide reconstruction.','用扩散模型修复图像，研究如何利用受损图像中留存的信息来指导重建。'],
- ['CoRE','CoRe','A recursive puzzle solver that explores competing trajectories and replays the winner.','探索多条递归解题轨迹，并用相同的噪声重放表现最好的候选。'],
- ['laya-decide','laya-decide','A local model for deciding when a coding agent should proceed with file and command actions.','用本地模型判断编程智能体的文件操作和命令是否可以执行。']
+// These four records drive the project introductions, score labels and links.
+const featured=[
+ {
+  name:['CoRe','CoRe'], topic:['Recursive reasoning','递归推理'],
+  path:'CoRE', href:'#core-motion', action:['Explore the solver','交互演示'],
+  detail:['Follow 512 training updates on a single Sudoku, then compare two ways of choosing an answer on a separate validation puzzle.','在一道数独上回看 512 次训练更新，再用另一道验证题比较两种选择答案的方法。'],
+  terms:[['Sudoku','answer'],['数独','答案']],
+  samples:[
+    ['A model can solve a Sudoku and then lose the answer. When should it stop?','模型解出数独后，继续推理反而可能改错答案。该在哪一步停下来？'],
+    ['Watch a small model learn one Sudoku, one update at a time.','拖动训练曲线，逐步看一个小模型如何学会填完一道数独。'],
+    ['Which path should get the gradient, and which answer should the solver keep?','哪条轨迹应该接收梯度？解题时，又应该保留哪一步的答案？']
+  ]
+ },
+ {
+  name:['Sentifox','Sentifox'], topic:['Agent simulation','多智能体仿真'],
+  path:'Sentifox', href:'https://luminousyyh.github.io/Sentifox/', action:['Replay a handoff','重放交接'],
+  detail:['Follow a task through a network of 100,000 simulated agents. Compare how four strategies form teams and pass work between them.','在十万个仿真智能体组成的网络中追踪一项任务，比较四种策略下的组队与交接过程。'],
+  terms:[['agents','teams'],['智能体','组队']],
+  samples:[
+    ['How do 100,000 simulated agents form teams when each can talk only to its neighbors?','十万个仿真智能体只能和各自的邻居交流。它们如何组队？'],
+    ['Follow one task as agents pass it to neighbors with different skills.','跟踪一项任务，看智能体怎样把它交给拥有不同技能的邻居。'],
+    ['Trust and skill shape which agents join teams and when they move on.','技能和信任影响智能体如何组队，也影响它们何时离队。']
+  ]
+ },
+ {
+  name:['wb-exec','wb-exec'], topic:['Coding tools','编程工具'],
+  path:'skill-wb-exec', href:repoURL+'skill-wb-exec', action:['View plugin','查看插件'],
+  detail:['Delegate a coding task to a second command-line agent, then review its report alongside the actual diff.','把编程任务交给另一个命令行智能体，再对照实际代码差异审查任务报告。'],
+  terms:[['agent','diff'],['智能体','差异']],
+  samples:[
+    ['One agent writes the patch. Another checks the diff before accepting it.','一个智能体写补丁，另一个检查代码差异，再决定是否接受。'],
+    ['I built a plugin that lets a coding agent hand a test or refactor to another CLI.','我写了一个插件，让编程智能体把测试或重构任务交给另一个命令行工具。'],
+    ['What actually changed? The reviewer gets the diff alongside the task report.','代码究竟改了哪里？审查者可以对照任务报告和实际差异。']
+  ]
+ },
+ {
+  name:['Prime Triples','素数三元组'], topic:['Additive number theory','加法数论'],
+  path:'pythagorean-prime-triples', href:'#prime-triples', action:['Read the study','查看预印本'],
+  detail:['Explore the 3–4–5 geometry behind the shifts. The public repository contains the manuscript and a script for checking its finite calculations.','调节同一个参数，观察勾股数 3、4、5 如何生成三个位移。仓库提供手稿和有限计算核验脚本。'],
+  terms:[['primes','shift'],['素数','位移']],
+  samples:[
+    ['Can two triples of primes share one square shift? I study which even numbers might be exceptions.','两组素数三元组能否共用一个平方位移？我研究哪些偶数可能成为例外。'],
+    ['The sides of a 3–4–5 triangle give the three shift sizes in my preprint.','把勾股数 3、4、5 分别平方再翻倍，就得到预印本里的三个位移系数。'],
+    ['Counting exceptional cases is one way to study a pattern in the primes.','要理解素数的规律，也可以先估计有多少个例外。']
+  ]
+ }
 ];
-// Each text is written beforehand. The two highlighted terms form a simple, reproducible reward rule.
-const lanes=[
- [['Coding agents','编程智能体'],['wb-exec','diff'],[
- ['I built wb-exec to let one coding agent delegate a task to another and review the actual diff.','我写了 wb-exec，让一个编程智能体把任务交给另一个，再检查实际产生的 diff。'],
- ['In ERNIE Harness, the same coding agent works in a terminal and a web workbench.','在 ERNIE Harness 里，终端和网页工作台共用同一个编程智能体。'],
- ['With wb-exec, I can hand off a small coding task and keep the review in one place.','用 wb-exec 分派小型编程任务，返回后可以在原来的对话里审查代码。']]],
- [['Diffusion models','扩散模型'],['inpainting','diffusion','图像修复','扩散'],[
- ['I use diffusion models for image inpainting. How much can a small patch tell us about a missing one?','我用扩散模型做图像修复。一小块残留的画面，能告诉我们多少关于缺失区域的信息？'],
- ['My work on inpainting starts with a question. Which parts of the original image are still visible?','做图像修复时，我最先问的是，原始图像中还有哪些信息是可见的？'],
- ['In IT-Diffusion, I explore how the pattern of missing pixels changes the task of image inpainting.','在 IT-Diffusion 里，我研究像素缺失的方式如何影响扩散模型的图像修复。']]],
- [['Social simulation','社会仿真'],['Sentifox','memory','Sentifox','记忆'],[
- ['In Sentifox, agents form opinions and pass them along a changing social network.','在 Sentifox 里，智能体形成自己的观点，再通过不断变化的社交网络传播。'],
- ['I gave each agent in Sentifox a memory so its past interactions can shape the next conversation.','我给 Sentifox 里的智能体加入记忆，让过去的互动影响下一次对话。'],
- ['How do echo chambers form? I simulate conversations between agents with beliefs, goals and memory.','回音室是如何形成的？我模拟具有信念、目标和记忆的智能体之间的对话。']]],
- [['Number theory','数论'],['primes','square','素数','平方'],[
- ['I study how triples of primes line up under a shared square shift, and which even numbers might be exceptions.','我研究两组三素数如何在同一平方位移下同时出现，以及哪些偶数可能成为例外。'],
- ['A 3–4–5 triangle gives three square shifts. I’m interested in what happens when they share a parameter.','一个 3–4–5 三角形给出了三种平方位移。我想知道当它们共用一个参数时会发生什么。'],
- ['Can one small square shift work for two different counts of triples of primes? That’s the question in my preprint.','能否用同一个很小的平方位移，让两组三素数计数都足够大？这是我在预印本里研究的问题。']]]
+const moreProjects=[
+ ['ernie-harness','ERNIE Harness','A coding workspace shared by the terminal and browser.','在终端和浏览器之间延续同一个编程任务。'],
+ ['IT-Diffusion','IT-Diffusion','Image inpainting with information theory and diffusion models.','用信息论和扩散模型研究图像修复。'],
+ ['a2a_robustness_project','Multimodal Robustness','What happens when both the image and the text are corrupted?','同时干扰图像和文本，模型的表现会如何变化？'],
+ ['laya-decide','laya-decide','A local model for deciding when an agent should ask before acting.','用本地模型判断智能体何时应先询问再操作。']
 ];
+function projectMark(i){
+ return '<svg class="topic" aria-hidden="true"><use href="#topic'+i+'"/></svg>'
+}
+function renderProjects(){
+ $('#repos').innerHTML=featured.map((p,i)=>{
+   const target=p.name[+zh],code=repoURL+p.path;
+   const links=[[p.href,p.action[+zh]]];
+   if(i===0)links.push([code+'/blob/main/paper/CoRe.pdf','PDF']);
+   if(i===3)links.push(['https://hexagonmath.org/2612.02892','Hexagon']);
+   if(code!==p.href)links.push([code,'GitHub']);
+   return '<article class="work" data-lane="'+i+'">'+projectMark(i)+'<div><h3><a href="'+p.href+'">'+target+'</a></h3><p>'+p.detail[+zh]+'</p><div class="work-links">'+
+     links.map(([url,label])=>'<a href="'+url+'">'+label+arrow+'</a>').join('')+'</div></div></article>'
+ }).join('');
+ $('#more-repos').innerHTML=moreProjects.map(([path,name,en,cn])=>'<a class="project" href="'+repoURL+path+'"><strong>'+name+'</strong>'+arrow+'<p>'+lang(en,cn)+'</p></a>').join('');
+}
 const notes=[
- ['If a coding agent says “done”, read the diff.','当智能体说“搞定了”，记得读一遍 diff。','agents'],
- ['18 + 32 = 50. Double the squares of a 3–4–5 triangle.','18 + 32 = 50。把勾股数 3、4、5 分别平方，再乘以 2。','math'],
- ['A missing patch can have many plausible endings.','缺失的那一块图像，往往有很多种合理的填法。','images'],
- ['“Almost all” still leaves room for a single exception.','“几乎所有”仍然给一个孤立的反例留下了空间。','numbers']
+ ['An answer can be right at step 3 and gone by step 16.','第 3 步的正确答案，到了第 16 步可能已经消失。','CoRe'],
+ ['Who gets the next task if everyone only knows their neighbors?','如果每个人都只认识邻居，下一项任务会交给谁？','Sentifox'],
+ ['Before trusting a task report, read the diff.','收到任务报告，先看看实际改了什么。','wb-exec'],
+ ['“Almost all” still leaves room for a single exception.','“几乎所有”仍然允许存在一个反例。','primes']
 ];
 let batch=0, choices=[0,0,0,0], runs=[], total=0, t=0, playing=false, timer, inspecting=null;
 const icon=(el,id)=>$(el+' use').setAttribute('href','#'+id);
 const randomFor=(seed)=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
 function drawTokens(i,entry){
- const tokens=entry.split(/(\s+|图像修复|素数|平方|记忆|扩散|[\u3400-\u9fff]|[？，。、？！])/u).filter(Boolean);
- const hits=lanes[i][1].slice(zh&&lanes[i][1].length===4?2:0,zh&&lanes[i][1].length===4?4:2);
+ const hits=featured[i].terms[+zh];
+ // Keep multi-character targets intact so the highlighted token and its score agree.
+ const tokens=entry.match(/[\u3400-\u9fff]+|[\s]+|[^\s\u3400-\u9fff，。、？！；：]+|[，。、？！；：]/gu).flatMap(word=>{
+   if(!zh||!/[\u3400-\u9fff]/u.test(word))return [word];
+   let rest=word, split=[];
+   while(rest){
+     const next=hits.find(term=>rest.startsWith(term))||rest[0];
+     split.push(next);rest=rest.slice(next.length);
+   }
+   return split
+ });
+ const matches=(word,term)=>zh?word===term:word.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g,'')===term.toLowerCase();
  const segment=document.createDocumentFragment();
  const parts=[];
  for(const word of tokens){
    if(!word.trim()){segment.append(' ');continue}
    const element=document.createElement('span');
-   const key=hits.some(x=>word.toLowerCase().includes(x.toLowerCase()));
+   const key=hits.some(x=>matches(word,x));
    const rnd=randomFor((i+1)*97199+parts.length*17891+batch*383841);
    const p=.32+.62*rnd();
    const weights=Array.from({length:16},()=>Math.pow(rnd(),3.4)+.001);
@@ -73,14 +125,15 @@ function drawTokens(i,entry){
  for(const p of parts)p.width=p.element.getBoundingClientRect().width;
  const end=parts.map(p=>p.key).lastIndexOf(true);
  const lastWord=parts.map(p=>/[\p{Letter}\d]/u.test(p.word)).lastIndexOf(true);
- return {parts,hits,entry,end:end<0?Math.max(0,lastWord):end,score:hits.filter(h=>entry.toLowerCase().includes(h.toLowerCase())).length/2}
+ const found=hits.filter(h=>parts.some(p=>matches(p.word,h)));
+ return {parts,hits,found,end:end<0?Math.max(0,lastWord):end,score:found.length/hits.length}
 }
 function buildRuns(animate){
  clearTimeout(timer);inspecting=null;
  $('#stories').replaceChildren();$('#scores').replaceChildren();$('#plots').replaceChildren();
- runs=lanes.map((row,i)=>{
-  const letter='ABCD'[i], name=row[0][+zh], message=row[2][choices[i]][+zh];
-  $('#stories').insertAdjacentHTML('beforeend','<article class="story" data-lane="'+i+'"><div class="story-meta"><svg class="topic" aria-hidden="true"><use href="#topic'+i+'"/></svg>Rollout '+letter+'<span class="counter"></span></div><h3>'+name+'</h3><p class="words" id="words'+i+'"></p></article>');
+ runs=featured.map((row,i)=>{
+  const letter='ABCD'[i], name=row.name[+zh], message=row.samples[choices[i]][+zh];
+  $('#stories').insertAdjacentHTML('beforeend','<article class="story" data-lane="'+i+'"><div class="story-meta">'+projectMark(i)+'<span class="story-field">'+letter+' / '+row.topic[+zh]+'</span><span class="counter"></span></div><h3><a href="'+row.href+'">'+name+arrow+'</a></h3><p class="words" id="words'+i+'"></p></article>');
   $('#scores').insertAdjacentHTML('beforeend','<div class="score" data-lane="'+i+'"><span class="score-letter">'+letter+'</span><div class="score-name">'+name+'<span class="points"></span></div><div class="targets"></div></div>');
   $('#plots').insertAdjacentHTML('beforeend','<div class="distribution" data-lane="'+i+'"><span class="letter">'+letter+'</span><div class="bars" aria-hidden="true">'+('<i class="bar"></i>'.repeat(16))+'<i class="bar picked"></i></div><div class="prob"><span></span><small></small></div></div>');
   const run=drawTokens(i,message);
@@ -120,7 +173,7 @@ function render(){
    r.bars.forEach((b,j)=>b.style.height=(Math.pow(curr.bars[j],.64)*100).toFixed(2)+'%');
    if(finished){done++;sum+=r.score}
    r.scorebox.querySelector('.points').textContent=finished?'+'+r.score.toFixed(1):'···';
-   r.scorebox.querySelector('.targets').innerHTML=r.hits.map(term=>'<span><b>'+(!finished?'·':r.entry.toLowerCase().includes(term.toLowerCase())?'✓':'−')+'</b> '+term+'</span>').join('');
+   r.scorebox.querySelector('.targets').innerHTML=r.hits.map(term=>'<span><b>'+(!finished?'·':r.found.includes(term)?'✓':'−')+'</b> '+term+'</span>').join('');
  }
  $('#count').textContent=done+lang('/4 scored','/4 已计分');
  $('#mean').textContent=done?'+'+(sum/done).toFixed(2):'—';
@@ -156,7 +209,7 @@ function setPlaying(v){
  scheduleStep();
 }
 $('#playback').onclick=()=>{inspecting=null;if(!playing&&t===total)t=1;render();setPlaying(!playing)};
-$('#resample').onclick=()=>{batch++;choices=choices.map(v=>(v+1+Math.floor(Math.random()*2))%3);buildRuns(!reduce)};
+$('#resample').onclick=()=>{batch++;choices=choices.map((v,i)=>(v+1+Math.floor(Math.random()*(featured[i].samples.length-1)))%featured[i].samples.length);buildRuns(!reduce)};
 for(const [id,inc] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{
  inspecting=null;t=Math.max(1,Math.min(total,t+inc));render();setPlaying(false)
 };
@@ -257,9 +310,16 @@ window.addEventListener('resize',()=>{clearTimeout(pendingResize);pendingResize=
 const translations=$$('[data-zh]').map(el=>[el,el.innerHTML]);
 function display(animate){
  root.lang=zh?'zh-CN':'en';
+ document.title=lang('Yuhao Yao · Research and projects','Yuhao Yao · 研究与项目');
+ $('#prev').setAttribute('aria-label',lang('Previous step','上一步'));
+ $('#next').setAttribute('aria-label',lang('Next step','下一步'));
+ $('#info').setAttribute('aria-label',lang('About this simulation','关于这次模拟'));
+ $('#copyEmail').setAttribute('aria-label',lang('Copy email address','复制邮箱'));
+ $('#k').setAttribute('aria-label',lang('Square shift parameter k','平方位移参数 k'));
+ $('#menu').setAttribute('aria-label',lang('Menu','菜单'));
  for(const [el,en] of translations)el.innerHTML=zh?el.dataset.zh:en;
  $('#lang').setAttribute('aria-label',lang('切换到中文','Switch to English'));
- $('#repos').innerHTML=projects.map(([path,name,en,cn])=>'<a class="project" href="'+repoURL+path+'"><strong>'+name+'</strong>'+arrow+'<p>'+lang(en,cn)+'</p></a>').join('');
+ renderProjects();
  setSeason();buildRuns(animate);fillBoard();scrollSection()
 }
 $('#lang').onclick=()=>{zh=!zh;store.set('lang',zh?'zh':'en');display(playing&&!reduce)};
