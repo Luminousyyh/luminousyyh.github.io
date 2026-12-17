@@ -318,8 +318,8 @@ function setSeason(){
  icon('#theme',winter?'sun':'snow');
  $('#theme span').textContent=winter?lang('Daily','日常'):lang('Winter','冬日');
  $('#theme').setAttribute('aria-label',winter?lang('Switch to daily theme','切换日常主题'):lang('Switch to winter theme','切换冬日主题'));
- $('#scene').setAttribute('aria-label',winter?lang('Shake the snow','摇落雪花'):lang('Say hello to the pixel reader','和像素读者打招呼'));
- $('#scene .speech').textContent=lang('Hi!', '你好！');
+ $('#scene').setAttribute('aria-label',winter?lang('Shake the snow','摇落雪花'):lang('Say hello to the silver tabby','和银虎斑美短打招呼'));
+ $('#scene .speech').textContent=lang('Mew!', '喵！');
  $('#sceneReply').textContent='';
  hello=0;
  window.drawScene?.(winter);
@@ -328,8 +328,8 @@ let hello=0;
 function greet(){
  if(winter)return;
  const messages=[
-  ['Hi!', '你好！'], ['3² + 4² = 5²','3² + 4² = 5²'], ['Hello, ZJU!', '你好，浙大！'],
-  ['2, 3, 5, 7…','下个素数呢？'], ['CoRe × 8', '再推理一轮？'], ['> hello_', '> 你好_'],
+  ['Mew!', '喵！'], ['3² + 4² = 5²','3² + 4² = 5²'], ['Hello, ZJU!', '你好，浙大！'],
+  ['2, 3, 5, 7…','下个素数呢？'], ['CoRe × 8', '再推理一轮？'], ['> meow_', '> 喵呜_'],
   ['π ≈ 3.14159', 'π ≈ 3.14159'], ['Team up?', '一起组队？']
  ];
  hello=(hello+1+Math.floor(Math.random()*(messages.length-1)))%messages.length;
