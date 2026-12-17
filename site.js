@@ -27,7 +27,7 @@ const featured=[
  {
   name:['Sentifox','Sentifox'], topic:['Agent simulation','多智能体仿真'],
   path:'Sentifox', href:'https://luminousyyh.github.io/Sentifox/', action:['Replay a handoff','重放交接'],
-  detail:['Follow a task through a network of 100,000 simulated agents. Compare how four strategies form teams and pass work between them.','在十万个仿真智能体组成的网络中追踪一项任务，比较四种策略下的组队与交接过程。'],
+  detail:['Trace task 14883 through a network of 100,000 agents. Then see which contacts recur in five held-out days of office data.','在十万智能体中追踪任务 14883。再用五天留出的办公室记录，检验能否找出下一周会再次见面的人。'],
   terms:[['agents','teams'],['智能体','组队']],
   samples:[
     ['How do 100,000 simulated agents form teams when each can talk only to its neighbors?','十万个仿真智能体只能和各自的邻居交流。它们如何组队？'],
@@ -71,10 +71,13 @@ function renderProjects(){
  $('#repos').innerHTML=featured.map((p,i)=>{
    const target=p.name[+zh],code=repoURL+p.path;
    const links=[[p.href,p.action[+zh]]];
+   if(i===1)links.push([p.href+'#workplace',lang('Field study','真实案例')]);
    if(i===0)links.push([code+'/blob/main/paper/CoRe.pdf','PDF']);
    if(i===3)links.push(['https://hexagonmath.org/2612.02892','Hexagon']);
    if(code!==p.href)links.push([code,'GitHub']);
-   return '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+i+'" aria-label="'+target+'" hidden></button><div><h3><a href="'+p.href+'">'+target+'</a></h3><p>'+p.detail[+zh]+'</p><div class="work-links">'+
+   const metric=[lang('512 updates','512 次更新'),lang('60 trials','60 次对照'),lang('CLI plugin','命令行插件'),lang('Preprint','预印本')][i];
+   const info='<a class="work-repo" href="'+code+'" aria-label="'+target+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>'+metric+'</span>'+arrow+'</a>';
+   return '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+i+'" aria-label="'+target+'" hidden></button><div><div class="work-heading"><h3><a href="'+p.href+'">'+target+'</a></h3>'+info+'</div><p>'+p.detail[+zh]+'</p><div class="work-links">'+
      links.map(([url,label])=>'<a href="'+url+'">'+label+arrow+'</a>').join('')+'</div></div></article>'
  }).join('');
  $('#more-repos').innerHTML=moreProjects.map(([path,name,en,cn])=>'<a class="project" href="'+repoURL+path+'"><strong>'+name+'</strong>'+arrow+'<p>'+lang(en,cn)+'</p></a>').join('');
@@ -111,15 +114,16 @@ function drawTokens(i,entry){
    const p=.32+.62*rnd();
    const weights=Array.from({length:16},()=>Math.pow(rnd(),3.4)+.001);
    const sum=weights.reduce((s,x)=>s+x,0);
-   const bars=weights.map(x=>x*(1-p)/sum).sort((a,b)=>a-b);
-   bars.splice(16,0,p);
+   const bars=weights.map(x=>x*(1-p)/sum);
+   const selected=Math.floor(rnd()*17);
+   bars.splice(selected,0,p);
    element.textContent=word;
    element.className='tok';
    element.dataset.idx=parts.length;
    element.title=word+'  ·  p = '+p.toFixed(3)+'  ·  log p = '+Math.log(p).toFixed(3);
    element.style.whiteSpace='nowrap';element.style.display='inline-block';
    segment.append(element);
-   parts.push({element,word,key,p,bars});
+   parts.push({element,word,key,p,bars,selected});
  }
  const content=$('#words'+i);content.append(segment);
  for(const p of parts)p.width=p.element.getBoundingClientRect().width;
@@ -129,13 +133,13 @@ function drawTokens(i,entry){
  return {parts,hits,found,end:end<0?Math.max(0,lastWord):end,score:found.length/hits.length}
 }
 function buildRuns(animate){
- clearTimeout(timer);inspecting=null;
+ clearTimeout(timer);inspecting=null;hovering=null;
  $('#stories').replaceChildren();$('#scores').replaceChildren();$('#plots').replaceChildren();
  runs=featured.map((row,i)=>{
   const letter='ABCD'[i], name=row.name[+zh], message=row.samples[choices[i]][+zh];
   $('#stories').insertAdjacentHTML('beforeend','<article class="story" data-lane="'+i+'"><div class="story-meta">'+projectMark(i)+'<span class="story-field">'+letter+' / '+row.topic[+zh]+'</span><span class="counter"></span></div><h3><a href="'+row.href+'">'+name+arrow+'</a></h3><p class="words" id="words'+i+'"></p></article>');
-  $('#scores').insertAdjacentHTML('beforeend','<div class="score" data-lane="'+i+'"><span class="score-letter">'+letter+'</span><div class="score-name">'+name+'<span class="points"></span></div><div class="targets"></div></div>');
-  $('#plots').insertAdjacentHTML('beforeend','<div class="distribution" data-lane="'+i+'"><span class="letter">'+letter+'</span><div class="bars" aria-hidden="true">'+('<i class="bar"></i>'.repeat(16))+'<i class="bar picked"></i></div><div class="prob"><span></span><small></small></div></div>');
+  $('#scores').insertAdjacentHTML('beforeend','<button type="button" class="score" data-lane="'+i+'" aria-label="'+lang('Inspect ','查看 ')+name+'"><span class="score-letter">'+letter+'</span><span class="score-name">'+name+'<span class="points"></span></span><span class="targets"></span></button>');
+  $('#plots').insertAdjacentHTML('beforeend','<button type="button" class="distribution" data-lane="'+i+'"><span class="visually-hidden">'+name+'</span><span class="letter">'+letter+'</span><span class="bars" aria-hidden="true">'+('<i class="bar"></i>'.repeat(16))+'<i class="bar"></i></span><span class="prob"><span></span><small></small></span></button>');
   const run=drawTokens(i,message);
   run.plot=$$('#plots .distribution')[i];run.bars=[...run.plot.querySelectorAll('.bar')];
   run.scorebox=$$('.score')[i];run.counter=$$('.counter')[i];
@@ -170,7 +174,13 @@ function render(){
    r.plot.querySelector('.prob span').textContent='“'+curr.word.replace(/(.+)[.?,。？]$/,'$1')+'”';
    r.plot.querySelector('.prob small').textContent='p='+curr.p.toFixed(2);
    r.plot.title=curr.element.title;
-   r.bars.forEach((b,j)=>b.style.height=(Math.pow(curr.bars[j],.64)*100).toFixed(2)+'%');
+   r.current=chosen;
+   r.bars.forEach((b,j)=>{
+     b.classList.toggle('picked',j===curr.selected);
+     b.style.height=(curr.bars[j]*100).toFixed(2)+'%';
+   });
+   r.scorebox.style.setProperty('--progress',(100*n/full)+'%');
+   r.scorebox.dataset.complete=finished?'yes':'no';
    if(finished){done++;sum+=r.score}
    r.scorebox.querySelector('.points').textContent=finished?'+'+r.score.toFixed(1):'···';
    r.scorebox.querySelector('.targets').innerHTML=r.hits.map(term=>'<span><b>'+(!finished?'·':r.found.includes(term)?'✓':'−')+'</b> '+term+'</span>').join('');
@@ -178,7 +188,13 @@ function render(){
  $('#count').textContent=done+lang('/4 scored','/4 已计分');
  $('#mean').textContent=done?'+'+(sum/done).toFixed(2):'—';
  $('#traceLabel').textContent=inspecting?('ABCD'[inspecting.i]+' · log p = '+Math.log(runs[inspecting.i].parts[inspecting.j].p).toFixed(3)):lang('Step ','步数 ')+String(t).padStart(2,'0')+' / '+total;
- $('#prev').disabled=t<=1;$('#next').disabled=t>=total;
+ const lane=inspecting&&runs[inspecting.i];
+ $('#prev').disabled=lane?inspecting.j<=0:t<=1;
+ $('#next').disabled=lane?inspecting.j>=lane.parts.length-1:t>=total;
+ $('#traceRange').max=lane?lane.parts.length:total;
+ $('#traceRange').value=lane?inspecting.j+1:t;
+ $('#traceRange').setAttribute('aria-label',lane?featured[inspecting.i].name[+zh]+lang(' token',' 词元'):lang('All rollout steps','全部生成步数'));
+ requestTrace();
 }
 // Leave completed introductions in place for reading before the next pass.
 // Replaying the same sample preserves token widths and keeps the page still.
@@ -211,7 +227,7 @@ function setPlaying(v){
 $('#playback').onclick=()=>{inspecting=null;if(!playing&&t===total)t=1;render();setPlaying(!playing)};
 $('#resample').onclick=()=>{batch++;choices=choices.map((v,i)=>(v+1+Math.floor(Math.random()*(featured[i].samples.length-1)))%featured[i].samples.length);buildRuns(!reduce)};
 for(const [id,inc] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{
- inspecting=null;t=Math.max(1,Math.min(total,t+inc));render();setPlaying(false)
+ seekStep((inspecting?inspecting.j+1:t)+inc)
 };
 $('#stories').onclick=e=>{
  const elem=e.target.closest('.tok');if(!elem)return;
@@ -220,6 +236,65 @@ $('#stories').onclick=e=>{
  inspecting=inspecting?.i===i&&inspecting.j===j?null:{i,j};
  setPlaying(false);render();
 };
+function seekStep(step){
+ if(inspecting){
+  inspecting.j=Math.max(0,Math.min(runs[inspecting.i].parts.length-1,step-1));
+  t=Math.max(t,inspecting.j+1)
+ }else t=Math.max(1,Math.min(total,step));
+ setPlaying(false);render()
+}
+$('#traceRange').oninput=e=>seekStep(+e.target.value);
+let hovering=null,traceFrame;
+function requestTrace(){
+ cancelAnimationFrame(traceFrame);
+ traceFrame=requestAnimationFrame(()=>{
+  const focus=hovering??inspecting?.i;
+  const graph=$('#thread-lines'), frame=$('#sim').getBoundingClientRect();
+  const desktop=window.innerWidth>920;
+  graph.setAttribute('viewBox','0 0 '+frame.width+' '+frame.height);
+  const coords=r=>{
+    const a=r.parts[r.current].element.getBoundingClientRect();
+    const b=r.plot.querySelector('.picked').getBoundingClientRect();
+    return [a.right-frame.left,a.top-frame.top+2,b.left-frame.left+b.width/2,b.bottom-frame.top];
+  };
+  const points=desktop?runs.map(coords):[];
+  runs.forEach((r,i)=>{
+   const active=focus===i;
+   for(const node of [r.plot,r.scorebox,r.counter.closest('.story')])node.classList.toggle('linked',active);
+   for(const node of [r.plot,r.scorebox])node.setAttribute('aria-pressed',inspecting?.i===i);
+   const path=graph.children[i], channel=$('.paths').children[i];
+   channel.classList.toggle('linked',active);
+   const show=desktop&&(active||focus===undefined&&playing&&t<r.parts.length&&!reduce);
+   path.style.opacity=show?(active?'.75':'.25'):'0';
+   if(!show)return;
+   const [x,y,x2,y2]=points[i];
+   const channelY=r.counter.closest('.story').getBoundingClientRect().top-frame.top-7;
+   const gutter=$('#stories').getBoundingClientRect().right-frame.left+15;
+   const arch=i%2?Math.min(y,y2)-18:channelY;
+   path.setAttribute('d','M'+x+' '+y+' C'+x+' '+arch+' '+(x+20)+' '+arch+' '+(x+50)+' '+arch+
+    ' H'+gutter+' C'+(gutter+32)+' '+arch+' '+(x2-36)+' '+y2+' '+x2+' '+y2);
+  });
+ })
+}
+for(const group of ['#stories','#plots','#scores']){
+ const el=$(group);
+ el.addEventListener('pointerover',e=>{
+   const lane=e.target.closest('[data-lane]');
+   if(lane&&e.pointerType!=='touch'){hovering=+lane.dataset.lane;requestTrace()}
+ });
+ el.addEventListener('pointerleave',()=>{hovering=null;requestTrace()});
+ if(group!=='#stories')el.addEventListener('click',e=>{
+   const lane=e.target.closest('button[data-lane]');if(!lane)return;
+   const i=+lane.dataset.lane;
+   inspecting=inspecting?.i===i?null:{i,j:runs[i].current};
+   setPlaying(false);render()
+ })
+}
+$('#sim').addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&inspecting){inspecting=null;render()}
+});
+new ResizeObserver(requestTrace).observe($('#sim'));
+document.fonts.ready.then(requestTrace);
 function showInfo(show){$('#info').setAttribute('aria-expanded',show);$('#explainer').hidden=!show}
 $('#info').onclick=()=>showInfo($('#explainer').hidden);
 function showMenu(open){$('#menu').setAttribute('aria-expanded',open);$('#nav').classList.toggle('open',open)}

@@ -444,4 +444,3 @@
   mountPaper();
   new MutationObserver(mountPaper).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 })();
-

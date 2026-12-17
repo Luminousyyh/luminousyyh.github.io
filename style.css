@@ -457,6 +457,7 @@ canvas {
 }
 .sim {
   display: grid;
+  position: relative;
   grid-template-columns: minmax(0, 2.05fr) minmax(300px, 1fr);
   gap: 3.8%;
 }
@@ -760,6 +761,7 @@ canvas {
 .score {
   padding: 14px 8px 12px 1px;
   position: relative;
+  text-align:left;
   display: grid;
   grid-template-columns: 26px 1fr;
   align-items: start;
@@ -791,6 +793,33 @@ canvas {
 .targets b {
   font: 600 12px var(--mono);
   color: var(--tone);
+}
+#thread-lines {
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;overflow:visible;z-index:1
+}
+#thread-lines path {fill:none;stroke:var(--tone);stroke-width:1;transition:opacity .16s}
+.paths path.linked {stroke:var(--tone);stroke-width:1.7;opacity:1}
+.score,.distribution {text-align:left;transition:background-color .2s}
+.distribution.linked,.score.linked {background:color-mix(in srgb,var(--tone) 6%,transparent)}
+.score.linked,.distribution.linked,.story.linked .topic,.story.linked h3 a {color:var(--tone)}
+.story.linked,.score.linked {border-color:var(--tone)}
+.score::before {
+  content:"";position:absolute;left:0;top:-1px;width:var(--progress);height:2px;
+  transition:width .16s ease-out;background:var(--tone);opacity:.7
+}
+.score[data-complete=yes]:not(.linked)::before{opacity:.28}
+.distribution.linked .picked {box-shadow:0 0 0 2px color-mix(in srgb,var(--tone) 24%,transparent)}
+.distribution[aria-pressed=true] .letter,.score[aria-pressed=true] .score-letter {text-decoration:underline;text-underline-offset:4px}
+#traceRange {min-width:0;flex:1;max-width:145px;accent-color:var(--ink);cursor:ew-resize;height:24px;margin:0 4px}
+.stepper #traceLabel {white-space:nowrap;flex:none}
+@media(max-width:920px){
+  .policy .stepper {position:static;margin-top:10px;border-top:1px solid var(--rule);padding-top:9px}
+  .stepper #traceLabel {max-width:none;font-size:10px}
+  #traceRange {max-width:none;margin:0 6px}
+}
+@media(prefers-reduced-motion:reduce){
+  #thread-lines path,.score,.score::before,.distribution{transition:none}
 }
 .tail {
   justify-content: space-between;

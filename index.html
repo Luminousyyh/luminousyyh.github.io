@@ -15,20 +15,20 @@
 <link rel="icon" type="image/svg+xml" href="clawd.svg">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=motion6">
+<link rel="stylesheet" href="style.css?v=motion7">
 <link rel="stylesheet" href="core-motion.css?v=traces2">
-<link rel="stylesheet" href="notes.css?v=motion6">
-<link rel="stylesheet" href="prime-motion.css?v=motion6">
+<link rel="stylesheet" href="notes.css?v=motion7">
+<link rel="stylesheet" href="prime-motion.css?v=motion7">
 <script defer src="core-sample.js"></script>
 <script defer src="core-updates.js?v=traces2"></script>
 <script defer src="winter.js?v=hello3"></script>
-<script defer src="site.js?v=motion6"></script>
+<script defer src="site.js?v=motion7"></script>
 <script defer src="lettering.js?v=hello3"></script>
-<script defer src="notes.js?v=motion6"></script>
-<script defer src="paper-ink.js?v=motion6"></script>
+<script defer src="notes.js?v=motion7"></script>
+<script defer src="paper-ink.js?v=motion7"></script>
 <script defer src="core-motion.js?v=traces2"></script>
-<script defer src="prime-counts.js?v=motion6"></script>
-<script defer src="prime-motion.js?v=motion6"></script>
+<script defer src="prime-counts.js?v=motion7"></script>
+<script defer src="prime-motion.js?v=motion7"></script>
 </head>
 <body>
 <svg style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true"><defs>
@@ -132,23 +132,25 @@
       <div class="branch">
         <div id="plots"></div>
         <svg class="paths" viewBox="0 0 80 280" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path d="M0 35C48 35 32 140 80 140"/><path d="M0 105C40 105 43 140 80 140"/>
-          <path d="M0 175C40 175 43 140 80 140"/><path d="M0 245C48 245 32 140 80 140"/>
+          <path data-lane="0" d="M0 35C48 35 32 140 80 140"/><path data-lane="1" d="M0 105C40 105 43 140 80 140"/>
+          <path data-lane="2" d="M0 175C40 175 43 140 80 140"/><path data-lane="3" d="M0 245C48 245 32 140 80 140"/>
         </svg>
         <div class="pi"><span>π<sub>θ</sub></span><small data-zh="策略">Policy</small></div>
       </div>
       <div class="stepper">
         <span id="traceLabel"></span>
+        <input id="traceRange" type="range" min="1" step="1" value="1" aria-label="Rollout step">
         <button id="prev" aria-label="Previous step"><svg class="icon"><use href="#go"/></svg></button>
         <button id="next" aria-label="Next step"><svg class="icon"><use href="#go"/></svg></button>
       </div>
     </aside>
+    <svg id="thread-lines" aria-hidden="true"><path data-lane="0"/><path data-lane="1"/><path data-lane="2"/><path data-lane="3"/></svg>
   </div>
   <div class="rewards">
     <div class="score-head"><h2 data-zh="关键词奖励">Keyword reward</h2><span id="count"></span><span class="mean"><span data-zh="批次均值">Batch mean</span> <b id="mean">—</b></span></div>
     <div id="scores"></div>
   </div>
-  <div class="tail"><a href="#research"><svg class="icon"><use href="#go"/></svg><span data-zh="继续阅读">Scroll to explore</span></a><span data-zh="点击项目名查看详情 · 词元概率为模拟值">Open a title to explore · simulated probabilities</span></div>
+  <div class="tail"><a href="#research"><svg class="icon"><use href="#go"/></svg><span data-zh="继续阅读">Scroll to explore</span></a><span data-zh="点分数锁定一路 · 拖动滑杆逐词回放 · 概率为模拟值">Select a score to follow one stream · drag to replay · simulated probabilities</span></div>
 </section>
 <div class="wrap below">
   <aside class="bio">

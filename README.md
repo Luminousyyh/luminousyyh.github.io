@@ -29,7 +29,7 @@ Run `python tools/prime_counts.py` to regenerate [the finite example](prime-coun
 
 ### How the homepage works
 
-- Four parallel text streams sample short introductions from a small set of hand-written alternatives. Click any decoded token to inspect its simulated probability. Reward is the fraction of two target terms that occur in each text.
+- Four parallel text streams sample short introductions from hand-written alternatives. Select a score or a histogram to follow one project. Scrub or use the step buttons to inspect individual tokens. Select the same stream again to return to all four. The probabilities are simulated. Each of the two target terms earns half a point.
 - Tap the illustration or the Clawd logo to get a new greeting. The character is a static SVG. The winter tree is drawn on a character grid in `winter.js`.
 - Handwriting and token playback loop while visible. Use Pause to stop the automatic motion. The page respects the browser’s reduced-motion setting.
 - Click the line from John Donne under the heading to replay the handwriting, or drag across it to control the pen. The curves in `lettering.js` are drawn for this line, with a varying pen width inspired by [Charles Babbage’s handwriting](https://www.historyforsale.com/charles-babbage-autograph-note-signed-5-23/dc350482).

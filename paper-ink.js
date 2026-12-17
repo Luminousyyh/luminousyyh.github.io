@@ -100,4 +100,3 @@
     document.querySelectorAll('.pen-title img').forEach(img => bind(img).catch(() => {}));
   }
 })();
-

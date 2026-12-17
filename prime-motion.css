@@ -121,8 +121,18 @@
 }
 #projects {container-type:inline-size}
 #repos {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 4cqi}
-.work {display:flex;flex-direction:column;padding-bottom:21px;border-bottom:1px solid var(--rule)}
-.work>div {display:flex;flex-direction:column;flex:1}
+.work {display:flex;flex-direction:column;min-width:0;border:1px solid var(--rule);border-radius:14px;overflow:hidden;
+  background:color-mix(in srgb,var(--surface) 38%,var(--paper));transition:border-color .18s,box-shadow .18s}
+.work:hover,.work:focus-within {border-color:color-mix(in srgb, var(--tone) 56%,var(--rule));box-shadow:0 5px 16px #2b201909}
+.work>div {display:flex;flex-direction:column;flex:1;padding:16px clamp(14px,2.6cqi,21px) 18px}
+.work-heading,.work-repo {display:flex;align-items:center;justify-content:space-between;gap:6px}
+.work-heading {margin-bottom:5px}
+.work-repo {font:11px var(--mono);color:var(--muted)}
+.work-repo .icon {width:14px;height:14px}
+.work .work-links {gap:9px 14px;margin-top:16px}
+.work .work-links a {white-space:nowrap}
+.work .work-preview {margin:0;border:0;border-radius:0;border-bottom:1px solid var(--rule)}
+.work .work-preview:focus-visible {outline-offset:-4px}
 .work p {flex:1}
 .work-preview {display:block;position:relative;overflow:hidden;aspect-ratio:320/161;width:100%;color:var(--ink);
   margin-bottom:14px;border-radius:12px;border:1px solid var(--rule);text-align:left}
@@ -141,6 +151,6 @@
 .wp-hop,.wp-sum {font-size:12.6px;font-weight:540}
 @container (max-width:599px) {
   #repos {grid-template-columns:minmax(0,1fr);row-gap:22px}
-  .work-preview {max-width:440px;align-self:center}
+  .work-preview {align-self:center}
+  .work-repo {font-size:10.5px}
 }
-
