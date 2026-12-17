@@ -17,5 +17,5 @@ Open `index.html` directly, or run `python -m http.server 8000` and open <http:/
 
 ### Credits
 
-The parallel introductions, reward display, two seasons and draggable notes take inspiration from [KMnO4-zx’s homepage](https://kmno4.me/). This site has its own implementation. The orange icon represents Clawd, the Claude Code mascot by Anthropic. This personal site is independent and unaffiliated with Anthropic. Newsreader, Inter and JetBrains Mono are served locally with the licenses in [fonts](./fonts).
+The parallel introductions, reward display, two seasons and draggable notes take inspiration from [KMnO4-zx’s homepage](https://kmno4.me/). This site has its own implementation. The orange icon represents Clawd, the Claude Code mascot by Anthropic. This personal site is independent and unaffiliated with Anthropic. The [Zhejiang University emblem](https://www.zju.edu.cn/514/listm.htm) is served from an unmodified university PNG to identify the author’s affiliation. Newsreader, Inter and JetBrains Mono are served locally with the licenses in [fonts](./fonts).
 

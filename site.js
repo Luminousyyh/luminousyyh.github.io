@@ -71,14 +71,15 @@ function drawTokens(i,entry){
  const content=$('#words'+i);content.append(segment);
  for(const p of parts)p.width=p.element.getBoundingClientRect().width;
  const end=parts.map(p=>p.key).lastIndexOf(true);
- return {parts,hits,entry,end:end<0?parts.length-1:end,score:hits.filter(h=>entry.toLowerCase().includes(h.toLowerCase())).length/2}
+ const lastWord=parts.map(p=>/[\p{Letter}\d]/u.test(p.word)).lastIndexOf(true);
+ return {parts,hits,entry,end:end<0?Math.max(0,lastWord):end,score:hits.filter(h=>entry.toLowerCase().includes(h.toLowerCase())).length/2}
 }
 function buildRuns(animate){
  clearInterval(timer);inspecting=null;
  $('#stories').replaceChildren();$('#scores').replaceChildren();$('#plots').replaceChildren();
  runs=lanes.map((row,i)=>{
   const letter='ABCD'[i], name=row[0][+zh], message=row[2][choices[i]][+zh];
-  $('#stories').insertAdjacentHTML('beforeend','<article class="story" data-lane="'+i+'"><div class="story-meta">Rollout '+letter+'<span class="counter"></span></div><h3>'+name+'</h3><p class="words" id="words'+i+'"></p></article>');
+  $('#stories').insertAdjacentHTML('beforeend','<article class="story" data-lane="'+i+'"><div class="story-meta"><svg class="topic" aria-hidden="true"><use href="#topic'+i+'"/></svg>Rollout '+letter+'<span class="counter"></span></div><h3>'+name+'</h3><p class="words" id="words'+i+'"></p></article>');
   $('#scores').insertAdjacentHTML('beforeend','<div class="score" data-lane="'+i+'"><span class="score-letter">'+letter+'</span><div class="score-name">'+name+'<span class="points"></span></div><div class="targets"></div></div>');
   $('#plots').insertAdjacentHTML('beforeend','<div class="distribution" data-lane="'+i+'"><span class="letter">'+letter+'</span><div class="bars" aria-hidden="true">'+('<i class="bar"></i>'.repeat(16))+'<i class="bar picked"></i></div><div class="prob"><span></span><small></small></div></div>');
   const run=drawTokens(i,message);
@@ -162,7 +163,7 @@ function scrollSection(){
 window.addEventListener('scroll',scrollSection,{passive:true});
 function setSeason(){
  root.classList.toggle('winter',winter);
- $('meta[name="theme-color"]').content=winter?'#0d203d':'#fafcff';
+ $('meta[name="theme-color"]').content=winter?'#0d203d':'#faf9f5';
  icon('#theme',winter?'sun':'snow');
  $('#theme span').textContent=winter?lang('Daily','日常'):lang('Winter','冬日');
  $('#theme').setAttribute('aria-label',winter?lang('Switch to daily theme','切换日常主题'):lang('Switch to winter theme','切换冬日主题'));
@@ -200,7 +201,7 @@ function fillBoard(){
  notes.forEach((n,i)=>{
   const card=document.createElement('div');card.tabIndex=0;card.className='note';
   card.style.setProperty('--angle',[-3,2,2,-3][i]+'deg');
-  card.style.setProperty('--tape',['#ffc48f','#a9ccef','#8dd7c5','#d8b8eb'][i]);
+  card.style.setProperty('--tape',['#e9a484','#a8b494','#e5c37f','#c1b5d3'][i]);
   card.innerHTML='<span>'+n[+zh]+'</span><small>#'+n[2]+'</small>';board.append(card);
   const position=(x,y)=>{
     const clamp=x=>Math.max(0,Math.min(1,x));
