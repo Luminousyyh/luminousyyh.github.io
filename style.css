@@ -226,17 +226,21 @@ nav a:hover {
   color: var(--mid);
 }
 .gh {
+  position: relative;
   display: grid;
   place-items: center;
   border-radius: 100%;
-  width: 35px;
-  height: 35px;
-  background: var(--ink);
-  color: var(--paper);
+  width: 38px;
+  height: 38px;
 }
-.gh:hover {
-  color: var(--paper);
-  background: var(--accent);
+.portrait {
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.gh:hover .portrait, .profile-image:hover .portrait {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .theme,
 .actions button {
@@ -261,6 +265,7 @@ nav a:hover {
 }
 .lang {
   color: var(--muted);
+  white-space: nowrap;
 }
 .lang span {
   padding: 3px 0;
@@ -274,7 +279,17 @@ nav a:hover {
   color: var(--muted);
   border: 0;
 }
-.gh .icon,
+.gh .icon {
+  position: absolute;
+  right: -4px;
+  bottom: -3px;
+  width: 17px;
+  height: 17px;
+  padding: 1.5px;
+  border-radius: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
 .menu .icon {
   width: 19px;
   height: 19px;
@@ -286,12 +301,42 @@ nav a:hover {
   position: relative;
   display: grid;
   grid-template-columns: 39% 36% 25%;
+  grid-template-areas: "head intro art" "inscription intro art";
   align-items: center;
   padding: 38px 0 40px;
   min-height: 259px;
 }
 .heading {
-  align-self: center;
+  grid-area: head;
+  align-self: end;
+}
+#inscription {
+  grid-area: inscription;
+  align-self: start;
+  display: block;
+  width: 93%;
+  max-width: 455px;
+  padding: 10px 0 0;
+  color: #63442f;
+  font: italic 21px/1.2 var(--serif);
+  text-align: left;
+  transition: color .18s;
+}
+#inscription svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  fill: currentColor;
+}
+#inscription svg[hidden] { display: none; }
+#inscription:hover { color: #a34e30; }
+.winter #inscription { color: #f1cf99; }
+.winter #inscription:hover { color: #fff6df; }
+.intro {
+  grid-area: intro;
+}
+#scene {
+  grid-area: art;
 }
 .kicker,
 .school a {
@@ -782,7 +827,13 @@ canvas {
 .bio .school a:hover {
   color: var(--accent);
 }
-.bio > a {
+.bio .profile-image {
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  margin-bottom: 7px;
+}
+.bio > a:not(.profile-image) {
   margin: 25px 0 10px;
 }
 .bio .icon {
@@ -1166,9 +1217,15 @@ footer .wrap {
     position: static;
     max-width: 500px;
   }
-  .bio > img {
-    display: none;
+  .bio .portrait {
+    width: 72px;
+    height: 72px;
   }
+}
+@media (min-width: 741px) and (max-width: 800px) {
+  .navrow { gap: 12px; }
+  .tools { padding-left: 0; }
+  nav a { padding-inline: 8px; }
 }
 @media (max-width: 740px) {
   :root {
@@ -1193,10 +1250,11 @@ footer .wrap {
   .theme {
     padding: 5px;
   }
-  .theme span,
-  .gh {
+  .theme span {
     display: none;
   }
+  .gh, .gh .portrait {width:30px;height:30px}
+  .gh .icon {width:14px;height:14px}
   .menu {
     display: block;
   }
@@ -1218,12 +1276,17 @@ footer .wrap {
   }
   .hero {
     grid-template-columns: 62% 38%;
+    grid-template-areas: "head art" "inscription inscription" "intro intro";
     padding: 25px 0 31px;
-    row-gap: 25px;
+    row-gap: 12px;
+  }
+  .heading { align-self: center; }
+  #inscription {
+    width: 100%;
+    max-width: 465px;
+    padding: 0;
   }
   .intro {
-    grid-row: 2;
-    grid-column: 1/-1;
     max-width: none;
   }
   .intro p {
@@ -1490,7 +1553,7 @@ footer .wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 320/198;
-  background: url(reading.svg) center/contain no-repeat;
+  background: url(reading.svg?v=orbit1) center/contain no-repeat;
 }
 .clawd {
   position: absolute;
@@ -1502,8 +1565,9 @@ footer .wrap {
 }
 .speech {
   position: absolute;
-  bottom: 70%;
-  left: 69%;
+  z-index: 1;
+  bottom: 77%;
+  right: 4%;
   padding: 4px 12px;
   color: #24221e;
   background: #fffdf8;
@@ -1519,7 +1583,7 @@ footer .wrap {
   height: 9px;
   position: absolute;
   bottom: -6px;
-  left: 9px;
+  right: 14px;
   transform: skew(-22deg) rotate(30deg);
   background: #fffdf8;
   border: solid #393832;
@@ -1539,7 +1603,7 @@ footer .wrap {
   .speech {
     padding: 3px 8px;
     right: 2%;
-    left: auto;
+    bottom: 81%;
   }
 }
 @media (max-width: 740px) {
@@ -1547,13 +1611,14 @@ footer .wrap {
     font-size: 10px;
     padding: 2px 6px;
     max-width: 100%;
-    bottom: 75%;
-    right: 0;
+    bottom: 81%;
+    right: 2%;
   }
   .speech:before {
     width: 6px;
     height: 6px;
     bottom: -4px;
+    right: 10px;
   }
 }
 
@@ -1614,4 +1679,15 @@ footer .wrap {
     width: 26px;
     height: 25px;
   }
+}
+@media (max-width: 390px) {
+  .navrow { gap: 6px; }
+  .tools { gap: 9px; }
+  .brand { font-size: 19px; }
+  .brand img { width: 27px; }
+}
+@media (max-width: 350px) {
+  .brand { font-size: 17px; }
+  .tools { gap: 7px; }
+  .gh, .gh .portrait { width: 26px; height: 26px; }
 }

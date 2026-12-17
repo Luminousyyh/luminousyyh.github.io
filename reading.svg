@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 198" fill="none">
-  <title>An open notebook, a sprig of leaves and an orbit</title>
+  <title>An open notebook and a sprig of leaves</title>
   <defs>
     <g id="spark" stroke-linecap="round" stroke-width="2.2">
       <path d="M0-8Q.4-1-.6 8M-7 1Q0-.6 7 0M-5-5L5 6M-5 6L5-5"/>
@@ -8,17 +8,10 @@
   </defs>
   <g stroke="#292823" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
     <use href="#spark" transform="translate(54 37) rotate(-13) scale(.78)" stroke="#bf552f"/>
-    <use href="#spark" transform="translate(240 84) rotate(9) scale(.58)" stroke="#24211b"/>
-    <use href="#spark" transform="translate(283 46) scale(.76)" stroke="#bd542f"/>
     <path d="M113 38l-9-13m19 8-3-18m-19 33-13-7" stroke-width="2.6"/>
     <path d="M94 136Q67 109 60 71M73 105Q56 99 40 83"/>
     <path fill="#808e64" d="M64 85Q50 81 45 59Q66 58 64 85ZM64 85Q64 63 80 58Q81 76 64 85ZM57 97Q34 103 24 82Q44 79 57 97ZM78 113Q70 94 90 83Q90 106 78 113ZM87 126Q55 134 45 114Q66 108 87 126Z"/>
     <path d="M61 81l-9-14m16 10 7-11M49 94l-16-8m47 20 6-15m-9 33-21-7" stroke-width="1"/>
-    <g transform="translate(264 114) rotate(-27)">
-      <circle r="14.5" fill="#e7af58"/>
-      <path d="M-15-2C-53-2-21 15 14 6S30-7 16-7M-14-.4C-50 4-21 14 14 7" stroke-width="1.8"/>
-      <path d="M-5-9q5-5 12 1" stroke-width="1.25"/>
-    </g>
     <path d="M65 173Q140 192 273 171L202 162Z" fill="#c1b9a8" stroke="none"/>
     <path d="M62 133L43 163L150 181Q157 186 165 181L278 169L255 131L159 147Z" fill="#27261f"/>
     <path d="M64 129L47 159L151 178Q156 182 165 178L275 165L253 128L157 144Z" fill="#f5e7d0"/>
@@ -32,6 +25,6 @@
       <path d="M18 154l10-3m-6 10 11-3m251-8 14-5m-10 12 10-3"/>
     </g>
     <path d="M195 162l9 16 5-6 10 3-9-17Z" fill="#ce6745" stroke-width="1.6"/>
-    <path d="M37 52l1 1m259 36 2-2m-120-56 2 1m-97-12 .5-.5" stroke-width="3.3"/>
+    <path d="M37 52l1 1m142-20 2 1m-97-12 .5-.5" stroke-width="3.3"/>
   </g>
 </svg>

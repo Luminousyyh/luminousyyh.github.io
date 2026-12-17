@@ -7,13 +7,16 @@ My bilingual homepage brings together my open-source work and my [Hexagon prepri
 ### How the homepage works
 
 - Four parallel text streams sample short introductions from a small set of hand-written alternatives. Click any decoded token to inspect its simulated probability. Reward is the fraction of two target terms that occur in each text.
-- The winter tree is drawn on a character grid in `winter.js`. The page respects the browser’s reduced-motion setting.
+- The little planet blinks and follows the pointer. Click the illustration or press Enter or Space to cycle through five greetings. The winter tree is drawn on a character grid in `winter.js`. The page respects the browser’s reduced-motion setting.
+- Click the line from John Donne under the heading to replay the handwriting. The curves in `lettering.js` are drawn for this line, with a varying pen width inspired by [Charles Babbage’s handwriting](https://www.historyforsale.com/charles-babbage-autograph-note-signed-5-23/dc350482). The wording and punctuation follow my preferred rendering.
 - The triangle on the research page illustrates the shifts in the paper. It does not test prime counts.
 - Notes can be moved with a pointer or the keyboard. The selected language, theme and note positions stay in local storage. There is no analytics service or model API.
 
 ### Editing
 
 Open `index.html` directly, or run `python -m http.server 8000` and open <http://localhost:8000>. No build step is needed. Edit research and navigation in `index.html`, and project links, notes and rollout prompts in `site.js`. GitHub Pages serves the repository root on `main`.
+
+The two GitHub profile links share a local copy of [my GitHub avatar](https://github.com/Luminousyyh.png). Replace `avatar.jpg` to refresh the image.
 
 ### Credits
 

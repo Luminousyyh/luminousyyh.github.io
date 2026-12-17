@@ -167,17 +167,30 @@ function setSeason(){
  icon('#theme',winter?'sun':'snow');
  $('#theme span').textContent=winter?lang('Daily','日常'):lang('Winter','冬日');
  $('#theme').setAttribute('aria-label',winter?lang('Switch to daily theme','切换日常主题'):lang('Switch to winter theme','切换冬日主题'));
- $('#scene').setAttribute('aria-label',winter?lang('Shake the snow','摇落雪花'):lang('Say hello to Clawd','和 Clawd 打招呼'));
+ $('#scene').setAttribute('aria-label',winter?lang('Shake the snow','摇落雪花'):lang('Say hello to Clawd and the little planet','向 Clawd 和小星球打招呼'));
  $('#scene .speech').textContent=lang('Hi!', '你好！');
+ $('#sceneReply').textContent='';
+ hello=0;
+ $('#scene').dispatchEvent(new Event('scene-reset'));
  window.drawScene?.(winter);
 }
 let hello=0;
-$('#scene').addEventListener('click',()=>{
+function greet(){
  if(winter)return;
- const messages=[['Hi!', '你好！'],['3² + 4² = 5²','3² + 4² = 5²'],['> hello_','> 你好_'],['p = 1.00','p = 1.00'],['Hello, ZJU!','你好，浙大！']];
+ const messages=[
+  ['Hi!', '你好！', 'joy'],
+  ['3² + 4² = 5²','3² + 4² = 5²', 'shine'],
+  ['> hello_','> 你好_', 'wink'],
+  ['p = 1.00','p = 1.00', 'wow'],
+  ['Hello, ZJU!','你好，浙大！', 'love']
+ ];
  hello=(hello+1)%messages.length;
  $('#scene .speech').textContent=messages[hello][+zh];
-});
+ $('#sceneReply').textContent=$('#scene .speech').textContent;
+ $('#scene').dispatchEvent(new CustomEvent('greeting',{detail:messages[hello][2]}));
+}
+$('#scene').addEventListener('click',greet);
+$('.brand').addEventListener('click',greet);
 $('#theme').onclick=()=>{winter=!winter;store.set('season',winter?'winter':'daily');setSeason()};
 function updateK(){
  const k=Number($('#k').value); $('#kVal').textContent='k = '+k;
