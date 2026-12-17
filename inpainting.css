@@ -1,0 +1,30 @@
+#it-diffusion{border-top:1px solid var(--rule);padding-top:25px;margin-top:28px;scroll-margin-top:10px}
+#it-motion{margin:18px 0 20px;container-type:inline-size;border-block:1px solid var(--rule)}
+#it-motion button{font:500 12px var(--sans);border:1px solid transparent;border-radius:7px;padding:6px 10px;color:var(--mid);touch-action:manipulation}
+.it-top,.it-controls,.it-presets,.it-math,.it-main>div{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.it-top,.it-controls{padding:13px 0}
+#it-motion button:is(:not(:disabled):hover,[aria-pressed=true]){background:var(--frost);border-color:var(--rule);color:var(--ink)}
+#it-motion button:disabled{opacity:.38;cursor:default}
+.it-view{display:grid;grid-template-columns:29% 1fr;gap:4%;align-items:stretch;background:var(--wash);padding:3.4% 4%;border-radius:12px}
+.it-first,.it-main{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.it-view canvas{display:block;width:100%;height:auto;aspect-ratio:8/5;border-radius:6px}
+.it-view .it-main canvas{flex:1;min-height:0;object-fit:fill}
+.it-first>div>div,.it-main>div,.it-math,.it-math small{font:clamp(10px,1.8cqi,13px)/1.45 var(--mono);color:var(--mid);padding-bottom:7px}
+.it-first{gap:13px}
+.it-view output{font:inherit;color:var(--a)}
+.it-controls .icon{width:16px;height:16px;display:block}
+.it-controls input{appearance:none;cursor:ew-resize;height:5px;flex:1;min-width:36px;border-radius:5px;background:linear-gradient(90deg,var(--a) var(--it-fill),var(--rule) var(--it-fill))}
+.it-controls input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border:2px solid var(--a);border-radius:50%;background:var(--paper)}
+.it-controls input::-moz-range-thumb{width:12px;height:12px;border:2px solid var(--a);border-radius:50%;background:var(--paper)}
+.it-math{flex-wrap:wrap;align-items:baseline;gap:3px;padding-bottom:6px}
+.it-math small{color:var(--b)}
+#it-motion figcaption{font:14px/1.7 var(--sans);color:var(--mid);padding-bottom:18px}
+@container(max-width:495px){
+ #it-motion button{padding:6px;font-size:11px}
+ .it-controls,.it-presets{gap:2px}
+ .it-view{display:flex;flex-direction:column;gap:12px;padding:12px}
+ .it-first{display:grid;grid-template-columns:1fr 1fr}
+ .it-main>div,.it-first>div>div{padding-bottom:4px}
+ .it-math{min-height:42px}
+ #it-motion figcaption{font-size:13px}
+}

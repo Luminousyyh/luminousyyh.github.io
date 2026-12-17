@@ -83,7 +83,7 @@ function renderProjects(){
  $('#more-repos').innerHTML=moreProjects.map(([path,name,en,cn],i)=>
    '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+(5+i)+'" aria-label="'+name+'" hidden></button><div>'+
    '<div class="work-heading"><h3><a href="'+repoURL+path+'">'+name+'</a></h3><a class="work-repo" href="'+repoURL+path+'" aria-label="'+name+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>'+arrow+'</a></div>'+
-   '<p>'+lang(en,cn)+'</p></div></article>').join('');
+   '<p>'+lang(en,cn)+'</p>'+(i===1?'<div class="work-links"><a href="#it-diffusion">'+lang('Explore the paper','查看论文原理')+arrow+'</a></div>':'')+'</div></article>').join('');
 }
 const notes=[
  ['An answer can be right at step 3 and gone by step 16.','第 3 步的正确答案，到了第 16 步可能已经消失。','CoRe'],
