@@ -166,34 +166,32 @@
   }
 
   function network(el) {
-    // Public Ask Ubuntu observations, Jan 2009 through Mar 2016, in UTC.
-    // Columns are all records and cross-account records. Source and CSV at
-    // https://luminousyyh.github.io/Sentifox/#evidence
-    const months = [[1,1],[4,4],[0,0],[0,0],[1,0],[0,0],[8,7],[0,0],[0,0],[0,0],[0,0],[2,2],[1,1],[0,0],[0,0],[0,0],[2,2],[0,0],[711,613],[3963,3371],[2253,1871],[7237,5970],[6967,5716],[5231,4203],[5720,4490],[5604,4416],[5601,4363],[6288,5086],[9964,7946],[7239,5655],[5422,4253],[6147,4742],[5754,4537],[11374,8991],[11407,9018],[9505,7507],[10276,8157],[10928,8719],[10626,8524],[12980,10300],[19422,15199],[17607,13755],[15839,12317],[15870,12484],[13016,10123],[15383,11994],[14678,11496],[13674,10616],[15457,11903],[14115,10832],[14530,11075],[13699,10503],[16127,12271],[14905,11458],[14650,11300],[14806,11408],[14294,11061],[16521,12838],[14743,11387],[15899,12015],[18486,13907],[16134,11999],[18226,13660],[20839,15472],[21115,15559],[17479,12980],[18516,13580],[18441,13630],[16316,12137],[16116,11934],[13626,10229],[15968,11757],[15824,11654],[15883,11462],[19721,14246],[22739,16220],[23699,16835],[22106,15814],[20248,14508],[20187,14491],[19612,14028],[21358,15170],[20788,14724],[19239,13719],[21636,15493],[20153,14391],[3531,2562]];
-    const scale = 76 / Math.max(...months.map(r=>r[0]));
-    const x = i => 15+i*3.32;
-    const bars = months.map(([total,cross],i)=>
-      '<path d="M'+x(i)+' 119v-'+(total*scale).toFixed(2)+'" stroke="var(--mid)" stroke-width="2.5"/>'+
-      '<path d="M'+x(i)+' 119v-'+(cross*scale).toFixed(2)+'" stroke="var(--b)" stroke-width="2.5"/>').join('');
-    el.innerHTML=svg(
-      '<text class="wp-label" x="14" y="24">Ask Ubuntu</text>'+
-      '<text class="wp-date" x="253" y="24" text-anchor="end" font-size="12"></text>'+
-      '<path d="M13 119H304" stroke="var(--rule)"/>'+bars+
-      '<g class="wp-cursor" fill="var(--a)"><path d="M0 37V123" stroke="var(--a)" stroke-width="1.8"/>'+
-      '<circle r="4.4" stroke="var(--paper)" stroke-width="1.5"/></g>'+
-      '<text x="14" y="144" class="wp-count" font-size="12.4"></text>');
-    const marker=el.querySelector('.wp-cursor'), dot=marker.querySelector('circle');
-    const caption=el.querySelector('.wp-count'), date=el.querySelector('.wp-date');
-    let prev=-1;
+    // Real directed invitations and accepted reviews from SentiFox run 675ad971527d.
+    const invites = [[0,1],[1,0],[2,3],[3,4],[4,5],[5,6],[6,5],[7,8],[8,7],[9,8],[10,11],[11,12],[12,11],[13,14],[14,13],[15,16],[16,17],[17,18],[18,17],[19,20],[20,19],[21,22],[22,23],[23,24],[24,23],[25,26],[26,27],[27,28],[28,29],[29,28],[30,31],[31,32],[32,31],[33,34],[34,35],[35,34],[36,37],[37,38],[38,39],[39,40],[40,39],[41,42],[42,43],[43,44],[44,45],[45,44],[46,47],[47,48],[48,49],[49,50],[50,51],[51,50],[52,53],[53,54],[54,55],[55,56],[56,57],[57,58],[58,59],[59,58]];
+    const reviews = [[1,0],[0,1],[2,3],[3,4],[6,5],[5,6],[8,7],[7,8],[12,11],[11,12],[14,13],[13,14],[15,16],[18,17],[17,18],[20,19],[19,20],[21,22],[24,23],[23,24],[25,26],[26,27],[27,28],[28,29],[32,31],[31,32],[35,34],[34,35],[36,37],[37,38],[40,39],[39,40],[41,42],[42,43],[45,44],[44,45],[46,47],[47,48],[48,49],[51,50],[50,51],[52,53],[53,54],[54,55],[55,56],[56,57],[57,58],[58,59]];
+    const points=Array.from({length:60},(_,i)=>{
+      const a=2*Math.PI*(Math.floor(i/3)+.33*(i%3))/20;
+      return [160+Math.cos(a)*[134,103,69][i%3],80+Math.sin(a)*[48,33,19][i%3]];
+    });
+    const line=([a,b])=>'<path d="M'+points[a].join(' ')+'L'+points[b].join(' ')+'"/>';
+    el.innerHTML=svg('<text class="wp-label" x="14" y="20">DeepSeek · 60 '+tr('agents','智能体')+'</text>'+
+      '<g stroke="var(--a)" stroke-width="1.1" opacity=".6">'+invites.map(line).join('')+'</g>'+
+      '<g class="accepted" stroke="var(--b)" stroke-width="1.8">'+reviews.map(line).join('')+'</g>'+
+      points.map(([x,y])=>'<circle cx="'+x+'" cy="'+y+'" r="2.9" fill="var(--b)"/>').join('')+
+      '<circle class="focus-hop" r="4.1" fill="var(--a)" stroke="var(--paper)" stroke-width="1.2"/>'+
+      '<text x="160" y="147" text-anchor="middle" class="wp-caption" font-size="12"></text>');
+    const lines=[...el.querySelectorAll('.accepted path')], packet=el.querySelector('.focus-hop');
+    const caption=el.querySelector('.wp-caption');
+    let last=-1;
     return t=>{
-      const i=18+((54+Math.floor(t/480))%(months.length-18));
-      if(prev===i)return;
-      prev=i;
-      const [total,cross]=months[i];
-      set(marker,'transform','translate('+x(i)+' 0)');
-      set(dot,'cy',119-cross*scale);
-      date.textContent=(2009+Math.floor(i/12))+'-'+String(i%12+1).padStart(2,'0');
-      caption.textContent=num(cross)+tr(' cross-account / ',' 条跨账号互动 / 共 ')+num(total)+tr(' total',' 条');
+      const v=(t/320)%reviews.length,i=Math.floor(v),f=ease(v-i);
+      const [a,b]=reviews[i],start=points[b],end=points[a];
+      set(packet,'cx',start[0]+(end[0]-start[0])*f);
+      set(packet,'cy',start[1]+(end[1]-start[1])*f);
+      if(i===last)return;
+      last=i;
+      lines.forEach((p,k)=>set(p,'opacity',k<=i?1:.08));
+      caption.textContent=tr('Review','复核')+' '+(i+1)+' / 48   ·   A'+b+' → A'+a;
     };
   }
 
@@ -258,7 +256,7 @@
     }
     const descriptions = [
       tr('CoRe training loss and the predicted Sudoku','CoRe 训练损失与数独预测'),
-      tr('SentiFox, observed Ask Ubuntu interactions by month','SentiFox，Ask Ubuntu 逐月真实互动记录'),
+      tr('SentiFox recorded model decisions','SentiFox 模型协作记录'),
       tr('wb-exec example patch and review','wb-exec 补丁与审查示例'),
       tr('Prime Triples, rearranging square tiles','素数三元组，重排方格')
     ];

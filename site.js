@@ -25,14 +25,14 @@ const featured=[
   ]
  },
  {
-  name:['SentiFox','SentiFox'], topic:['Community networks','社区网络'],
-  path:'Sentifox', href:'https://luminousyyh.github.io/Sentifox/', action:['Explore the data','查看真实数据'],
-  detail:['Explore 964,437 answers and comments from Ask Ubuntu. Pick an account to see its activity across 87 months.','探索 Ask Ubuntu 的 964,437 条回答和评论。点选账号，即可回看它在 87 个月内的活跃记录。'],
-  terms:[['accounts','replies'],['账号','回复']],
+  name:['SentiFox','SentiFox'], topic:['Agent collaboration','智能体协作'],
+  path:'Sentifox', href:'https://luminousyyh.github.io/Sentifox/', action:['Inspect the run','查看实测记录'],
+  detail:['60 DeepSeek agents chose reviewers for their Python modules. Peers accepted 48 invitations and verified all 48 counts.','60 个 DeepSeek 智能体各自选择同伴复核模块。48 份邀请被接受，双方给出的函数数量均通过校验。'],
+  terms:[['agents','review'],['智能体','复核']],
   samples:[
-    ['Which of 159,316 accounts exchanged replies on Ask Ubuntu?','Ask Ubuntu 的 159,316 个账号之间，谁在回复谁？'],
-    ['Explore seven years of replies across 159,316 Ask Ubuntu accounts.','回看 159,316 个账号在 Ask Ubuntu 上七年间的回复。'],
-    ['How often do people reply to their own posts? I tracked replies across 159,316 accounts.','人们多久会回复自己的帖子？我分析了 159,316 个账号的记录。']
+    ['How do 60 DeepSeek agents choose a teammate to review their work?','60 个 DeepSeek 智能体如何选择复核同伴？'],
+    ['60 agents sent review requests. Their peers accepted 48 of them.','60 个智能体各发出一份复核邀请，其中 48 份获接单。'],
+    ['The agents chose who to ask for a review. Some peers got several requests.','智能体各自选择复核人。有的同伴收到了多份邀请。']
   ]
  },
  {
@@ -75,7 +75,7 @@ function renderProjects(){
    if(i===0)links.push([code+'/blob/main/paper/CoRe.pdf','PDF']);
    if(i===3)links.push(['https://hexagonmath.org/2612.02892','Hexagon']);
    if(code!==p.href)links.push([code,'GitHub']);
-   const metric=[lang('512 updates','512 次更新'),lang('87 months','87 个月'),lang('CLI plugin','命令行插件'),lang('Preprint','预印本')][i];
+   const metric=[lang('512 updates','512 次更新'),lang('60 agents','60 个智能体'),lang('CLI plugin','命令行插件'),lang('Preprint','预印本')][i];
    const info='<a class="work-repo" href="'+code+'" aria-label="'+target+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>'+metric+'</span>'+arrow+'</a>';
    return '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+i+'" aria-label="'+target+'" hidden></button><div><div class="work-heading"><h3><a href="'+p.href+'">'+target+'</a></h3>'+info+'</div><p>'+p.detail[+zh]+'</p><div class="work-links">'+
      links.map(([url,label])=>'<a href="'+url+'">'+label+arrow+'</a>').join('')+'</div></div></article>'
@@ -84,7 +84,7 @@ function renderProjects(){
 }
 const notes=[
  ['An answer can be right at step 3 and gone by step 16.','第 3 步的正确答案，到了第 16 步可能已经消失。','CoRe'],
- ['Which accounts come back to answer questions?','哪些账号会回来回答问题？','SentiFox'],
+ ['Who will accept my review request?','谁会接受我的复核邀请？','SentiFox'],
  ['Before trusting a task report, read the diff.','收到任务报告，先看看实际改了什么。','wb-exec'],
  ['“Almost all” still leaves room for a single exception.','“几乎所有”仍然允许存在一个反例。','primes']
 ];
