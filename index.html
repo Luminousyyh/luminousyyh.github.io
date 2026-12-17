@@ -7,12 +7,12 @@
 <title>Yuhao Yao · Luminousyyh</title>
 <meta name="description" content="Yuhao Yao, a student at Zhejiang University. Research notes and open-source projects in AI agents, diffusion models and number theory.">
 <link rel="canonical" href="https://luminousyyh.github.io/">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="clawd.svg">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script defer src="ocean.js"></script>
-<script defer src="site.js"></script>
+<link rel="stylesheet" href="style.css?v=clawd">
+<script defer src="winter.js"></script>
+<script defer src="site.js?v=clawd"></script>
 </head>
 <body>
 <svg style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true"><defs>
@@ -31,7 +31,7 @@
 <a class="skip" href="#research">Skip to research</a>
 <header>
   <div class="wrap navrow">
-    <a href="#about" class="brand"><img src="favicon.svg" width="37" height="37" alt="">Yuhao Yao</a>
+    <a href="#about" class="brand"><img src="clawd.svg" width="37" height="37" alt="">Yuhao Yao</a>
     <nav id="nav" aria-label="Main">
       <a href="#about" class="current" data-zh="关于">About</a><a href="#research" data-zh="研究">Research</a><a href="#projects" data-zh="项目">Projects</a><a href="#notes" data-zh="便签">Notes</a>
     </nav>
@@ -57,7 +57,9 @@
         <button id="resample"><svg class="icon"><use href="#refresh"/></svg><span data-zh="重新采样">Resample</span></button>
       </div>
     </div>
-    <button id="scene" type="button" aria-label="Make a splash"><canvas width="750" height="420"></canvas></button>
+    <button id="scene" type="button" aria-label="Say hello to Clawd">
+      <span class="day-art" aria-hidden="true"><img class="clawd" src="clawd.svg" alt=""><span class="speech">Hi!</span></span>
+      <canvas width="750" height="420"></canvas></button>
   </div>
   <div class="sim" id="sim">
     <div class="stories" id="stories">
@@ -93,7 +95,7 @@
 </section>
 <div class="wrap below">
   <aside class="bio">
-    <img src="favicon.svg" width="56" height="56" alt="">
+    <img src="clawd.svg" width="56" height="56" alt="">
     <h2>Yuhao Yao</h2><p class="school" data-zh="浙江大学">Zhejiang University</p>
     <p data-zh="最近在做三件事：给智能体设计好用的工具，从残缺的图像中恢复信息，研究素数表示中的共同平方位移。">I work on tools for coding agents, image inpainting with diffusion models, and square shifts in prime representations.</p>
     <a href="https://github.com/Luminousyyh"><svg class="icon"><use href="#github"/></svg>@Luminousyyh</a>
