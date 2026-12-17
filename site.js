@@ -27,7 +27,7 @@ const featured=[
  {
   name:['SentiFox','SentiFox'], topic:['Agent collaboration','智能体协作'],
   path:'Sentifox', href:'https://luminousyyh.github.io/Sentifox/', action:['Inspect the run','查看实测记录'],
-  detail:['60 DeepSeek agents chose reviewers for their Python modules. Peers accepted 48 invitations and verified all 48 counts.','60 个 DeepSeek 智能体各自选择同伴复核模块。48 份邀请被接受，双方给出的函数数量均通过校验。'],
+  detail:['See how agents choose reviewers for 100,000 distinct tasks. The animation shows the 48 accepted reviews in the separate 60-agent pilot.','查看十万份不同任务如何匹配复核同伴。小图展示独立的 60 人先导实验中获接单的 48 份邀请。'],
   terms:[['agents','review'],['智能体','复核']],
   samples:[
     ['How do 60 DeepSeek agents choose a teammate to review their work?','60 个 DeepSeek 智能体如何选择复核同伴？'],
@@ -37,7 +37,7 @@ const featured=[
  },
  {
   name:['wb-exec','wb-exec'], topic:['Coding tools','编程工具'],
-  path:'skill-wb-exec', href:repoURL+'skill-wb-exec', action:['View plugin','查看插件'],
+  path:'skill-wb-exec', href:'#wb-exec', action:['Explore the paper','查看论文原理'],
   detail:['Delegate a coding task to a second command-line agent, then review its report alongside the actual diff.','把编程任务交给另一个命令行智能体，再对照实际代码差异审查任务报告。'],
   terms:[['agent','diff'],['智能体','差异']],
   samples:[
@@ -75,12 +75,15 @@ function renderProjects(){
    if(i===0)links.push([code+'/blob/main/paper/CoRe.pdf','PDF']);
    if(i===3)links.push(['https://hexagonmath.org/2612.02892','Hexagon']);
    if(code!==p.href)links.push([code,'GitHub']);
-   const metric=[lang('512 updates','512 次更新'),lang('60 agents','60 个智能体'),lang('CLI plugin','命令行插件'),lang('Preprint','预印本')][i];
+   const metric=[lang('512 updates','512 次更新'),lang('100k tasks','十万份任务'),lang('CLI plugin','命令行插件'),lang('Preprint','预印本')][i];
    const info='<a class="work-repo" href="'+code+'" aria-label="'+target+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>'+metric+'</span>'+arrow+'</a>';
    return '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+i+'" aria-label="'+target+'" hidden></button><div><div class="work-heading"><h3><a href="'+p.href+'">'+target+'</a></h3>'+info+'</div><p>'+p.detail[+zh]+'</p><div class="work-links">'+
      links.map(([url,label])=>'<a href="'+url+'">'+label+arrow+'</a>').join('')+'</div></div></article>'
  }).join('');
- $('#more-repos').innerHTML=moreProjects.map(([path,name,en,cn])=>'<a class="project" href="'+repoURL+path+'"><strong>'+name+'</strong>'+arrow+'<p>'+lang(en,cn)+'</p></a>').join('');
+ $('#more-repos').innerHTML=moreProjects.map(([path,name,en,cn],i)=>
+   '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+(5+i)+'" aria-label="'+name+'" hidden></button><div>'+
+   '<div class="work-heading"><h3><a href="'+repoURL+path+'">'+name+'</a></h3><a class="work-repo" href="'+repoURL+path+'" aria-label="'+name+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>'+arrow+'</a></div>'+
+   '<p>'+lang(en,cn)+'</p></div></article>').join('');
 }
 const notes=[
  ['An answer can be right at step 3 and gone by step 16.','第 3 步的正确答案，到了第 16 步可能已经消失。','CoRe'],

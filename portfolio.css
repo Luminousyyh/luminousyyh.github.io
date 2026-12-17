@@ -1,0 +1,50 @@
+#wb-exec{border-top:1px solid var(--rule);padding-top:25px;margin-top:28px;scroll-margin-top:12px}
+#wb-motion{margin:18px 0 20px;container-type:inline-size;border-block:1px solid var(--rule)}
+#wb-motion button{font:500 12px var(--sans);border:1px solid transparent;touch-action:manipulation}
+.wb-top,.wb-rail,.wb-modes,.wb-steps,.wb-file,.wb-play{display:flex;align-items:center}
+.wb-top,.wb-rail{gap:12px;justify-content:space-between;padding:14px 0}
+.wb-top{flex-wrap:wrap}
+.wb-badge,#wb-motion output,.wb-label{font:12px var(--mono);color:var(--muted)}
+.wb-badge{color:var(--b)}
+.wb-modes,.wb-steps{gap:5px}
+#wb-motion .wb-modes button,#wb-motion .wb-steps button{padding:6px 9px;border-radius:7px;color:var(--mid)}
+#wb-motion button:is(:hover,[aria-pressed=true]){color:var(--ink);background:var(--frost);border-color:var(--rule)}
+#wb-motion .wb-steps button[aria-pressed=true]{color:var(--a)}
+.wb-sheet{display:grid;grid-template-columns:1fr 15% 1fr;gap:3%;align-items:center;padding:24px 4%;background:radial-gradient(var(--dots) .85px,transparent .93px) center/13px 13px,var(--wash);border-radius:12px}
+.wb-files{min-width:0}
+.wb-label{padding:0 2px 7px}
+.wb-file{background:var(--paper);justify-content:space-between;gap:5px;font:clamp(12px,2.5cqi,16px) var(--mono);border:1px solid var(--rule);border-radius:7px;padding:12px 9%}
+.wb-file+.wb-file{margin-top:10px}
+.wb-file strong{font-weight:550}
+.wb-file.green,.wb-file.rust,.wb-file.conflict{color:var(--a);background:color-mix(in srgb,currentColor 8%,var(--paper));border-color:currentColor}
+.wb-file.green{color:var(--b)}
+.wb-file.unknown{border-style:dashed;color:var(--muted)}
+.wb-op{text-align:center;font:italic 500 clamp(22px,5cqi,35px) var(--serif);color:var(--b)}
+.wb-op svg{width:100%;display:block;stroke:currentColor;stroke-width:1.7;fill:none}
+.wb-op circle{fill:currentColor}
+#wb-motion[data-running=false] .wb-op circle{animation-play-state:paused}
+#other-projects{scroll-margin-top:12px}
+#wb-motion[data-state=warn] :is(.wb-op,.wb-badge){color:var(--a)}
+.wb-play{justify-content:center;width:30px;height:30px;border-radius:50%}
+.wb-play .icon{width:17px;height:17px}
+#wb-motion figcaption{min-height:4.9em;color:var(--mid);font:14px/1.65 var(--sans);padding-bottom:13px}
+#more-repos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 4cqi;margin:20px 0}
+#more-repos h3{font-size:clamp(17px,3.1cqi,22px);line-height:1.28}
+#more-repos .work-repo{flex-shrink:0}
+#more-repos .work p{margin-top:6px}
+@container(max-width:599px){#more-repos{grid-template-columns:1fr;gap:22px}}
+@container(max-width:485px){
+ .wb-top,.wb-rail{gap:6px;padding:10px 0}
+ #wb-motion .wb-modes button,#wb-motion .wb-steps button{font-size:11px;padding:6px 5px}
+ .wb-modes,.wb-steps{gap:2px}
+ .wb-file{padding:10px 5%;font-size:clamp(10px,3.3cqi,13px)}
+ .wb-sheet{padding:17px 2%;gap:2%;grid-template-columns:1fr 13% 1fr}
+ .wb-badge,#wb-motion output,.wb-label{font-size:10px}
+ #wb-motion output{display:none}
+ .wb-badge{width:100%}
+ #wb-motion figcaption{font-size:13px;min-height:6.2em}
+}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.paused) .wb-op circle{animation:wb-pass 1.7s ease-in-out both}
+ @keyframes wb-pass{from{transform:translateX(0)}to{transform:translateX(70px)}}
+}

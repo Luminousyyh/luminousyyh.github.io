@@ -11,7 +11,7 @@
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const masterPaused = () => document.documentElement.classList.contains('paused') || reduced.matches;
   const clocks = new Map();
-  const preferences = Array.from({length:5}, () => ({paused:false, manual:false, t:0}));
+  const preferences = Array.from({length:9}, () => ({paused:false, manual:false, t:0}));
   let raf = 0, previous;
   const inView = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
@@ -195,38 +195,126 @@
     };
   }
 
-  function patch(el) {
-    function terminal(x,y,title,content) {
-      return '<g transform="translate('+x+' '+y+')"><rect width="119" height="82" rx="6" fill="var(--paper)" stroke="var(--mid)" stroke-width="1.1"/>'+
-        '<path d="M0 22H119" stroke="var(--rule)"/><circle cx="11" cy="11" r="2.6" fill="var(--c)"/>'+
-        '<text x="21" y="15" font-size="10.8" font-weight="550">'+title+'</text>'+content+'</g>';
-    }
-    el.innerHTML = svg(
-      '<path d="M132 50C172 50 142 79 183 79M185 107C145 107 174 81 133 81" fill="none" stroke="var(--c)" stroke-width="1.5" stroke-dasharray="3 3"/>'+
-      '<g class="wp-envelope"><rect x="-9" y="-6" width="18" height="12" rx="2" fill="var(--c)"/><path d="M-8 -5 0 1 8 -5" stroke="var(--paper)" fill="none"/></g>'+
-      terminal(14,16,tr('Reviewer','审查者'),'<text x="10" y="42" font-size="11.3">&gt; fix sum()</text>'+
-        '<g class="wp-approve"><circle cx="18" cy="63" r="8" fill="var(--b)"/><path d="m14 63 3 3 5-6" fill="none" stroke="var(--paper)" stroke-width="1.5"/>'+
-        '<text x="32" y="67" fill="var(--b)" font-size="11.6">'+tr('reviewed','已审查')+'</text></g>')+
-      terminal(184,39,tr('Worker','执行者'),map(2,i => '<g class="wp-diff" transform="translate(6 '+(28+i*24)+')" fill="var(--'+(i?'b':'a')+')">'+
-        '<rect width="107" height="21" rx="2" opacity=".12"/><text x="6" y="15" font-size="12">'+(i?'+ a + b':'− a − b')+'</text></g>'))+
-      '<text x="17" y="138" class="wp-example"></text>');
-    const parcel=el.querySelector('.wp-envelope'), tick=el.querySelector('.wp-approve'),
-      caption=el.querySelector('.wp-example'), rows=[...el.querySelectorAll('.wp-diff')];
-    const actions=[tr('Delegate','委派'),tr('Patch','修改'),tr('Check diff','检查差异'),tr('Reviewed','审查完成')];
-    let last = -1;
-    return t => {
-      const u=((t+3400)%7800)/1000;
-      const phase=u<2?0:u<4?1:u<6?2:3;
-      const f=ease((u%2-.12)/1.7);
-      const x=phase===0?132+52*f:184-51*f, y=phase===0?50+29*ease(f):107-26*ease(f);
-      set(parcel,'transform','translate('+x+' '+y+')');
-      set(parcel,'opacity',phase%2?0:Math.min(1,f*9,9-9*f));
-      set(tick,'opacity',ease((u-6)*4));
-      rows.forEach((r,i)=>set(r,'opacity',.1+.9*ease((u-2.1-i*.57)*2.1)));
-      if (last!==phase) {
-        last=phase;
-        caption.textContent=tr('Example','示意')+'  /  '+actions[phase];
+  // The small project figures explain mechanisms. None plot model measurements.
+  const label=(x,y,t,size=11.5,color='ink',align='start') =>
+    '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+align+'" fill="var(--'+color+')">'+t+'</text>';
+  const pane=(x,y,w,h,r=6,c='surface',line='rule') =>
+    '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="var(--'+c+')" stroke="var(--'+line+')"/>';
+  const dot=(x,y,r,c) => '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="var(--'+c+')"/>';
+  function auditPreview(el) {
+    el.innerHTML=svg(pane(16,18,288,99,8)+
+      label(30,38,tr('Contract','授权范围'),11,'muted')+label(159,38,'src/add.py',12,'c')+
+      '<path d="M16 48H304 M145 48V117" stroke="var(--rule)" />'+label(30,67,tr('Agent report','执行报告'),11,'muted')+
+      label(159,67,'Git Δ',11,'muted')+label(30,89,'src/add.py',12,'b')+
+      '<g class="git-inside">'+label(159,89,'✓ src/add.py',12,'b')+'</g>'+
+      '<g class="git-extra">'+label(159,106,'! config.py',12,'a')+'</g>'+
+      '<path class="git-scan" d="M154 72H293" stroke="var(--c)" stroke-width="1.5"/>'+
+      '<text x="17" y="142" class="audit-msg" font-size="12"/>');
+    const q=s=>el.querySelector(s);
+    const scan=q('.git-scan'),extra=q('.git-extra'),inside=q('.git-inside'),msg=q('.audit-msg');
+    let last;
+    return t=>{
+      const u=(t+2400)%7000;
+      set(scan,'transform','translate(0 '+(40*ease((u-900)/2400))+')');
+      set(scan,'opacity',u>500&&u<3400 ? .78 : 0);
+      set(inside,'opacity',ease((u-1550)/500));set(extra,'opacity',ease((u-2510)/500));
+      const step=u<1000?0:u<3100?1:2;
+      if(last!==step){
+        msg.textContent=[tr('01  Read the report','01  读取报告'),tr('02  Inspect the diff','02  检查实际差异'),tr('03  Out of scope · config.py','03  发现越界 · config.py')][step];
+        set(msg,'fill',step===2?'var(--a)':'var(--mid)');last=step;
       }
+    };
+  }
+
+  function harness(el){
+    el.innerHTML=svg(pane(12,22,115,90,7)+pane(193,22,115,90,7)+
+      '<path d="M12 43H127M193 43H308M127 68H193" stroke="var(--rule)"/>'+
+      dot(23,33,2.4,'a')+dot(32,33,2.4,'d')+dot(41,33,2.4,'b')+
+      label(55,37,'Terminal',10)+label(207,37,'Browser',10)+
+      '<g stroke="var(--muted)"><path d="M282 31H298M282 35H298"/></g>'+
+      label(22,63,'$ goal 07',12,'b')+'<text class="cmd" x="22" y="84" font-size="11"/>'+
+      pane(137,51,46,34,7,'paper','b')+label(160,72,'07',15,'b','middle')+
+      '<g class="goal">'+label(204,62,'Goal 07',12,'b')+map(3,i=>'<g class="item">'+
+      dot(208,74+12*i,2.5,'b')+'<path d="M217 '+(74+12*i)+'h'+[70,52,63][i]+'" stroke="var(--mid)" stroke-width="3" stroke-linecap="round"/></g>')+'</g>'+
+      '<circle class="fly" cy="68" r="4" fill="var(--a)"/><text class="sub" x="16" y="141"/>');
+    const q=s=>el.querySelector(s),items=[...el.querySelectorAll('.item')];
+    return t=>{
+      const u=(t+2960)%8000;
+      q('.cmd').textContent='run tests'.slice(0,Math.floor(u/155))+(u<2200?'_':'');
+      const x=ease((u-1600)/1700);
+      set(q('.fly'),'cx',126+68*x);set(q('.fly'),'opacity',Math.sin(Math.PI*x));
+      set(q('.goal'),'opacity',.14+.86*ease((u-2900)/500));
+      items.forEach((it,i)=>set(it,'opacity',.15+.85*ease((u-3350-650*i)/520)));
+      q('.sub').textContent=u<2800?tr('Start a goal in the CLI','终端创建任务'):tr('Resume the same goal on web','在网页继续同一目标');
+    };
+  }
+
+  function inpaint(el){
+    const size=12, w=22,h=8, palette=['#e2ede5','#f1c28e','#d77043','#688879','#2c584e','#e3b36a'];
+    // An original tiled mountain scene. Noise is confined to the mask.
+    const tile=(x,y)=>y>=6?4:y>=Math.min(2+Math.abs(6-x)*.66,Math.abs(16-x)*.54+3)?(x+y<15?3:4)
+       :Math.hypot(x-12,y-2)<2.25?2:y>3?1:0;
+    el.innerHTML=svg(pane(19,10,282,114,9)+map(w*h,i=>{
+      const x=i%w,y=Math.floor(i/w),mask=x>=8&&x<15&&y>=1&&y<7;
+      return '<rect '+(mask?'class="masked" ':'')+'x="'+(28+x*size)+'" y="'+(19+y*size)+'" width="12.2" height="12.2" fill="'+palette[tile(x,y)]+'"/>';
+    })+'<rect class="outline" x="124" y="31" width="84" height="72" stroke="#fff" stroke-width="1.7" stroke-dasharray="4 3" fill="none"/>'+
+    label(19,144,tr('Inpainting demo','修复示意'),11,'mid')+'<text class="noise-step" x="264" y="144" text-anchor="end" fill="var(--b)"/>');
+    const sq=[...el.querySelectorAll('.masked')],fills=sq.map(r=>r.getAttribute('fill'));
+    const outline=el.querySelector('.outline'),sub=el.querySelector('.noise-step');
+    let last=-1;
+    return t=>{
+      const frame=Math.floor(((t+2540)%7500)/105);
+      if(last===frame)return;last=frame;
+      const amount=1-ease((frame-8)/43);
+      sq.forEach((r,k)=>{
+        const noisy=((k*23+11)%43)/43<amount;
+        set(r,'fill',frame<8?'#c2bdac':noisy?palette[(k*7+frame*13+k*frame)%6]:fills[k]);
+      });
+      set(outline,'opacity',amount);
+      sub.textContent=frame<8?tr('mask','遮挡'):amount?tr('denoising','去噪中'):tr('filled','补全');
+    };
+  }
+
+  function corruption(el){
+    el.innerHTML=svg(pane(17,15,139,48,7)+pane(17,72,139,47,7)+
+      '<g class="visual"><path d="M37 51L60 26L78 47L94 34L113 51Z" fill="var(--b)"/>'+dot(115,29,8,'a')+'</g>'+
+      '<g class="glitch">'+map(14,i=>'<rect x="'+(28+(i*47)%109)+'" y="'+(19+(i*31)%33)+'" width="13" height="7" fill="var(--'+['c','paper','rule'][i%3]+')"/>')+'</g>'+
+      '<text x="86" y="100" text-anchor="middle" class="caption" font-size="12"/>'+
+      '<path d="M156 39C193 39 186 67 208 67M156 95C193 95 186 67 208 67" fill="none" stroke="var(--muted)"/>'+
+      dot(209,67,3,'c')+pane(219,27,84,80,8,'paper')+
+      '<g class="blend">'+dot(253,66,18,'c')+dot(269,66,18,'b')+'</g>'+
+      '<text class="sym" x="261" y="73" text-anchor="middle" font-size="18"/>'+
+      '<text class="ex" x="17" y="143" font-size="11.5"/>');
+    const q=s=>el.querySelector(s);
+    set(q('.blend'),'opacity',.33);
+    let last;
+    return t=>{
+      const u=(t+1700)%8400, i=Math.floor(u/2100);
+      if(i===last)return;last=i;
+      set(q('.glitch'),'opacity',i&1?.92:0);
+      q('.caption').textContent=i>=2?'A s_n o_er h_lls':'A sun over hills';
+      q('.sym').textContent=['↔','?','?','??'][i];
+      q('.ex').textContent=tr('Example · ','示意 · ')+[tr('clean pair','无扰动'),tr('image noise','图像受扰'),tr('text noise','文本受扰'),tr('both corrupted','双模态同时受扰')][i];
+    };
+  }
+
+  function gate(el){
+    el.innerHTML=svg(label(18,25,'needs_confirmation',12,'mid')+
+      label(301,25,tr('Example','示例'),10.8,'muted','end')+
+      pane(18,43,284,16,4,'wash')+'<rect class="gauge" x="18" y="43" height="16" rx="4"/>'+
+      '<path stroke="var(--ink)" stroke-width="1.5" d="M188.4 36V68"/>'+
+      label(188.4,81,'0.60',11,'mid','middle')+
+      '<text class="g-value" x="18" y="91" font-size="21"/>'+
+      '<g class="ask">'+pane(17,108,119,32,8,'paper','a')+label(76,128,tr('Ask first','先确认'),12,'a','middle')+'</g>'+
+      '<g class="weigh">'+pane(143,108,130,32,8,'paper','c')+label(208,128,tr('Assess risk','评估风险'),12,'c','middle')+'</g>');
+    const q=s=>el.querySelector(s),bar=q('.gauge'),ask=q('.ask'),risk=q('.weigh'),val=q('.g-value');
+    let last;
+    return t=>{
+      const p=Math.round(55+16*Math.cos(t/1160));
+      if(last===p)return;last=p;
+      set(bar,'width',2.84*p);set(bar,'fill',p>=60?'var(--a)':'var(--c)');
+      val.textContent=(p/100).toFixed(2);
+      set(ask,'opacity',p>=60?1:.3);set(risk,'opacity',p>=60?.3:1);
     };
   }
 
@@ -258,11 +346,15 @@
       tr('CoRe training loss and the predicted Sudoku','CoRe 训练损失与数独预测'),
       tr('SentiFox recorded model decisions','SentiFox 模型协作记录'),
       tr('wb-exec example patch and review','wb-exec 补丁与审查示例'),
-      tr('Prime Triples, rearranging square tiles','素数三元组，重排方格')
+      tr('Prime Triples, rearranging square tiles','素数三元组，重排方格'), '',
+      tr('ERNIE Harness shared goal','ERNIE Harness 共享目标'),
+      tr('IT-Diffusion inpainting illustration','IT-Diffusion 图像修复示意'),
+      tr('Multimodal corruption illustration','多模态联合扰动示意'),
+      tr('laya-decide example confirmation gate','laya-decide 确认判定示例')
     ];
-    repos.querySelectorAll('[data-preview]').forEach(el => {
+    document.querySelectorAll('#projects [data-preview]').forEach(el => {
       const i=+el.dataset.preview;
-      const draw=[solver,network,patch,squarePreview][i](el);
+      const draw=[solver,network,auditPreview,squarePreview,null,harness,inpaint,corruption,gate][i](el);
       el.insertAdjacentHTML('beforeend','<span class="work-toggle"></span>');
       el.hidden=false;
       register(el,i,el,descriptions[i],draw);

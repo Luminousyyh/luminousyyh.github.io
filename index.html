@@ -22,7 +22,7 @@
 <script defer src="core-sample.js"></script>
 <script defer src="core-updates.js?v=traces2"></script>
 <script defer src="winter.js?v=hello3"></script>
-<script defer src="site.js?v=peer3"></script>
+<script defer src="site.js?v=portfolio4"></script>
 <script defer src="reader.js?v=tabby1"></script>
 <link rel="stylesheet" href="reader.css?v=tabby1">
 <script defer src="lettering.js?v=hello3"></script>
@@ -30,7 +30,9 @@
 <script defer src="paper-ink.js?v=tabby1"></script>
 <script defer src="core-motion.js?v=traces2"></script>
 <script defer src="prime-counts.js?v=tabby1"></script>
-<script defer src="prime-motion.js?v=peer3"></script>
+<link rel="stylesheet" href="portfolio.css?v=4">
+<script defer src="prime-motion.js?v=portfolio4"></script>
+<script defer src="wb-motion.js?v=4"></script>
 </head>
 <body>
 <svg style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true"><defs>
@@ -241,11 +243,36 @@
       </figure>
       <p data-zh="两组三素数计数，能否用同一个很小的平方位移同时实现？这份手稿研究了可能失败的偶数有多少，以及它们的加性结构。文中提出的 25/128 指数仍待独立数学复核。">Can the same small square shift work for two prime-triple counts? This draft studies how many even integers could fail and what additive structure those exceptions must have. The proposed exponent of 25/128 awaits independent mathematical review.</p>
       <div class="links"><a href="https://hexagonmath.org/2612.02892v1">Hexagon ↗</a><a href="https://hexagonmath.org/pdf/2612.02892v1">PDF ↗</a><a href="https://github.com/Luminousyyh/pythagorean-prime-triples/blob/main/verify.py" data-zh="有限核验 ↗">Finite checks ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/10144" data-zh="讨论 ↗">Discussion ↗</a></div>
+      <div class="paper-meta" id="wb-exec" data-zh="wb-exec　/　2026.11　/　研究手稿">wb-exec　/　Nov 2026　/　Research manuscript</div>
+      <h3 class="pen-title"><a href="#wb-motion"><img src="wb-title.svg" alt="Auditable Delegation in wb-exec: Contracts, Evidence, and Conditional Patch Composition"></a></h3>
+      <figure id="wb-motion" hidden>
+        <div class="wb-top">
+          <div class="wb-modes" role="group" aria-label="Patch scenarios">
+            <button type="button" data-zh="互不相交" aria-pressed="true">Disjoint</button>
+            <button type="button" data-zh="写入冲突" aria-pressed="false">Overlap</button>
+            <button type="button" data-zh="缺少证据" aria-pressed="false">No evidence</button>
+          </div>
+          <div class="wb-badge"></div>
+        </div>
+        <div class="wb-sheet">
+          <div class="wb-files"></div>
+          <div class="wb-op"></div>
+          <div class="wb-files"></div>
+        </div>
+        <div class="wb-rail">
+          <button class="wb-play" type="button"></button>
+          <div class="wb-steps"></div>
+          <output></output>
+        </div>
+        <figcaption></figcaption>
+      </figure>
+      <p data-zh="一个智能体改了两个文件，却只报告了一个。审查者凭什么判断它是否越界？我把允许的修改、执行者的报告和 Git 观察到的变化分开。对于记录了原值、写入范围互不相交且满足前置条件的两个固定补丁，可以撤销其中一个，同时保留另一个的效果。">An agent edits two files but reports only one. What can a reviewer verify? I separate the permitted edits, the agent’s report and the changes that Git observes. For two fixed patches with disjoint writes, recorded preimages and matching guards, we can undo one while keeping the other intact.</p>
+      <div class="links"><a href="https://github.com/Luminousyyh/skill-wb-exec" data-zh="源代码 ↗">Code ↗</a><a href="https://github.com/Luminousyyh/skill-wb-exec/blob/main/docs/zhihu-report.md" data-zh="设计报告 ↗">Design report (中文) ↗</a><a href="https://github.com/Luminousyyh/skill-wb-exec/blob/main/docs/figures/fig1-architecture.pdf" data-zh="系统架构 ↗">Architecture ↗</a></div>
     </section>
     <section id="projects">
       <h2><small>02.</small><span data-zh="代表项目">Selected projects</span></h2>
       <div id="repos"></div>
-      <details class="more-work">
+      <details class="more-work" id="other-projects" open>
         <summary><span data-zh="其他开源项目">More open-source projects</span><svg class="icon" aria-hidden="true"><use href="#go"/></svg></summary>
         <div id="more-repos"></div>
       </details>
