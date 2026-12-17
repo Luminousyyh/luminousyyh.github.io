@@ -15,14 +15,14 @@
 <link rel="icon" type="image/svg+xml" href="tabby.svg">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=tabby1">
+<link rel="stylesheet" href="style.css?v=portfolio8">
 <link rel="stylesheet" href="core-motion.css?v=traces2">
 <link rel="stylesheet" href="notes.css?v=tabby1">
 <link rel="stylesheet" href="prime-motion.css?v=tabby1">
 <script defer src="core-sample.js"></script>
 <script defer src="core-updates.js?v=traces2"></script>
 <script defer src="winter.js?v=hello3"></script>
-<script defer src="site.js?v=portfolio7"></script>
+<script defer src="site.js?v=portfolio8"></script>
 <script defer src="reader.js?v=tabby1"></script>
 <link rel="stylesheet" href="reader.css?v=tabby1">
 <script defer src="lettering.js?v=hello3"></script>
@@ -93,6 +93,16 @@
     <path d="M4 30V6l27 24H4Zm0-7h7v7"/><path d="M18 4v8m-4-4h8M29 11v6m-3-3h6" stroke="var(--tone)" stroke-width="2"/>
   </g>
 </symbol>
+<symbol id="mark-mouse" viewBox="0 0 36 36"><path d="M25 15V12a10 10 0 0 0-20 0v11a10 10 0 0 0 15 9M5 15h13m-3-13v13"/><path stroke="var(--tone)" d="M21 16l12 8-6 1 3 7-3 1-3-7-4 4Z"/></symbol>
+<symbol id="mark-terminal" viewBox="0 0 36 36"><rect x="3" y="5" width="30" height="26" rx="4"/><path d="M3 12h30m-24-4h1m4 0h1"/><path stroke="var(--tone)" d="M10 18l4 4-4 4m9 0h7"/></symbol>
+<symbol id="mark-gate" viewBox="0 0 36 36"><path d="M18 3l13 5v9q-1 10-13 16Q6 27 5 17V8Z"/><path stroke="var(--tone)" d="M12 18l4 4 9-10"/></symbol>
+<symbol id="mark-site" viewBox="0 0 36 36"><path d="M3 6q8-2 15 3 7-5 15-3v22q-8-2-15 3-7-5-15-3zM18 9v22"/><path stroke="var(--tone)" d="M8 13l5 1m-5 5 5 1m10-6 5-1m-5 7 5-1"/></symbol>
+<symbol id="mark-image" viewBox="0 0 36 36"><path d="M17 4H6a2 2 0 0 0-2 2v24a2 2 0 0 0 2 2h24a2 2 0 0 0 2-2V19M4 27l10-11 8 8 5-4 5 6"/><path stroke="var(--tone)" stroke-dasharray="3 4" d="M21 4h11v11H21Z"/></symbol>
+<symbol id="mark-layers" viewBox="0 0 36 36"><rect x="3" y="4" width="22" height="19" rx="3"/><path d="M4 19l8-7 5 5 3-2 4 4"/><path stroke="var(--tone)" d="M29 13h4v16H22l-5 4v-4h-5v-2"/></symbol>
+<symbol id="mark-series" viewBox="0 0 36 36"><path d="M4 4v27h29"/><path stroke="var(--tone)" d="M7 23l7-10 6 5 9-12m-7 1 7-1 1 7"/></symbol>
+<symbol id="mark-wave" viewBox="0 0 36 36"><path d="M3 18h30M18 4v28" stroke-dasharray="2 4"/><path stroke="var(--tone)" d="M2 18C6 2 14 2 18 18S30 34 34 18"/></symbol>
+<symbol id="mark-transport" viewBox="0 0 36 36"><path d="M9 9l18 7M9 27l18-11m-18 11h18"/><g stroke="var(--tone)"><circle cx="6" cy="8" r="3"/><circle cx="6" cy="27" r="3"/><circle cx="30" cy="16" r="3"/><circle cx="30" cy="27" r="3"/></g></symbol>
+<symbol id="mark-plugin" viewBox="0 0 36 36"><path d="M8 13h20v5a10 10 0 0 1-20 0ZM18 28v5"/><path stroke="var(--tone)" d="M13 13V4m10 9V4"/></symbol>
 </defs></svg>
 <main>
 <section id="about" class="wrap">
@@ -125,6 +135,12 @@
       <canvas width="750" height="420"></canvas></button>
     <span id="sceneReply" class="visually-hidden" role="status"></span>
   </div>
+  <div class="project-browser" id="project-browser">
+    <div id="project-groups" role="group"></div>
+    <button id="group-cycle" type="button" aria-pressed="true"><span data-zh="自动轮播">Auto</span><i aria-hidden="true"></i></button>
+    <button id="index-toggle" type="button" aria-expanded="false" aria-controls="project-index"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span></span><svg class="icon" aria-hidden="true"><use href="#go"/></svg></button>
+    <div id="project-index" hidden></div>
+  </div>
   <div class="sim" id="sim">
     <div class="stories" id="stories">
       <noscript><a href="#research">See my research and projects below.</a></noscript>
@@ -138,10 +154,7 @@
       </div>
       <div class="branch">
         <div id="plots"></div>
-        <svg class="paths" viewBox="0 0 80 280" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path data-lane="0" d="M0 35C48 35 32 140 80 140"/><path data-lane="1" d="M0 105C40 105 43 140 80 140"/>
-          <path data-lane="2" d="M0 175C40 175 43 140 80 140"/><path data-lane="3" d="M0 245C48 245 32 140 80 140"/>
-        </svg>
+        <svg class="paths" viewBox="0 0 80 280" preserveAspectRatio="none" fill="none" aria-hidden="true"></svg>
         <div class="pi"><span>π<sub>θ</sub></span><small data-zh="策略">Policy</small></div>
       </div>
       <div class="stepper">
@@ -151,7 +164,7 @@
         <button id="next" aria-label="Next step"><svg class="icon"><use href="#go"/></svg></button>
       </div>
     </aside>
-    <svg id="thread-lines" aria-hidden="true"><path data-lane="0"/><path data-lane="1"/><path data-lane="2"/><path data-lane="3"/></svg>
+    <svg id="thread-lines" aria-hidden="true"></svg>
   </div>
   <div class="rewards">
     <div class="score-head"><h2 data-zh="关键词奖励">Keyword reward</h2><span id="count"></span><span class="mean"><span data-zh="批次均值">Batch mean</span> <b id="mean">—</b></span></div>

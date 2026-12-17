@@ -11,11 +11,11 @@ let zh=store.get('lang')==='zh', winter=store.get('season')==='winter';
 const lang=(en,cn)=>zh?cn:en;
 const arrow='<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
 const repoURL='https://github.com/Luminousyyh/';
-// These four records drive the project introductions, score labels and links.
+// Featured records also supply the large cards in Selected projects.
 const featured=[
  {
   name:['CoRe','CoRe'], topic:['Recursive reasoning','递归推理'],
-  path:'CoRE', href:'#core-motion', action:['Explore the solver','交互演示'],
+  path:'CoRE', mark:'topic0', href:'#core-motion', action:['Explore the solver','交互演示'],
   detail:['Follow 512 training updates on a single Sudoku, then compare two ways of choosing an answer on a separate validation puzzle.','在一道数独上回看 512 次训练更新，再用另一道验证题比较两种选择答案的方法。'],
   terms:[['Sudoku','answer'],['数独','答案']],
   samples:[
@@ -26,7 +26,7 @@ const featured=[
  },
  {
   name:['SentiFox','SentiFox'], topic:['Agent collaboration','智能体协作'],
-  path:'Sentifox', href:'https://luminousyyh.github.io/Sentifox/', action:['Inspect the run','查看实测记录'],
+  path:'Sentifox', mark:'topic1', href:'https://luminousyyh.github.io/Sentifox/', action:['Inspect the run','查看实测记录'],
   detail:['See how agents choose reviewers for 100,000 distinct tasks. The animation shows the 48 accepted reviews in the separate 60-agent pilot.','查看十万份不同任务如何匹配复核同伴。小图展示独立的 60 人先导实验中获接单的 48 份邀请。'],
   terms:[['agents','review'],['智能体','复核']],
   samples:[
@@ -37,7 +37,7 @@ const featured=[
  },
  {
   name:['wb-exec','wb-exec'], topic:['Coding tools','编程工具'],
-  path:'skill-wb-exec', href:'#wb-exec', action:['Explore the paper','查看论文原理'],
+  path:'skill-wb-exec', mark:'topic2', href:'#wb-exec', action:['Explore the paper','查看论文原理'],
   detail:['Delegate a coding task to a second command-line agent, then review its report alongside the actual diff.','把编程任务交给另一个命令行智能体，再对照实际代码差异审查任务报告。'],
   terms:[['agent','diff'],['智能体','差异']],
   samples:[
@@ -48,7 +48,7 @@ const featured=[
  },
  {
   name:['Prime Triples','素数三元组'], topic:['Additive number theory','加法数论'],
-  path:'pythagorean-prime-triples', href:'#prime-triples', action:['Read the study','查看预印本'],
+  path:'pythagorean-prime-triples', mark:'topic3', href:'#prime-triples', action:['Read the study','查看预印本'],
   detail:['Explore the 3–4–5 geometry behind the shifts. The public repository contains the manuscript and a script for checking its finite calculations.','调节同一个参数，观察勾股数 3、4、5 如何生成三个位移。仓库提供手稿和有限计算核验脚本。'],
   terms:[['primes','shift'],['素数','位移']],
   samples:[
@@ -58,33 +58,69 @@ const featured=[
   ]
  }
 ];
-const moreProjects=[
- ['lowgear','Lowgear','An open-source desktop agent that looks, proposes, asks, then acts.','开源桌面智能体：先看、再提议、经你允许、然后动手。'],
- ['ernie-harness','ERNIE Harness','A coding workspace shared by the terminal and browser.','在终端和浏览器之间延续同一个编程任务。'],
- ['IT-Diffusion','IT-Diffusion','Image inpainting with information theory and diffusion models.','用信息论和扩散模型研究图像修复。'],
- ['a2a_robustness_project','Multimodal Robustness','What happens when both the image and the text are corrupted?','同时干扰图像和文本，模型的表现会如何变化？'],
- ['laya-decide','laya-decide','A local model for deciding when an agent should ask before acting.','用本地模型判断智能体何时应先询问再操作。']
+function project(path,name,mark,topic,terms,...samples){
+ return {path,name:[name,name],mark:'mark-'+mark,topic,terms,samples,href:repoURL+path}
+}
+const lowgearProject=project('lowgear','Lowgear','mouse',['Desktop agents','桌面智能体'],[['desktop','click'],['桌面','点击']],
+ ['Lowgear reads the desktop and asks you to approve each click.','Lowgear 观察桌面，等你确认后才会点击。'],
+ ['A desktop agent proposes one action at a time. You decide whether to run it.','桌面智能体每次只提议一个动作，执行与否由你决定。']);
+const harnessProject=project('ernie-harness','ERNIE Harness','terminal',['Coding tools','编程工具'],[['terminal','browser'],['终端','浏览器']],
+ ['Start a coding task in the terminal and resume it in the browser.','在终端创建编程任务，再到浏览器里接着做。'],
+ ['The terminal and the web workbench share the same goal.','终端和网页工作台共用同一个任务目标。']);
+const gateProject=project('laya-decide','laya-decide','gate',['Action checks','操作确认'],[['model','ask'],['模型','询问']],
+ ['A local model decides when an agent should ask before acting.','本地模型判断智能体何时应该先询问再操作。'],
+ ['Should the agent ask before it runs this command?','执行这条命令之前，智能体该不该先询问？']);
+const siteProject=project('luminousyyh.github.io','Personal site','site',['Interactive web','交互网页'],[['notes','papers'],['便签','论文']],
+ ['The source for this site includes draggable notes and interactive figures for my papers.','这个主页的源码包含可拖动便签和论文交互图。'],
+ ['I built this page so you can step through the figures in my papers.','在这个主页上，你可以逐步查看论文里的图。']);
+const itProject=project('IT-Diffusion','IT-Diffusion','image',['Image inpainting','图像修复'],[['diffusion','pixels'],['扩散','像素']],
+ ['Can diffusion fill the gap while keeping the visible pixels intact?','扩散模型如何补全缺口，同时保留已知像素？'],
+ ['Watch a diffusion sampler restore the missing patch step by step.','观察扩散采样器如何一步步复原缺失的图块。']);
+const multimodalProject=project('a2a_robustness_project','Multimodal Robustness','layers',['Vision and text','图文模型'],[['image','text'],['图像','文本']],
+ ['What happens when both the image and the text are corrupted?','同时干扰图像和文本，模型的表现会如何变化？'],
+ ['Compare noise in one input with noise in both the image and its caption.','比较只干扰一个输入和同时干扰图像与描述的结果。']);
+const lstmProject=project('LSTM','LSTM','series',['Time series','时间序列'],[['memory','series'],['记忆','序列']],
+ ['How does an LSTM use memory to model a time series?','LSTM 如何借助记忆来分析时间序列？'],
+ ['Which earlier observations still matter later in a time series?','时间序列中，哪些早期观测会影响后续分析？']);
+const ddsProject=project('DDS-FPGA-Based-Altera-DE2-','DDS on FPGA','wave',['Digital design','数字电路'],[['frequency','FPGA'],['频率','步长']],
+ ['I built a signal generator on an FPGA with coarse and fine frequency control.','我在 FPGA 上实现了信号发生器，可切换步长来粗调或微调频率。'],
+ ['Change the tuning step on a DE2 board to adjust the output frequency.','在 DE2 开发板上改变调节步长，控制输出信号。']);
+const potProject=project('POT','POT','transport',['Fork · Transport','Fork · 最优传输'],[['transport','Python'],['传输','求解器']],
+ ['POT provides Python solvers for optimal transport. This is my fork.','POT 为最优传输问题提供 Python 求解器。这里是我的 Fork。'],
+ ['What is the cheapest way to transport mass between two distributions?','在两个分布之间，怎样以最小代价传输质量？']);
+const pluginsProject=project('awesome-dsh-plugin','awesome-dsh-plugin','plugin',['Fork · Plugins','Fork · 插件'],[['plugins','Harness'],['插件','目录']],
+ ['This fork lists community plugins for DeepSeek Harness.','这份 Fork 保留了 DeepSeek Harness 的社区插件目录。'],
+ ['Browse community tools in the DeepSeek Harness catalogue.','在 DeepSeek Harness 目录中浏览社区工具。']);
+const moreProjects=[lowgearProject,harnessProject,itProject,multimodalProject,gateProject];
+const groups=[
+ {label:['Featured','精选'],items:featured},
+ {label:['Tools & web','工具与网页'],items:[lowgearProject,harnessProject,gateProject,siteProject]},
+ {label:['Models & signals','模型与信号'],items:[itProject,multimodalProject,lstmProject,ddsProject]},
+ {label:['Forks','Fork'],items:[potProject,pluginsProject]}
 ];
-function projectMark(i){
- return '<svg class="topic" aria-hidden="true"><use href="#topic'+i+'"/></svg>'
+const directoryOnly=[['Luminousyyh','Profile README','个人资料'],['villani','Empty repository','空仓库']];
+let groupIndex=0,cycling=true;
+const currentProjects=()=>groups[groupIndex].items;
+function projectMark(row){
+ return '<svg class="topic" aria-hidden="true"><use href="#'+row.mark+'"/></svg>'
 }
 function renderProjects(){
  $('#repos').innerHTML=featured.map((p,i)=>{
    const target=p.name[+zh],code=repoURL+p.path;
    const links=[[p.href,p.action[+zh]]];
-   if(i===1)links.push([p.href+'#workplace',lang('Field study','真实案例')]);
-   if(i===0)links.push([code+'/blob/main/paper/CoRe.pdf','PDF']);
-   if(i===3)links.push(['https://hexagonmath.org/2612.02892','Hexagon']);
+   if(p.path==='Sentifox')links.push([p.href+'#workplace',lang('Field study','真实案例')]);
+   if(p.path==='CoRE')links.push([code+'/blob/main/paper/CoRe.pdf','PDF']);
+   if(p.path==='pythagorean-prime-triples')links.push(['https://hexagonmath.org/2612.02892','Hexagon']);
    if(code!==p.href)links.push([code,'GitHub']);
-   const metric=[lang('512 updates','512 次更新'),lang('100k tasks','十万份任务'),lang('CLI plugin','命令行插件'),lang('Preprint','预印本')][i];
+   const metric={CoRE:lang('512 updates','512 次更新'),Sentifox:lang('100k tasks','十万份任务'),'skill-wb-exec':lang('CLI plugin','命令行插件'),'pythagorean-prime-triples':lang('Preprint','预印本')}[p.path]||'GitHub';
    const info='<a class="work-repo" href="'+code+'" aria-label="'+target+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>'+metric+'</span>'+arrow+'</a>';
    return '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+p.path+'" aria-label="'+target+'" hidden></button><div><div class="work-heading"><h3><a href="'+p.href+'">'+target+'</a></h3>'+info+'</div><p>'+p.detail[+zh]+'</p><div class="work-links">'+
      links.map(([url,label])=>'<a href="'+url+'">'+label+arrow+'</a>').join('')+'</div></div></article>'
  }).join('');
- $('#more-repos').innerHTML=moreProjects.map(([path,name,en,cn],i)=>
-   '<article class="work" data-lane="'+(i%4)+'"><button type="button" class="work-preview" data-preview="'+path+'" aria-label="'+name+'" hidden></button><div>'+
-   '<div class="work-heading"><h3><a href="'+repoURL+path+'">'+name+'</a></h3><a class="work-repo" href="'+repoURL+path+'" aria-label="'+name+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>'+arrow+'</a></div>'+
-   '<p>'+lang(en,cn)+'</p>'+(path==='IT-Diffusion'?'<div class="work-links"><a href="#it-diffusion">'+lang('Explore the paper','查看论文原理')+arrow+'</a></div>':'')+'</div></article>').join('');
+ $('#more-repos').innerHTML=moreProjects.map(({path,name,href,samples},i)=>
+   '<article class="work" data-lane="'+(i%4)+'"><button type="button" class="work-preview" data-preview="'+path+'" aria-label="'+name[+zh]+'" hidden></button><div>'+
+   '<div class="work-heading"><h3><a href="'+href+'">'+name[+zh]+'</a></h3><a class="work-repo" href="'+href+'" aria-label="'+name[+zh]+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>'+arrow+'</a></div>'+
+   '<p>'+samples[0][+zh]+'</p>'+(path==='IT-Diffusion'?'<div class="work-links"><a href="#it-diffusion">'+lang('Explore the paper','查看论文原理')+arrow+'</a></div>':'')+'</div></article>').join('');
 }
 const notes=[
  ['An answer can be right at step 3 and gone by step 16.','第 3 步的正确答案，到了第 16 步可能已经消失。','CoRe'],
@@ -92,11 +128,56 @@ const notes=[
  ['Before trusting a task report, read the diff.','收到任务报告，先看看实际改了什么。','wb-exec'],
  ['“Almost all” still leaves room for a single exception.','“几乎所有”仍然允许存在一个反例。','primes']
 ];
-let batch=0, choices=[0,0,0,0], runs=[], total=0, t=0, playing=false, timer, inspecting=null;
+let batch=0, runs=[], total=0, t=0, playing=false, timer, inspecting=null;
+const choices=new Map();
 const icon=(el,id)=>$(el+' use').setAttribute('href','#'+id);
+function syncGroup(){
+ $$('#project-groups button').forEach((el,i)=>el.setAttribute('aria-pressed',i===groupIndex));
+ $('#group-cycle').setAttribute('aria-pressed',cycling);
+ $('#group-cycle').title=cycling?lang('Keep this group','停留在本组'):lang('Cycle through project groups','自动切换项目组');
+ $('#group-cycle').setAttribute('aria-label',lang('Cycle project groups','自动切换项目组'));
+}
+function renderDirectory(){
+ const count=groups.reduce((n,g)=>n+g.items.length,directoryOnly.length);
+ $('#project-groups').setAttribute('aria-label',lang('Project groups','项目分组'));
+ $('#project-groups').innerHTML=groups.map((g,i)=>'<button type="button" data-group="'+i+'" aria-controls="stories">'+g.label[+zh]+' <small>'+g.items.length+'</small></button>').join('');
+ $('#index-toggle span').textContent=lang('All '+count+' repos','全部 '+count+' 个仓库');
+ $('#project-index').innerHTML=groups.map((group,i)=>
+   '<div><h3>'+group.label[+zh]+'</h3>'+group.items.map((p,j)=>
+     '<div class="index-line"><button type="button" data-group="'+i+'" data-project="'+j+'" aria-controls="stories">'+p.name[+zh]+'</button>'+
+     '<a href="'+repoURL+p.path+'" title="'+p.path+'" aria-label="'+p.path+' · GitHub">'+arrow+'</a></div>').join('')+'</div>').join('')+
+   '<div class="index-other">'+directoryOnly.map(([path,en,cn])=>'<a href="'+repoURL+path+'">'+path+' · '+lang(en,cn)+arrow+'</a>').join('')+'</div>';
+ syncGroup();
+}
+function toggleIndex(open){
+ $('#project-index').hidden=!open;
+ $('#index-toggle').setAttribute('aria-expanded',open);
+}
+$('#index-toggle').onclick=()=>toggleIndex($('#project-index').hidden);
+$('#group-cycle').onclick=()=>{cycling=!cycling;syncGroup();if(cycling&&!playing&&!reduce)setPlaying(true)};
+$('#project-browser').addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-group]');
+ if(!btn)return;
+ groupIndex=Number(btn.dataset.group);
+ cycling=false;
+ syncGroup();
+ buildRuns(playing&&!reduce);
+ if(btn.hasAttribute('data-project')){
+   t=total;render();scheduleStep();
+   const story=$$('#stories .story')[Number(btn.dataset.project)];
+   story.querySelector('a').focus({preventScroll:true});
+   story.scrollIntoView({block:'nearest',behavior:reduce?'instant':'smooth'});
+ }
+});
+document.addEventListener('click',e=>{if(!e.target.closest('#index-toggle'))toggleIndex(false)});
+$('#project-browser').addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!$('#project-index').hidden){toggleIndex(false);$('#index-toggle').focus()}
+});
+$('#project-browser').addEventListener('focusout',e=>{
+ if(e.relatedTarget&&!$('#project-browser').contains(e.relatedTarget))toggleIndex(false)
+});
 const randomFor=(seed)=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
-function drawTokens(i,entry){
- const hits=featured[i].terms[+zh];
+function drawTokens(i,entry,hits){
  // Keep multi-character targets intact so the highlighted token and its score agree.
  const tokens=entry.match(/[\u3400-\u9fff]+|[\s]+|[^\s\u3400-\u9fff，。、？！；：]+|[，。、？！；：]/gu).flatMap(word=>{
    if(!zh||!/[\u3400-\u9fff]/u.test(word))return [word];
@@ -114,7 +195,7 @@ function drawTokens(i,entry){
    if(!word.trim()){segment.append(' ');continue}
    const element=document.createElement('span');
    const key=hits.some(x=>matches(word,x));
-   const rnd=randomFor((i+1)*97199+parts.length*17891+batch*383841);
+   const rnd=randomFor((4*groupIndex+i+1)*97199+parts.length*17891+batch*383841);
    const p=.32+.62*rnd();
    const weights=Array.from({length:16},()=>Math.pow(rnd(),3.4)+.001);
    const sum=weights.reduce((s,x)=>s+x,0);
@@ -139,12 +220,19 @@ function drawTokens(i,entry){
 function buildRuns(animate){
  clearTimeout(timer);inspecting=null;hovering=null;
  $('#stories').replaceChildren();$('#scores').replaceChildren();$('#plots').replaceChildren();
- runs=featured.map((row,i)=>{
-  const letter='ABCD'[i], name=row.name[+zh], message=row.samples[choices[i]][+zh];
-  $('#stories').insertAdjacentHTML('beforeend','<article class="story" data-lane="'+i+'"><div class="story-meta">'+projectMark(i)+'<span class="story-field">'+letter+' / '+row.topic[+zh]+'</span><span class="counter"></span></div><h3><a href="'+row.href+'">'+name+arrow+'</a></h3><p class="words" id="words'+i+'"></p></article>');
+ const rows=currentProjects();
+ $('#sim').classList.toggle('pair',rows.length===2);
+ $('#thread-lines').innerHTML=rows.map((_,i)=>'<path data-lane="'+i+'"/>').join('');
+ $('.paths').innerHTML=rows.map((_,i)=>{
+   const y=(i+.5)*280/rows.length;
+   return '<path data-lane="'+i+'" d="M0 '+y+'C48 '+y+' 32 140 80 140"/>';
+ }).join('');
+ runs=rows.map((row,i)=>{
+  const letter='ABCD'[i], name=row.name[+zh], message=row.samples[choices.get(row.path)??0][+zh];
+  $('#stories').insertAdjacentHTML('beforeend','<article class="story" data-lane="'+i+'" data-repo="'+row.path+'"><div class="story-meta">'+projectMark(row)+'<span class="story-field">'+letter+' / '+row.topic[+zh]+'</span><span class="counter"></span></div><h3><a href="'+row.href+'">'+name+arrow+'</a></h3><p class="words" id="words'+i+'"></p></article>');
   $('#scores').insertAdjacentHTML('beforeend','<button type="button" class="score" data-lane="'+i+'" aria-label="'+lang('Inspect ','查看 ')+name+'"><span class="score-letter">'+letter+'</span><span class="score-name">'+name+'<span class="points"></span></span><span class="targets"></span></button>');
   $('#plots').insertAdjacentHTML('beforeend','<button type="button" class="distribution" data-lane="'+i+'"><span class="visually-hidden">'+name+'</span><span class="letter">'+letter+'</span><span class="bars" aria-hidden="true">'+('<i class="bar"></i>'.repeat(16))+'<i class="bar"></i></span><span class="prob"><span></span><small></small></span></button>');
-  const run=drawTokens(i,message);
+  const run=drawTokens(i,message,row.terms[+zh]);
   run.plot=$$('#plots .distribution')[i];run.bars=[...run.plot.querySelectorAll('.bar')];
   run.scorebox=$$('.score')[i];run.counter=$$('.counter')[i];
   return run
@@ -189,7 +277,7 @@ function render(){
    r.scorebox.querySelector('.points').textContent=finished?'+'+r.score.toFixed(1):'···';
    r.scorebox.querySelector('.targets').innerHTML=r.hits.map(term=>'<span><b>'+(!finished?'·':r.found.includes(term)?'✓':'−')+'</b> '+term+'</span>').join('');
  }
- $('#count').textContent=done+lang('/4 scored','/4 已计分');
+ $('#count').textContent=done+'/'+runs.length+lang(' scored',' 已计分');
  $('#mean').textContent=done?'+'+(sum/done).toFixed(2):'—';
  $('#traceLabel').textContent=inspecting?('ABCD'[inspecting.i]+' · log p = '+Math.log(runs[inspecting.i].parts[inspecting.j].p).toFixed(3)):lang('Step ','步数 ')+String(t).padStart(2,'0')+' / '+total;
  const lane=inspecting&&runs[inspecting.i];
@@ -197,17 +285,25 @@ function render(){
  $('#next').disabled=lane?inspecting.j>=lane.parts.length-1:t>=total;
  $('#traceRange').max=lane?lane.parts.length:total;
  $('#traceRange').value=lane?inspecting.j+1:t;
- $('#traceRange').setAttribute('aria-label',lane?featured[inspecting.i].name[+zh]+lang(' token',' 词元'):lang('All rollout steps','全部生成步数'));
+ $('#traceRange').setAttribute('aria-label',lane?currentProjects()[inspecting.i].name[+zh]+lang(' token',' 词元'):lang('All rollout steps','全部生成步数'));
  requestTrace();
 }
-// Leave completed introductions in place for reading before the next pass.
-// Replaying the same sample preserves token widths and keeps the page still.
+// Keep completed introductions in place during reading or keyboard interaction.
 let simulationVisible=true;
 function scheduleStep(){
  clearTimeout(timer);
  if(!playing||document.hidden||!simulationVisible)return;
  timer=setTimeout(()=>{
   if(t===total&&reduce){setPlaying(false);return}
+  if(t===total){
+    if(!$('#project-index').hidden || document.querySelector('#sim :focus, #scores :focus, #stories a:hover, #scores :hover')){
+      scheduleStep();return
+    }
+    if(cycling){
+      groupIndex=(groupIndex+1)%groups.length;
+      syncGroup();buildRuns(true);return
+    }
+  }
   t=t===total?1:t+1;
   render();scheduleStep()
  }, t===total?8700:Math.floor(4100/total))
@@ -229,7 +325,14 @@ function setPlaying(v){
  scheduleStep();
 }
 $('#playback').onclick=()=>{inspecting=null;if(!playing&&t===total)t=1;render();setPlaying(!playing)};
-$('#resample').onclick=()=>{batch++;choices=choices.map((v,i)=>(v+1+Math.floor(Math.random()*(featured[i].samples.length-1)))%featured[i].samples.length);buildRuns(!reduce)};
+$('#resample').onclick=()=>{
+ batch++;
+ for(const {path,samples} of currentProjects()){
+   const current=choices.get(path)??0;
+   choices.set(path,(current+1+Math.floor(Math.random()*(samples.length-1)))%samples.length)
+ }
+ buildRuns(!reduce)
+};
 for(const [id,inc] of [['#prev',-1],['#next',1]])$(id).onclick=()=>{
  seekStep((inspecting?inspecting.j+1:t)+inc)
 };
@@ -363,7 +466,7 @@ function display(animate){
  $('#menu').setAttribute('aria-label',lang('Menu','菜单'));
  for(const [el,en] of translations)el.innerHTML=zh?el.dataset.zh:en;
  $('#lang').setAttribute('aria-label',lang('切换到中文','Switch to English'));
- renderProjects();
+ renderProjects();renderDirectory();
  setSeason();buildRuns(animate);scrollSection()
 }
 $('#lang').onclick=()=>{zh=!zh;store.set('lang',zh?'zh':'en');display(playing&&!reduce)};

@@ -29,7 +29,8 @@ Run `python tools/prime_counts.py` to regenerate [the finite example](prime-coun
 
 ### How the homepage works
 
-- Four parallel text streams sample short introductions from hand-written alternatives. Select a score or a histogram to follow one project. Scrub or use the step buttons to inspect individual tokens. Select the same stream again to return to all four. The probabilities are simulated. Each of the two target terms earns half a point.
+- The [project browser](https://luminousyyh.github.io/#project-browser) cycles through Featured, Tools & web, Models & signals, and Forks. Choose a group to hold it or open the repository index to jump to a project. The profile README and the empty repository have direct links only.
+- Each stream samples a short introduction from hand-written alternatives. Select a score or a histogram to follow one project. Scrub or use the step buttons to inspect individual tokens. Select the same stream again to return to the group. The probabilities are simulated. Each of the two target terms earns half a point.
 - The silver tabby in the header and above the open book blinks, twitches its ears, sways its tail and follows the pointer. Click or tap for a wave, a wink, a jump or a heart. The winter tree is drawn on a character grid in `winter.js`.
 - Handwriting and token playback loop while visible. Use Pause to stop the automatic motion. The page respects the browser’s reduced-motion setting.
 - Click the line from John Donne under the heading to replay the handwriting, or drag across it to control the pen. The curves in `lettering.js` are drawn for this line, with a varying pen width inspired by [Charles Babbage’s handwriting](https://www.historyforsale.com/charles-babbage-autograph-note-signed-5-23/dc350482).
