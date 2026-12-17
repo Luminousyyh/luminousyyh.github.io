@@ -1,0 +1,41 @@
+.reader-main,.reader-mini {display:block;pointer-events:none;line-height:0}
+.reader-main {position:absolute;left:28%;width:43%;bottom:30.4%}
+@media(max-width:740px){#scene .speech{bottom:88%;right:-1%;padding:3px 6px}}
+.reader-mini {flex:none;transform:scale(1.14);transform-origin:center}
+.reader-main svg,.reader-mini svg {display:block;width:100%;height:auto;overflow:visible}
+.reader-body {transform-origin:20px 29px;transform:rotate(var(--tilt,0deg));transition:transform .22s}
+.reader-gaze {transform:translate(var(--look-x,0px),var(--look-y,0px));transition:transform .12s ease-out}
+.reader-eye {transform-origin:20px 19.5px;transition:transform .065s ease}
+.closing .reader-eye,[data-mood=wink] .eye-b {transform:scaleY(.19)}
+.reader-mouth {transform-origin:20px 22px}
+[data-mood=wave] .reader-mouth,[data-mood=love] .reader-mouth {transform:scale(1.38,1.35)}
+.reader-sprout {transform-origin:20px 9px}
+.reader-hand {transform-origin:31px 26px}
+.reader-heart {opacity:0}
+[data-mood=love] .reader-heart {opacity:1}
+[data-mood=jump] .reader-mouth {transform:scale(.74,1.6)}
+@media(prefers-reduced-motion:no-preference) {
+  html:not(.paused) .reader-sprout {animation:leaf-breathe 5.8s ease-in-out infinite}
+  [data-mood=wave] .right-paw {animation:page-wave .92s ease-in-out}
+  [data-mood=jump] .reader-body {animation:reader-leap .82s ease-in-out}
+  [data-mood=love] .reader-heart {animation:heart-pop 1s ease-out}
+  [data-mood=wink] .reader-sprout {animation:leaf-tap .7s ease-in-out}
+}
+@keyframes leaf-breathe {0%,100%{transform:rotate(-3deg)}50%{transform:rotate(6deg)}}
+@keyframes page-wave {
+  0%,100%{transform:translate(0,0)}
+  23%,61%{transform:translate(5px,-10px) rotate(22deg)}
+  41%,79%{transform:translate(5px,-9px) rotate(-22deg)}
+}
+@keyframes reader-leap {
+  0%,100%{transform:rotate(var(--tilt,0deg))}
+  16%{transform:scale(1.07,.89)}
+  44%{transform:translateY(-4px) rotate(-7deg)}
+  72%{transform:scale(1.04,.94)}
+}
+@keyframes heart-pop {0%{opacity:0;transform:translateY(5px)}24%,75%{opacity:1}100%{opacity:0;transform:translateY(-5px)}}
+@keyframes leaf-tap {0%,100%{transform:rotate(0)}35%{transform:rotate(26deg)}68%{transform:rotate(-14deg)}}
+@media(prefers-reduced-motion:reduce) {
+  .reader-gaze,.reader-eye,.reader-body {transition:none}
+  [data-mood=wave] .right-paw {transform:translate(5px,-9px)}
+}

@@ -318,7 +318,7 @@ function setSeason(){
  icon('#theme',winter?'sun':'snow');
  $('#theme span').textContent=winter?lang('Daily','日常'):lang('Winter','冬日');
  $('#theme').setAttribute('aria-label',winter?lang('Switch to daily theme','切换日常主题'):lang('Switch to winter theme','切换冬日主题'));
- $('#scene').setAttribute('aria-label',winter?lang('Shake the snow','摇落雪花'):lang('Say hello to Clawd','向 Clawd 打招呼'));
+ $('#scene').setAttribute('aria-label',winter?lang('Shake the snow','摇落雪花'):lang('Say hello to the pixel reader','和像素读者打招呼'));
  $('#scene .speech').textContent=lang('Hi!', '你好！');
  $('#sceneReply').textContent='';
  hello=0;

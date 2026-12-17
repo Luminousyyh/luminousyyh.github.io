@@ -200,7 +200,7 @@ footer .wrap {
   letter-spacing: -1.1px;
   white-space: nowrap;
 }
-.brand img {
+.reader-mini {
   width: 34px;
 }
 nav {
@@ -1293,7 +1293,7 @@ footer .wrap {
   .brand {
     font-size: 21px;
   }
-  .brand img {
+  .reader-mini {
     width: 30px;
     height: 30px;
     margin-top: -6px;
@@ -1572,11 +1572,11 @@ footer .wrap {
   }
 }
 
-.brand img,
+.reader-mini,
 .bio img {
   object-fit: contain;
 }
-.brand img {
+.reader-mini {
   margin-top: 0;
 }
 .day-art {
@@ -1585,14 +1585,6 @@ footer .wrap {
   width: 100%;
   aspect-ratio: 320/198;
   background: url(reading.svg?v=orbit1) center/contain no-repeat;
-}
-.clawd {
-  position: absolute;
-  width: 37%;
-  height: auto;
-  left: 31%;
-  bottom: 37%;
-  image-rendering: pixelated;
 }
 .speech {
   position: absolute;
@@ -1715,7 +1707,7 @@ footer .wrap {
   .navrow { gap: 6px; }
   .tools { gap: 9px; }
   .brand { font-size: 19px; }
-  .brand img { width: 27px; }
+  .reader-mini { width: 27px; }
 }
 @media (max-width: 350px) {
   .brand { font-size: 17px; }

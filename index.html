@@ -15,20 +15,22 @@
 <link rel="icon" type="image/svg+xml" href="clawd.svg">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=motion7">
+<link rel="stylesheet" href="style.css?v=motion8">
 <link rel="stylesheet" href="core-motion.css?v=traces2">
-<link rel="stylesheet" href="notes.css?v=motion7">
-<link rel="stylesheet" href="prime-motion.css?v=motion7">
+<link rel="stylesheet" href="notes.css?v=motion8">
+<link rel="stylesheet" href="prime-motion.css?v=motion8">
 <script defer src="core-sample.js"></script>
 <script defer src="core-updates.js?v=traces2"></script>
 <script defer src="winter.js?v=hello3"></script>
-<script defer src="site.js?v=motion7"></script>
+<script defer src="site.js?v=motion8"></script>
+<script defer src="reader.js?v=motion8"></script>
+<link rel="stylesheet" href="reader.css?v=motion8">
 <script defer src="lettering.js?v=hello3"></script>
-<script defer src="notes.js?v=motion7"></script>
-<script defer src="paper-ink.js?v=motion7"></script>
+<script defer src="notes.js?v=motion8"></script>
+<script defer src="paper-ink.js?v=motion8"></script>
 <script defer src="core-motion.js?v=traces2"></script>
-<script defer src="prime-counts.js?v=motion7"></script>
-<script defer src="prime-motion.js?v=motion7"></script>
+<script defer src="prime-counts.js?v=motion8"></script>
+<script defer src="prime-motion.js?v=motion8"></script>
 </head>
 <body>
 <svg style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true"><defs>
@@ -47,7 +49,7 @@
 <a class="skip" href="#research">Skip to research</a>
 <header>
   <div class="wrap navrow">
-    <a href="#about" class="brand"><img src="clawd.svg" width="37" height="37" alt="">Yuhao Yao</a>
+    <a href="#about" class="brand"><span class="reader-mini" aria-hidden="true"></span>Yuhao Yao</a>
     <nav id="nav" aria-label="Main">
       <a href="#about" class="current" data-zh="关于">About</a><a href="#research" data-zh="研究">Research</a><a href="#projects" data-zh="项目">Projects</a><a href="#notes" data-zh="便签">Notes</a>
     </nav>
@@ -105,9 +107,9 @@
         <button id="resample"><svg class="icon"><use href="#refresh"/></svg><span data-zh="重新采样">Resample</span></button>
       </div>
     </div>
-    <button id="scene" type="button" aria-label="Say hello to Clawd">
+    <button id="scene" type="button" aria-label="Say hello to the pixel reader">
       <span class="day-art" aria-hidden="true">
-        <img class="clawd" src="clawd.svg" alt="">
+        <span class="reader-main"></span>
         <span class="speech">Hi!</span>
         <svg class="saturn" viewBox="0 0 100 100" fill="none" stroke="#292823" stroke-width="3">
           <circle cx="50" cy="50" r="28" fill="#f2bd63"/>
