@@ -59,6 +59,7 @@ const featured=[
  }
 ];
 const moreProjects=[
+ ['lowgear','Lowgear','An open-source desktop agent that looks, proposes, asks, then acts.','开源桌面智能体：先看、再提议、经你允许、然后动手。'],
  ['ernie-harness','ERNIE Harness','A coding workspace shared by the terminal and browser.','在终端和浏览器之间延续同一个编程任务。'],
  ['IT-Diffusion','IT-Diffusion','Image inpainting with information theory and diffusion models.','用信息论和扩散模型研究图像修复。'],
  ['a2a_robustness_project','Multimodal Robustness','What happens when both the image and the text are corrupted?','同时干扰图像和文本，模型的表现会如何变化？'],
@@ -83,7 +84,7 @@ function renderProjects(){
  $('#more-repos').innerHTML=moreProjects.map(([path,name,en,cn],i)=>
    '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+(5+i)+'" aria-label="'+name+'" hidden></button><div>'+
    '<div class="work-heading"><h3><a href="'+repoURL+path+'">'+name+'</a></h3><a class="work-repo" href="'+repoURL+path+'" aria-label="'+name+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg>'+arrow+'</a></div>'+
-   '<p>'+lang(en,cn)+'</p>'+(i===1?'<div class="work-links"><a href="#it-diffusion">'+lang('Explore the paper','查看论文原理')+arrow+'</a></div>':'')+'</div></article>').join('');
+   '<p>'+lang(en,cn)+'</p>'+(path==='IT-Diffusion'?'<div class="work-links"><a href="#it-diffusion">'+lang('Explore the paper','查看论文原理')+arrow+'</a></div>':'')+'</div></article>').join('');
 }
 const notes=[
  ['An answer can be right at step 3 and gone by step 16.','第 3 步的正确答案，到了第 16 步可能已经消失。','CoRe'],
