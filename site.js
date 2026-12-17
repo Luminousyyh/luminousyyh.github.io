@@ -15,7 +15,7 @@ const projects=[
  ['skill-wb-exec','wb-exec','A coding agent can hand off a task to another CLI, then inspect the actual changes before accepting them.','让编程智能体把任务交给另一个命令行工具，执行后拿回真实的代码差异，逐项检查。'],
  ['ernie-harness','ERNIE Harness','A terminal and a web workbench for the same coding agent, with persistent goals and evaluation tools.','在终端和网页中使用同一个编程智能体，支持持久化目标与评测工具。'],
  ['IT-Diffusion','IT-Diffusion','Image inpainting with diffusion models. I study how the information left in a damaged image can guide reconstruction.','用扩散模型修复图像，研究如何利用受损图像中留存的信息来指导重建。'],
- ['Sentifox','Sentifox','A social simulation where agents with beliefs, goals and memory interact on a network that changes over time.','让具有信念、目标和记忆的智能体在动态网络中互动，模拟社会情绪的传播。'],
+ ['CoRE','CoRe','A recursive puzzle solver that explores competing trajectories and replays the winner.','探索多条递归解题轨迹，并用相同的噪声重放表现最好的候选。'],
  ['laya-decide','laya-decide','A local model for deciding when a coding agent should proceed with file and command actions.','用本地模型判断编程智能体的文件操作和命令是否可以执行。']
 ];
 // Each text is written beforehand. The two highlighted terms form a simple, reproducible reward rule.
@@ -137,7 +137,7 @@ function scheduleStep(){
   if(t===total&&reduce){setPlaying(false);return}
   t=t===total?1:t+1;
   render();scheduleStep()
- }, t===total?7300:Math.floor(4100/total))
+ }, t===total?8700:Math.floor(4100/total))
 }
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
  simulationVisible=entry.isIntersecting;scheduleStep()
@@ -190,27 +190,23 @@ function setSeason(){
  icon('#theme',winter?'sun':'snow');
  $('#theme span').textContent=winter?lang('Daily','日常'):lang('Winter','冬日');
  $('#theme').setAttribute('aria-label',winter?lang('Switch to daily theme','切换日常主题'):lang('Switch to winter theme','切换冬日主题'));
- $('#scene').setAttribute('aria-label',winter?lang('Shake the snow','摇落雪花'):lang('Say hello to Clawd and the little planet','向 Clawd 和小星球打招呼'));
+ $('#scene').setAttribute('aria-label',winter?lang('Shake the snow','摇落雪花'):lang('Say hello to Clawd','向 Clawd 打招呼'));
  $('#scene .speech').textContent=lang('Hi!', '你好！');
  $('#sceneReply').textContent='';
  hello=0;
- $('#scene').dispatchEvent(new Event('scene-reset'));
  window.drawScene?.(winter);
 }
 let hello=0;
 function greet(){
  if(winter)return;
  const messages=[
-  ['Hi!', '你好！', 'joy'],
-  ['3² + 4² = 5²','3² + 4² = 5²', 'shine'],
-  ['> hello_','> 你好_', 'wink'],
-  ['p = 1.00','p = 1.00', 'wow'],
-  ['Hello, ZJU!','你好，浙大！', 'love']
+  ['Hi!', '你好！'], ['3² + 4² = 5²','3² + 4² = 5²'], ['Hello, ZJU!', '你好，浙大！'],
+  ['2, 3, 5, 7…','下个素数呢？'], ['CoRe × 8', '再推理一轮？'], ['> hello_', '> 你好_'],
+  ['π ≈ 3.14159', 'π ≈ 3.14159'], ['Team up?', '一起组队？']
  ];
- hello=(hello+1)%messages.length;
+ hello=(hello+1+Math.floor(Math.random()*(messages.length-1)))%messages.length;
  $('#scene .speech').textContent=messages[hello][+zh];
  $('#sceneReply').textContent=$('#scene .speech').textContent;
- $('#scene').dispatchEvent(new CustomEvent('greeting',{detail:messages[hello][2]}));
 }
 $('#scene').addEventListener('click',greet);
 $('.brand').addEventListener('click',greet);

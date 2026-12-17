@@ -10,12 +10,10 @@
 <link rel="icon" type="image/svg+xml" href="clawd.svg">
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=ink2">
-<link rel="stylesheet" href="orbit.css?v=ink2">
-<script defer src="winter.js?v=ink2"></script>
-<script defer src="site.js?v=ink2"></script>
-<script defer src="orbit.js?v=ink2"></script>
-<script defer src="lettering.js?v=ink2"></script>
+<link rel="stylesheet" href="style.css?v=pen4">
+<script defer src="winter.js?v=hello3"></script>
+<script defer src="site.js?v=pen4"></script>
+<script defer src="lettering.js?v=hello3"></script>
 </head>
 <body>
 <svg style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true"><defs>
@@ -73,45 +71,14 @@
         <button id="resample"><svg class="icon"><use href="#refresh"/></svg><span data-zh="重新采样">Resample</span></button>
       </div>
     </div>
-    <button id="scene" type="button" aria-label="Say hello to Clawd and the little planet">
+    <button id="scene" type="button" aria-label="Say hello to Clawd">
       <span class="day-art" aria-hidden="true">
         <img class="clawd" src="clawd.svg" alt="">
         <span class="speech">Hi!</span>
-        <svg class="orbit" viewBox="0 0 100 100" fill="none" stroke="#25231e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <defs>
-            <path id="glint" d="M0-9Q.9-.9 7 0Q.9.8 0 9Q-.9.8-7 0Q-.9-.9 0-9Z"/>
-            <path id="heart" d="M0 6C-14-3-4-11 0-5C4-11 14-3 0 6Z"/>
-          </defs>
-          <g class="satellite">
-            <circle class="planet-disc" cx="50" cy="50" r="28" fill="#f2bd63"/>
-            <path d="M29 47Q32 31 49 28" stroke="#ffebba" stroke-width="3.4"/>
-            <path d="M35 69Q53 82 71 62" stroke="#d68a43" stroke-width="2.4"/>
-            <g class="ring">
-              <path d="M23 50C-5 62 2 77 53 65C95 55 113 31 78 38" fill="none" stroke="#24221c" stroke-width="2.6"/>
-              <circle cx="86" cy="51" r="3.4" fill="#fcf6e7" stroke-width="1.75"/>
-            </g>
-            <g fill="#de7951" stroke="none">
-              <ellipse cx="33" cy="54" rx="4.2" ry="2.2"/><ellipse cx="67" cy="54" rx="4.2" ry="2.2"/>
-            </g>
-            <g class="gaze">
-              <g class="lids" stroke="none" fill="#211f19">
-                <g class="left-eye"><ellipse cx="40" cy="46" rx="4.25" ry="6.1"/><circle cx="41" cy="43.6" r="1.45" fill="white"/></g>
-                <ellipse cx="60" cy="46" rx="4.25" ry="6.1"/><circle cx="61" cy="43.6" r="1.45" fill="white"/>
-              </g>
-            </g>
-            <path class="mood wink" d="M35 48q5-6 10-1" stroke-width="3"/>
-            <g class="mood love" fill="#b43629" stroke="none"><use href="#heart" x="40" y="46"/><use href="#heart" x="60" y="46"/></g>
-            <g class="mood shine" fill="#272118" stroke="none"><use href="#glint" x="40" y="46"/><use href="#glint" x="60" y="46"/></g>
-            <path class="mood joy" d="M34 47q5-8 11 0M55 47q6-8 11 0" stroke-width="3"/>
-            <path class="smile" d="M46 54q4 5 8 0"/>
-            <ellipse class="mood wow" cx="50" cy="55" rx="2.3" ry="3.4" fill="#24221c"/>
-            <path class="mood joy" d="M43 53H57Q50 66 43 53Z" fill="#c45b42" stroke-width="1.5"/>
-          </g>
-          <g class="sparks" stroke="none">
-            <use href="#glint" x="15" y="27" fill="#b55436"/>
-            <use href="#glint" x="83" y="17" fill="#b78420"/>
-            <use href="#glint" x="86" y="75" fill="#7f8d5e"/>
-          </g>
+        <svg class="saturn" viewBox="0 0 100 100" fill="none" stroke="#292823" stroke-width="3">
+          <circle cx="50" cy="50" r="28" fill="#f2bd63"/>
+          <path d="M24 40C-8 37 5 61 53 66C95 71 111 57 78 45"/>
+          <path d="M34 40Q39 30 52 29" stroke="#fff1c8" stroke-linecap="round"/>
         </svg>
       </span>
       <canvas width="750" height="420"></canvas></button>
@@ -164,8 +131,12 @@
   <div class="content">
     <section id="research">
       <h2><small>01.</small><span data-zh="研究成果">Research</span></h2>
+      <div class="paper-meta" data-zh="CoRe　/　2026.12.17　/　预印本">CoRe　/　Dec 17, 2026　/　Preprint</div>
+      <h3 class="pen-title"><a href="https://github.com/Luminousyyh/CoRE/blob/main/paper/CoRe.pdf"><img src="core-title.svg" alt="Competitive Recursive Reasoners: Learning from Competing Trajectories and Reading Out Their Answers"></a></h3>
+      <p data-zh="递归模型可能在中途解出数独，又在最后一步丢掉正确答案。我用三种训练规则比较不同轨迹如何获得梯度，并研究应该在哪一步读出答案。五组配对微调均有改善，从头训练的结果仍不确定。">A recursive model can solve a Sudoku and then lose the answer. I compare three ways to train competing trajectories and study when to read the solution. Winner replay helped across five matched fine-tunes. The from-scratch comparison was inconclusive.</p>
+      <div class="links core-links"><a href="https://github.com/Luminousyyh/CoRE/blob/main/paper/CoRe.pdf">PDF ↗</a><a href="https://github.com/Luminousyyh/CoRE/tree/main/paper">LaTeX ↗</a><a href="https://github.com/Luminousyyh/CoRE" data-zh="代码与实验 ↗">Code &amp; experiments ↗</a></div>
       <div class="paper-meta" data-zh="Hexagon 2612.02892v1　/　2026.12.16　/　预印本">Hexagon 2612.02892v1　/　Dec 16, 2026　/　Preprint</div>
-      <h3><a href="https://hexagonmath.org/2612.02892">Exceptional Sets and Additive Energy for Simultaneous Prime Triples Along Pythagorean Square Shifts <svg class="icon"><use href="#arrow"/></svg></a></h3>
+      <h3 class="pen-title"><a href="https://hexagonmath.org/2612.02892"><img src="primes-title.svg" alt="Exceptional Sets and Additive Energy for Simultaneous Prime Triples Along Pythagorean Square Shifts"></a></h3>
       <p data-zh="两组三素数计数，能否用同一个很小的平方位移同时实现？这份手稿研究了可能失败的偶数有多少，以及它们的加性结构。文中提出的 25/128 指数仍待独立数学复核。">Can the same small square shift work for two prime-triple counts? This draft studies how many even integers could fail and what additive structure those exceptions must have. The proposed exponent of 25/128 awaits independent mathematical review.</p>
       <div class="links"><a href="https://hexagonmath.org/2612.02892v1">Hexagon ↗</a><a href="https://hexagonmath.org/pdf/2612.02892v1">PDF ↗</a><a href="https://github.com/Luminousyyh/pythagorean-prime-triples/blob/main/verify.py" data-zh="有限核验 ↗">Finite checks ↗</a><a href="https://github.com/CGandGameEngineLearner/goldbach-proofs/discussions/10144" data-zh="讨论 ↗">Discussion ↗</a></div>
       <figure class="triangle">
@@ -180,6 +151,7 @@
     </section>
     <section id="projects">
       <h2><small>02.</small><span data-zh="开源项目">Selected projects</span></h2>
+      <a class="fox-lab" href="https://luminousyyh.github.io/Sentifox/"><img src="sentifox.svg" alt="" width="43" height="43"><span><strong>Sentifox</strong><small data-zh="重放十万个智能体的任务交接，比较四种组队策略。">Replay a 100,000-agent simulation and compare four ways to form teams.</small></span><span aria-hidden="true">↗</span></a>
       <div id="repos"></div>
       <a class="all" href="https://github.com/Luminousyyh?tab=repositories" data-zh="查看全部 GitHub 仓库 ↗">All repositories on GitHub ↗</a>
     </section>

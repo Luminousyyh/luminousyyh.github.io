@@ -893,6 +893,17 @@ canvas {
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
+.pen-title a,.pen-title img {display:block;width:100%}
+.pen-title img {max-width:625px;transition:filter .25s}
+.pen-title a:hover img {filter:sepia(.8) saturate(3)}
+.winter .pen-title img {filter:invert(1) sepia(.46)}
+.winter .pen-title a:hover img {filter:invert(1) sepia(.75) brightness(1.15)}
+.core-links {padding-bottom:23px;border-bottom:1px solid var(--rule)}
+.fox-lab {display:flex;align-items:center;gap:17px;padding:18px 20px;border-radius:13px;background:var(--wash);border:1px solid var(--rule);margin-bottom:15px}
+.fox-lab:hover {border-color:var(--accent)}
+.fox-lab span:last-child {margin-left:auto;color:var(--accent)}
+.fox-lab small {display:block;font-size:14px;color:var(--mid);line-height:1.55;margin-top:4px}
+.fox-lab strong {font-weight:600}
 .content h3 {
   font-size: clamp(24px, 2.3vw, 34px);
   line-height: 1.15;
@@ -1699,3 +1710,19 @@ footer .wrap {
   .tools { gap: 7px; }
   .gh, .gh .portrait { width: 26px; height: 26px; }
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.saturn { position:absolute; left:74%; top:40%; width:19%; pointer-events:none }
+#scene .speech { bottom:79%; right:6%; font-size:clamp(10px, .95vw, 13px) }
+#scene .speech:before { left:14px;right:auto }
+#scene:focus-visible .speech, #scene:hover .speech { box-shadow:2px 2px 0 var(--accent) }
+@media(max-width:1100px){ #scene .speech {bottom:83%;right:2%;font-size:10px} }
+@media(max-width:420px){ #scene .speech {font-size:9px;right:0;padding:3px 6px} }
