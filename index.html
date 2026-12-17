@@ -11,9 +11,12 @@
 <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=pen4">
+<link rel="stylesheet" href="core-motion.css">
+<script defer src="core-sample.js"></script>
 <script defer src="winter.js?v=hello3"></script>
 <script defer src="site.js?v=pen4"></script>
 <script defer src="lettering.js?v=hello3"></script>
+<script defer src="core-motion.js"></script>
 </head>
 <body>
 <svg style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true"><defs>
@@ -133,6 +136,31 @@
       <h2><small>01.</small><span data-zh="研究成果">Research</span></h2>
       <div class="paper-meta" data-zh="CoRe　/　2026.12.17　/　预印本">CoRe　/　Dec 17, 2026　/　Preprint</div>
       <h3 class="pen-title"><a href="https://github.com/Luminousyyh/CoRE/blob/main/paper/CoRe.pdf"><img src="core-title.svg" alt="Competitive Recursive Reasoners: Learning from Competing Trajectories and Reading Out Their Answers"></a></h3>
+      <figure id="core-motion" hidden>
+        <div class="cm-head">
+          <div class="cm-switch">
+            <button type="button" data-view="read" aria-pressed="true" data-zh="答案读出">Readout</button>
+            <button type="button" data-view="train" aria-pressed="false" data-zh="训练原理">Training</button>
+          </div>
+          <span class="cm-meta"></span>
+        </div>
+        <div class="cm-stage">
+          <div class="cm-lanes"></div>
+          <div class="cm-result">
+            <div><span data-zh="当前最高分">Best now</span><div class="cm-live"></div><small></small></div>
+            <div><span data-zh="保留的答案">Kept answer</span><div class="cm-kept"></div><small></small></div>
+          </div>
+        </div>
+        <div class="cm-training" hidden></div>
+        <figcaption class="cm-say"></figcaption>
+        <div class="cm-controls">
+          <button type="button" class="cm-toggle"></button>
+          <button type="button" class="cm-prev">‹</button>
+          <input type="range" min="1" max="16" value="1" step="1">
+          <button type="button" class="cm-next">›</button>
+          <output></output>
+        </div>
+      </figure>
       <p data-zh="递归模型可能在中途解出数独，又在最后一步丢掉正确答案。我用三种训练规则比较不同轨迹如何获得梯度，并研究应该在哪一步读出答案。五组配对微调均有改善，从头训练的结果仍不确定。">A recursive model can solve a Sudoku and then lose the answer. I compare three ways to train competing trajectories and study when to read the solution. Winner replay helped across five matched fine-tunes. The from-scratch comparison was inconclusive.</p>
       <div class="links core-links"><a href="https://github.com/Luminousyyh/CoRE/blob/main/paper/CoRe.pdf">PDF ↗</a><a href="https://github.com/Luminousyyh/CoRE/tree/main/paper">LaTeX ↗</a><a href="https://github.com/Luminousyyh/CoRE" data-zh="代码与实验 ↗">Code &amp; experiments ↗</a></div>
       <div class="paper-meta" data-zh="Hexagon 2612.02892v1　/　2026.12.16　/　预印本">Hexagon 2612.02892v1　/　Dec 16, 2026　/　Preprint</div>

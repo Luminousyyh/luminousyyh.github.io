@@ -1,0 +1,72 @@
+#core-motion {
+  margin: 20px 0 18px; padding: 15px 18px 10px;
+  border: 1px solid var(--rule); border-radius: 16px; background: var(--wash);
+  container-type:inline-size; color:var(--ink); --trail:color-mix(in srgb, var(--muted) 32%, transparent);
+}
+#core-motion [hidden] { display:none!important }
+#core-motion svg { width:100%; height:auto; display:block; overflow:visible }
+#core-motion svg text { font-family:var(--mono); fill:currentColor }
+#core-motion button { color:inherit; padding:0; cursor:pointer; background:transparent; border:0; font:inherit }
+#core-motion button:focus-visible,#core-motion input:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.cm-head,.cm-controls,.cm-switch,.cm-result { display:flex; align-items:center }
+.cm-head { justify-content:space-between; gap:5px; flex-wrap:wrap }
+.cm-switch { background:var(--paper); border:1px solid var(--rule); padding:3px; border-radius:9px; font:540 12px/1.4 var(--sans) }
+#core-motion .cm-switch button { padding:6px 11px; border-radius:6px }
+#core-motion .cm-switch button[aria-pressed=true] { color:var(--paper); background:var(--ink) }
+.cm-meta { color:var(--muted); font:10.5px/1.45 var(--mono) }
+.cm-stage { display:grid;grid-template-columns:1.22fr 1fr;align-items:center;gap:4%;margin:19px 0 14px }
+.cm-lanes { min-width:0 }
+.cm-lanes .cm-key { font:11px/1.65 var(--sans);display:flex; gap:12px; flex-wrap:wrap;align-items:center;color:var(--mid) }
+.cm-lanes .cm-key b {display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);margin-right:4px}
+.cm-key span:nth-child(2) b {border-radius:1px;background:var(--a)}
+.cm-key span:last-child b {outline:1.5px solid var(--ink); background:transparent}
+.cm-result { gap:9px;align-items:flex-start;text-align:center;font:540 12px/1.5 var(--sans) }
+.cm-result>div { flex:1;min-width:0 }
+.cm-result small {font:10.5px/1.4 var(--mono);display:block}
+.cm-live,.cm-kept {margin:6px 0 7px;background:var(--paper)}
+.cm-say { color:var(--mid);font: 13px/1.55 var(--sans); min-height:3.1em; margin:10px 0 11px }
+.cm-say strong {color:var(--ink);font-weight:600}
+.cm-controls { gap:6px; padding-top:6px; border-top:1px solid var(--rule);font:12px/1 var(--mono) }
+#core-motion .cm-controls button { font:21px/1 var(--sans); width:32px; height:32px; flex:none; border-radius:50%; display:grid;place-items:center }
+#core-motion .cm-controls button:hover { background:var(--paper); color:var(--accent) }
+#core-motion .cm-controls button:disabled {opacity:.35;cursor:default}
+#core-motion .cm-toggle svg { width:15px; height:15px;fill:currentColor }
+.cm-controls output {white-space:nowrap;font-variant-numeric:tabular-nums}
+.cm-controls input {margin:0;flex:1;min-width:30px; height:24px;accent-color:var(--accent);cursor:pointer}
+.cm-training {min-height:clamp(164px,29cqw,245px);display:grid;place-items:center;padding:7px 0}
+.cm-training svg {max-width:560px}
+#core-motion .cm-training text {font-family:var(--sans);font-size:13px}
+#core-motion .cm-training .cm-num {font-family:var(--mono);font-size:14px}
+#core-motion .cm-training .cm-arrow {fill:none;stroke:var(--a);stroke-width:3;stroke-dasharray:6 5}
+#core-motion.cm-moving .cm-arrow {animation:cmFlow 1.25s linear infinite}
+@keyframes cmFlow {to {stroke-dashoffset:-44}}
+@media(prefers-reduced-motion:no-preference){
+ #core-motion.cm-moving .cm-sweep {animation:cmSlide .36s ease-out}
+ #core-motion.cm-moving .cm-pulse {animation:cmPulse .72s ease-out}
+ #core-motion.cm-moving .cm-stroke1{animation:cmTrace1 1s ease-out}
+ #core-motion.cm-moving .cm-stroke2{animation:cmTrace2 1s ease-out}
+}
+@keyframes cmSlide {from{transform:translateX(-14px)}}
+@keyframes cmPulse {from{r:4px;opacity:.75}to{r:10px;opacity:0}}
+@keyframes cmTrace1 {from{stroke-dasharray:0 1}to{stroke-dasharray:.45 1}}
+@keyframes cmTrace2 {from{stroke-dasharray:.45 1}to{stroke-dasharray:1 1}}
+@container (max-width: 555px) {
+ .cm-stage {grid-template-columns:1fr;justify-items:center;gap:11px;margin:10px 0}
+ .cm-lanes {width:min(100%,330px)}
+ .cm-key {justify-content:center}
+ .cm-result {width:min(100%,288px);gap:14px}
+ .cm-say {min-height:4.65em}
+ .cm-meta {font-size:10px}
+ .cm-training {min-height:0}
+ #core-motion .cm-training text {font-size:16px}
+ #core-motion .cm-training .cm-num {font-size:16px}
+}
+@container (max-width: 350px) {
+ .cm-meta {width:100%;padding-top:3px}
+ .cm-say {min-height:6.2em}
+ .cm-controls {gap:1px;font-size:11px}
+ .cm-lanes .cm-key {gap:7px;font-size:10px}
+}
+@media(max-width:420px){#core-motion{padding:12px 11px 7px}}
+@media(prefers-reduced-motion:reduce){#core-motion.cm-moving .cm-arrow {animation:none}}
+
