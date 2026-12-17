@@ -4,6 +4,16 @@
 
 My bilingual homepage brings together my [CoRe paper](https://github.com/Luminousyyh/CoRE), [Hexagon preprint](https://hexagonmath.org/2612.02892) and [Sentifox lab](https://luminousyyh.github.io/Sentifox/). Tap Clawd for a greeting, or switch to winter.
 
+### A Sudoku you can scrub
+
+[Move along the loss curve](https://luminousyyh.github.io/#core-motion) or [jump to the first solved board](https://luminousyyh.github.io/?update=368#core-motion). Each point uses the actual winner replay prediction just before that optimizer step. A corner marks a given cell and a dot means the model predicted a non-digit.
+
+- **Loss curve** shows all 512 updates from a CPU demonstration with a single generated puzzle and three candidates. Task is the winner’s mean StableMax token loss. Total adds the mean binary cross-entropy of the detached correctness head across candidates. This is a small fitting demonstration, not a benchmark or a replication of the paper's training results.
+- **Replay** illustrates how the recorded candidate losses select one path at the update you inspected. Positions of the paths are schematic.
+- **Readout** follows a separate [validation trajectory](https://github.com/Luminousyyh/CoRE/blob/main/paper/data/mechanism/seed3_traj_20261016.npz) from the paper. It compares the highest current score with boards saved after two consecutive positive scores.
+
+The [generator](tools/record_updates.py) uses the [CoRe code at c9cf39a](https://github.com/Luminousyyh/CoRE/tree/c9cf39ac30784b4241606560d53154ec236d7cad). Run it with that checkout on the Python path and its experiment dependencies installed. It writes a fresh file next to the script for comparison with [the public data](core-updates.js). Recorded with PyTorch 2.10.0 on CPU. The page itself runs entirely in the browser.
+
 ### How the homepage works
 
 - Four parallel text streams sample short introductions from a small set of hand-written alternatives. Click any decoded token to inspect its simulated probability. Reward is the fraction of two target terms that occur in each text.
@@ -23,4 +33,3 @@ The two GitHub profile links share a local copy of [my GitHub avatar](https://gi
 ### Credits
 
 The parallel introductions, reward display, two seasons and draggable notes take inspiration from [KMnO4-zx’s homepage](https://kmno4.me/). This site has its own implementation. The orange icon represents Clawd, the Claude Code mascot by Anthropic. This personal site is independent and unaffiliated with Anthropic. The [Zhejiang University emblem](https://www.zju.edu.cn/514/listm.htm) is served from an unmodified university PNG to identify the author’s affiliation. Newsreader, Inter and JetBrains Mono are served locally with the licenses in [fonts](./fonts).
-
