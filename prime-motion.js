@@ -119,7 +119,7 @@
     };
   }
 
-  // Four compact studies above the repository links.
+  // Compact studies above the repository links.
   function solver(el) {
     const {steps, target} = coreUpdates;
     const X = i => 19 + i*143/(steps.length-1);
@@ -195,7 +195,7 @@
     };
   }
 
-  // The small project figures explain mechanisms. None plot model measurements.
+  // Drawing primitives shared by the project figures.
   const label=(x,y,t,size=11.5,color='ink',align='start') =>
     '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="'+align+'" fill="var(--'+color+')">'+t+'</text>';
   const pane=(x,y,w,h,r=6,c='surface',line='rule') =>
@@ -226,42 +226,147 @@
     };
   }
 
+  // Report v2, measurements.tex (Ocamera / Oregister). Illustrative views remain
+  // fixed. Scores are paired contrasts on 36 windows, never interpolated.
+  const transfers = [
+    {key:'camera',value:'−0.07',interval:'[−0.39, 0.26]',color:'c'},
+    {key:'registers',value:'+58.41',interval:'[52.53, 64.35]',color:'b'}
+  ];
+  function filmstrip(el,compact=false) {
+    const frames=map(8,i=>{
+      const peak=22-i*1.5;
+      const scene=i===0
+        ? '<path fill="var(--a)" opacity=".45" d="M0 38V20H7V9H14V25H24V16H32V38Z"/>'+
+          '<path fill="var(--a)" d="M0 38V30H6V22H17V16H23V26H28V23H32V38Z"/>'+
+          '<path d="M9 26h4m-4 4h4m6-10h2m-2 4h2" stroke="var(--paper)" stroke-width="2"/>'
+        : '<path d="M0 27L'+peak+' 9 32 24V38H0Z" fill="var(--b)" opacity=".46"/>'+
+          '<path d="M0 '+(15+i)+'L'+peak+' 30 32 '+(22-i)+'V38H0Z" fill="var(--b)" opacity=".72"/>'+
+          '<path d="M0 38V30Q12 '+(36-i)+' 32 28V38Z" fill="var(--b)"/>';
+      return '<g transform="translate('+(11+38*i)+' 23)">'+
+        label(16,-7,''+i,compact?11:9,i?'mid':'a','middle')+
+        pane(0,0,32,38,3,'surface',i?'rule':'a')+
+        '<rect width="32" height="38" rx="3" fill="var(--'+(i?'b':'a')+')" opacity=".10"/>'+
+        dot(i?8+1.4*i:23,8,3.5,i?'gold':'a')+scene+'</g>';
+    });
+    el.innerHTML=svg(frames+
+      '<path d="M27 65V97M179 65V97M27 75H179M27 91H179" fill="none" stroke="var(--muted)" stroke-width=".65" stroke-dasharray="2 2"/>'+
+      '<g class="bf-camera">'+dot(0,75,5.1,'c')+dot(0,75,2,'paper')+'</g>'+
+      '<g class="bf-registers">'+map(4,j=>'<rect x="'+(j*6-11.3)+'" y="85.5" width="4.6" height="11" rx="1" fill="var(--b)"/>')+'</g>'+
+      label(208,78,tr('Camera token','相机标记'),compact?10.8:8.8,'c')+
+      label(208,94,tr('Registers ×4','寄存器 ×4'),compact?10.8:8.8,'b')+
+      (compact?'<path d="M11 108H309" stroke="var(--rule)"/>'+
+        label(13,126,tr('Penalty reduction · AUC@30°','位姿损失减少量 · AUC@30°'),10.7,'mid')+
+        '<text class="bf-result" x="13" y="148" font-size="15"></text>':''),compact?'0 0 320 161':'0 0 320 106');
+    const tokens=transfers.map(m=>el.querySelector('.bf-'+m.key));
+    const result=el.querySelector('.bf-result');
+    return (index,progress)=>{
+      tokens.forEach((token,i)=>set(token,'transform','translate('+(27+(i===index?152*progress:0))+' 0)'));
+      if(result){
+        const m=transfers[index];
+        set(result,'fill','var(--'+m.color+')');
+        result.textContent=(index?tr('Registers','寄存器'):tr('Camera','相机'))+'  '+m.value+tr(' pp',' 个百分点');
+      }
+    };
+  }
+  function framePreview(el){
+    const paint=filmstrip(el,true);
+    return t=>{
+      const phase=(t+1250)%8200;
+      paint(phase<4100?1:0,ease((phase%4100)/850));
+    };
+  }
+  function mountFrameStudy(){
+    const panel=document.querySelector('#frame-study');
+    const modes=[...panel.querySelectorAll('[data-mode]')];
+    const playback=newPlayback();
+    let index=1,elapsed=1300,paint;
+    function show(next){
+      index=next;
+      const m=transfers[index];
+      panel.dataset.mode=m.key;
+      modes.forEach((button,i)=>set(button,'aria-pressed',index===i));
+      panel.querySelector('strong').textContent=m.value+tr(' pp',' 个百分点');
+      panel.querySelector('output').textContent=m.interval;
+      panel.querySelector('figcaption').textContent=index
+        ? tr('The four green registers move to view 4. The purple camera token stays with the unrelated city image in view 0. The images are schematic.',
+          '绿色的四个寄存器标记移到第 4 帧。紫色相机标记留在第 0 帧的无关城市图上。图像为示意。')
+        : tr('Only the purple camera token moves to view 4. The interval includes zero, so the data are consistent with little change. The images are schematic.',
+          '只有紫色相机标记移到第 4 帧。置信区间包含零，结果与几乎没有变化相容。图像为示意。');
+    }
+    function localize(){
+      set(panel,'aria-label',tr('VGGT reference token experiment','VGGT 参考标记实验'));
+      paint=filmstrip(panel.querySelector('.frame-film'));
+      show(index);
+      paint(index,1);
+    }
+    localize();
+    panel.hidden=false;
+    const button=panel.querySelector('.frame-play');
+    const clock=register(panel,playback,button,'VGGT',(t,dt)=>{
+      elapsed+=dt;
+      if(elapsed>=5200){elapsed-=5200;show(1-index)}
+      if(elapsed<1000||dt===0)paint(index,ease(elapsed/850));
+    });
+    modes.forEach((button,i)=>button.onclick=()=>{
+      clock.pause();
+      elapsed=1300;
+      show(i);
+      paint(i,1);
+    });
+    new MutationObserver(()=>{localize();clock.sync()}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  }
+  mountFrameStudy();
+
   function lowgear(el){
-    const steps=[tr('Observe','观察桌面'),tr('Propose','提议操作'),tr('Approval','等待确认'),tr('Act','执行操作')];
-    const captions=[tr('Read the screen','读取当前画面'),tr('Suggest a click on Save','提议点击「保存」'),
-      tr('Wait for approval','等待用户允许'),tr('Approved · click Save','已获允许，点击「保存」'),tr('Saved · action logged','已保存，操作已记录')];
-    el.innerHTML=svg(pane(16,15,164,105,8)+
-      dot(29,27,2.5,'a')+dot(38,27,2.5,'d')+dot(47,27,2.5,'b')+label(63,31,tr('Notes','便签'),11,'mid')+
-      '<path d="M16 39H180" stroke="var(--rule)"/>'+
-      '<path d="M30 53H116 M30 63H151 M30 73H85" stroke="var(--rule)" stroke-width="4" stroke-linecap="round"/>'+
-      '<path class="lg-scan" d="M20 40H176" stroke="var(--c)" stroke-width="1.5"/>'+
-      pane(103,84,63,24,5,'paper','b')+'<text class="lg-save" x="134.5" y="100" text-anchor="middle" fill="var(--b)"/>'+
-      '<rect class="lg-focus" x="99" y="80" width="71" height="32" rx="8" stroke="var(--a)" fill="none" stroke-dasharray="4 3"/>'+
-      '<path class="lg-pointer" d="M0 0L1 16L5 12L9 19L12 17L8 10L15 10Z" fill="var(--ink)" stroke="var(--surface)" stroke-linejoin="round"/>'+
-      '<path d="M207 28V109" stroke="var(--rule)" stroke-width="2"/>'+
-      steps.map((s,i)=>'<g class="lg-step" transform="translate(207 '+(28+i*27)+')">'+
-        '<circle r="7" stroke="currentColor" fill="var(--paper)"/><path stroke="currentColor" fill="none" stroke-width="1.6" d="M-3 0l2 2 4-5"/>'+
-        '<text x="15" y="4" fill="currentColor">'+s+'</text></g>').join('')+
-      '<text class="lg-message" x="16" y="143"/>');
-    const q=s=>el.querySelector(s),scan=q('.lg-scan'),focus=q('.lg-focus'),pointer=q('.lg-pointer');
-    const stages=[...el.querySelectorAll('.lg-step')],save=q('.lg-save'),msg=q('.lg-message');
+    // Illustration of the two-window acceptance task. No microphone or screen access.
+    const stages=[
+      tr('Voice · “Copy the code”','语音 · “复制这串数字”'),
+      tr('Read the selected field','读取选中的输入框'),
+      tr('Waiting for your approval','等待你确认写入'),
+      tr('Writing to window 2','正在写入窗口 2'),
+      tr('Read back · values match','读回核对 · 两边一致')
+    ];
+    const cursor=(color)=>'<path d="M0 0L2 19 7 14 11 22 15 20 11 12 18 12Z" fill="var(--'+color+')" stroke="var(--paper)" stroke-width="1.3" stroke-linejoin="round"/>';
+    const windowBox=(x,title)=>pane(x,41,124,73,7)+
+      dot(x+10,53,2.3,'a')+dot(x+18,53,2.3,'d')+dot(x+26,53,2.3,'b')+
+      label(x+38,56,title,10.5,'mid')+
+      '<path d="M'+x+' 64h124" stroke="var(--rule)"/>'+pane(x+10,74,104,29,4,'paper');
+    el.innerHTML=svg(
+      '<g class="lg-voice" stroke="var(--a)" stroke-width="2.5" stroke-linecap="round">'+
+      map(12,i=>'<path d="M'+(16+i*4)+' -1v2"/>')+'</g>'+
+      label(72,25,tr('Local voice','本地语音'),11.3,'mid')+
+      '<g transform="translate(198 14)" stroke="var(--b)" stroke-width="1.25" fill="none"><rect x="0" y="5" rx="2" width="11" height="9"/><path d="M2.4 5V3.5a3.1 3.1 0 1 1 6.2 0V5"/></g>'+
+      label(216,25,tr('2 windows','2 个窗口'),11.3,'b')+
+      windowBox(14,tr('Source','来源窗口'))+windowBox(182,tr('Destination','目标窗口'))+
+      label(76,94,'841214',16,'ink','middle')+
+      '<g class="lg-write">'+label(244,94,'841214',16,'b','middle')+'</g>'+
+      '<g class="lg-confirm">'+pane(192,74,104,29,4,'paper','a')+label(244,92,tr('Approve once','允许一次'),11.7,'a','middle')+'</g>'+
+      '<path d="M143 84h31m-6-6 6 6-6 6" fill="none" stroke="var(--muted)" stroke-width="1.7"/>'+
+      '<path class="lg-done" d="M272 88l4 4 8-10" stroke="var(--b)" stroke-width="2" fill="none"/>'+
+      '<rect class="lg-focus" x="24" y="74" width="104" height="29" rx="4" stroke="var(--a)" fill="none" stroke-width="1.6"/>'+
+      '<g class="lg-human">'+cursor('ink')+'</g>'+
+      '<g class="lg-pointer">'+cursor('a')+'</g><text x="14" y="143" class="lg-message" font-size="12"/>');
+    const q=s=>el.querySelector(s),pointer=q('.lg-pointer'),human=q('.lg-human'),msg=q('.lg-message');
+    const bars=[...el.querySelectorAll('.lg-voice path')];
     let last=-1;
     return t=>{
-      const u=(t+3400)%8000, i=u<1500?0:u<3000?1:u<4900?2:u<5900?3:4;
-      const move=ease((u-4900)/980);
-      set(pointer,'transform',transform(57+89*move,92+10*move-13*Math.sin(Math.PI*move),0));
-      if(i===0)set(scan,'transform','translate(0 '+74*ease(u/1500)+')');
-      if(i===last)return;
+      const u=(t+3850)%9600, i=u<1800?0:u<3400?1:u<5400?2:u<6650?3:4;
+      // The dark user pointer grants approval. The agent stays off the button.
+      const move=ease((u-2200)/1150)-ease((u-8420)/930);
+      const approve=ease((u-3750)/1350)-ease((u-5400)/870);
+      const write=ease((u-5480)/650)-ease((u-7640)/620);
+      set(human,'transform',transform(30+217*approve,99-4*approve+14*Math.sin(approve*Math.PI),0));
+      set(pointer,'transform',transform(103+181*move-27*write,77-17*move+37*write,0));
+      if(i===0||i!==last)bars.forEach((bar,j)=>set(bar,'transform','translate(0 21) scale(1 '+(1+(i===0?8:3)*Math.sin(1.4*j+(i===0?u/125:0))**2)+')'));
+      if(last===i)return;
       last=i;
-      set(scan,'opacity',i===0?1:0);
-      set(focus,'opacity',i>0&&i<4?1:0);
-      stages.forEach((stage,n)=>{
-        set(stage,'color',n<i?'var(--b)':n===i?'var(--a)':'var(--muted)');
-        set(stage.querySelector('circle'),'fill',n===i?'currentColor':'var(--paper)');
-        set(stage.querySelector('path'),'opacity',n<i?1:0);
-      });
-      save.textContent=i===4?tr('✓ Saved','✓ 已保存'):tr('Save','保存');
-      msg.textContent=captions[i];
+      set(q('.lg-focus'),'x',i===1?24:192);
+      set(q('.lg-focus'),'opacity',i===1||i===3?1:0);
+      set(q('.lg-write'),'opacity',i>=3?1:0);
+      set(q('.lg-done'),'opacity',i===4?1:0);
+      set(q('.lg-confirm'),'opacity',i===2?1:0);
+      msg.textContent=stages[i];
+      set(msg,'fill',i===4?'var(--b)':'var(--ink)');
     };
   }
 
@@ -381,7 +486,8 @@
     ['Sentifox',preview(network,'SentiFox recorded model decisions','SentiFox 模型协作记录')],
     ['skill-wb-exec',preview(auditPreview,'wb-exec example patch and review','wb-exec 补丁与审查示例')],
     ['pythagorean-prime-triples',preview(squarePreview,'Prime Triples, rearranging square tiles','素数三元组，重排方格')],
-    ['lowgear',preview(lowgear,'Lowgear desktop approval demo','Lowgear 桌面操作确认示意')],
+    ['one-bad-frame',preview(framePreview,'One Bad Frame, reference token comparison','One Bad Frame 参考标记对比')],
+    ['lowgear',preview(lowgear,'Lowgear voice and two-window copy illustration','Lowgear 语音跨窗口复制示意')],
     ['ernie-harness',preview(harness,'ERNIE Harness shared goal','ERNIE Harness 共享目标')],
     ['IT-Diffusion',preview(inpaint,'IT-Diffusion inpainting illustration','IT-Diffusion 图像修复示意')],
     ['a2a_robustness_project',preview(corruption,'Multimodal corruption illustration','多模态联合扰动示意')],

@@ -11,8 +11,7 @@ let zh=store.get('lang')==='zh', winter=store.get('season')==='winter';
 const lang=(en,cn)=>zh?cn:en;
 const arrow='<svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>';
 const repoURL='https://github.com/Luminousyyh/';
-// Featured records also supply the large cards in Selected projects.
-const featured=[
+const [coreProject,foxProject,wbProject,primeProject]=[
  {
   name:['CoRe','CoRe'], topic:['Recursive reasoning','递归推理'],
   path:'CoRE', mark:'topic0', href:'#core-motion', action:['Explore the solver','交互演示'],
@@ -61,9 +60,28 @@ const featured=[
 function project(path,name,mark,topic,terms,...samples){
  return {path,name:[name,name],mark:'mark-'+mark,topic,terms,samples,href:repoURL+path}
 }
-const lowgearProject=project('lowgear','Lowgear','mouse',['Desktop agents','桌面智能体'],[['desktop','click'],['桌面','点击']],
- ['Lowgear reads the desktop and asks you to approve each click.','Lowgear 观察桌面，等你确认后才会点击。'],
- ['A desktop agent proposes one action at a time. You decide whether to run it.','桌面智能体每次只提议一个动作，执行与否由你决定。']);
+const frameProject={
+ path:'one-bad-frame',name:['One Bad Frame','One Bad Frame'],mark:'mark-frames',topic:['3D vision','三维视觉'],
+ href:'#one-bad-frame',action:['Compare tokens','对比两种标记'],
+ detail:['One unrelated image can throw off seven camera poses. Move the reference tokens in VGGT and see which ones matter.','一张无关照片就能让另外七个视角的位姿估计失准。试着移动 VGGT 的参考标记，看看哪一组影响更大。'],
+ terms:[['frame','poses'],['图像','位姿']],
+ samples:[
+  ['Why does one bad reference frame change the camera poses of seven other views?','为什么一张无关的参考图像会影响另外七个视角的相机位姿？'],
+  ['I kept all eight views fixed and moved the reference tokens in VGGT.','我固定八张图像，只交换 VGGT 的参考标记。'],
+  ['Can a vote across views tell us when to switch the reference frame?','让八个视角投票，能否判断何时该换一张参考图像？']
+ ]
+};
+const lowgearProject={
+ path:'lowgear',name:['Lowgear','Lowgear'],mark:'mark-mouse',topic:['Desktop agents','桌面智能体'],
+ href:'https://luminousyyh.github.io/lowgear/',action:['Project site','项目主页'],
+ detail:['Choose which windows to share, give a voice command and review the proposed edit. Lowgear has its own cursor. Move yours to take over.','选好共享窗口，说出任务，再核对即将写入的内容。Lowgear 有自己的光标，移动你的鼠标就能接管。'],
+ terms:[['voice','windows'],['语音','窗口']],
+ samples:[
+  ['I use voice commands to move a value between two windows. My mouse stays free.','我用语音指挥智能体在两个窗口间复制数据，鼠标仍由我控制。'],
+  ['Lowgear shows me what it plans to write. I can take over before it acts.','Lowgear 会先展示准备写入的内容，我可以随时接管。'],
+  ['Which windows can a desktop agent see when I give it a voice command?','发出语音指令时，桌面智能体能看到哪些窗口？']
+ ]
+};
 const harnessProject=project('ernie-harness','ERNIE Harness','terminal',['Coding tools','编程工具'],[['terminal','browser'],['终端','浏览器']],
  ['Start a coding task in the terminal and resume it in the browser.','在终端创建编程任务，再到浏览器里接着做。'],
  ['The terminal and the web workbench share the same goal.','终端和网页工作台共用同一个任务目标。']);
@@ -91,31 +109,38 @@ const potProject=project('POT','POT','transport',['Fork · Transport','Fork · �
 const pluginsProject=project('awesome-dsh-plugin','awesome-dsh-plugin','plugin',['Fork · Plugins','Fork · 插件'],[['plugins','Harness'],['插件','目录']],
  ['This fork lists community plugins for DeepSeek Harness.','这份 Fork 保留了 DeepSeek Harness 的社区插件目录。'],
  ['Browse community tools in the DeepSeek Harness catalogue.','在 DeepSeek Harness 目录中浏览社区工具。']);
-const moreProjects=[lowgearProject,harnessProject,itProject,multimodalProject,gateProject];
+const profileProject=project('Luminousyyh','GitHub profile','site',['About me','个人资料'],[['GitHub','projects'],['GitHub','项目']],
+ ['My GitHub profile links to my projects and research.','我的 GitHub 主页整理了研究和开源项目。'],
+ ['Where can you find the code for my recent projects?','到哪里找我近期项目的代码？']);
+const featured=[frameProject,lowgearProject,coreProject,foxProject];
+const selected=[...featured,wbProject,primeProject];
+const moreProjects=[harnessProject,itProject,multimodalProject,gateProject];
 const groups=[
  {label:['Featured','精选'],items:featured},
- {label:['Tools & web','工具与网页'],items:[lowgearProject,harnessProject,gateProject,siteProject]},
- {label:['Models & signals','模型与信号'],items:[itProject,multimodalProject,lstmProject,ddsProject]},
- {label:['Forks','Fork'],items:[potProject,pluginsProject]}
+ {label:['Studies','研究专题'],items:[wbProject,primeProject,itProject,multimodalProject]},
+ {label:['More code','更多代码'],items:[harnessProject,gateProject,lstmProject,ddsProject]},
+ {label:['Web & forks','网页与 Fork'],items:[siteProject,profileProject,potProject,pluginsProject]}
 ];
-const directoryOnly=[['Luminousyyh','Profile README','个人资料'],['villani','Empty repository','空仓库']];
+const directoryOnly=[['villani','Empty repository','空仓库']];
 let groupIndex=0,cycling=true;
 const currentProjects=()=>groups[groupIndex].items;
 function projectMark(row){
  return '<svg class="topic" aria-hidden="true"><use href="#'+row.mark+'"/></svg>'
 }
 function renderProjects(){
- $('#repos').innerHTML=featured.map((p,i)=>{
+ $('#repos').innerHTML=selected.map((p,i)=>{
    const target=p.name[+zh],code=repoURL+p.path;
    const links=[[p.href,p.action[+zh]]];
+   if(p===frameProject)links.push([code+'/blob/main/innovation_v2/report_v2/assignment1_v2.pdf','PDF']);
+   if(p===lowgearProject)links.push([code+'/releases/download/v0.6.0/Lowgear-Windows-x64.zip',lang('Get Windows x64','下载 Windows x64')]);
    if(p.path==='Sentifox')links.push([p.href+'#workplace',lang('Field study','真实案例')]);
    if(p.path==='CoRE')links.push([code+'/blob/main/paper/CoRe.pdf','PDF']);
    if(p.path==='pythagorean-prime-triples')links.push(['https://hexagonmath.org/2612.02892','Hexagon']);
    if(code!==p.href)links.push([code,'GitHub']);
-   const metric={CoRE:lang('512 updates','512 次更新'),Sentifox:lang('100k tasks','十万份任务'),'skill-wb-exec':lang('CLI plugin','命令行插件'),'pythagorean-prime-triples':lang('Preprint','预印本')}[p.path]||'GitHub';
+   const metric={'one-bad-frame':'VGGT',lowgear:'v0.6.0',CoRE:lang('512 updates','512 次更新'),Sentifox:lang('100k tasks','十万份任务'),'skill-wb-exec':lang('CLI plugin','命令行插件'),'pythagorean-prime-triples':lang('Preprint','预印本')}[p.path]||'GitHub';
    const info='<a class="work-repo" href="'+code+'" aria-label="'+target+' · GitHub"><svg class="icon" aria-hidden="true"><use href="#github"/></svg><span>'+metric+'</span>'+arrow+'</a>';
-   return '<article class="work" data-lane="'+i+'"><button type="button" class="work-preview" data-preview="'+p.path+'" aria-label="'+target+'" hidden></button><div><div class="work-heading"><h3><a href="'+p.href+'">'+target+'</a></h3>'+info+'</div><p>'+p.detail[+zh]+'</p><div class="work-links">'+
-     links.map(([url,label])=>'<a href="'+url+'">'+label+arrow+'</a>').join('')+'</div></div></article>'
+   return '<article class="work" id="project-'+p.path+'" data-lane="'+(i%4)+'"><button type="button" class="work-preview" data-preview="'+p.path+'" aria-label="'+target+'" hidden></button><div><div class="work-heading"><h3><a href="'+p.href+'">'+target+'</a></h3>'+info+'</div><p>'+p.detail[+zh]+'</p><div class="work-links">'+
+     links.map(([url,label])=>'<a href="'+url+'">'+label+(url.endsWith('.zip')?' ↓':arrow)+'</a>').join('')+'</div></div></article>'
  }).join('');
  $('#more-repos').innerHTML=moreProjects.map(({path,name,href,samples},i)=>
    '<article class="work" data-lane="'+(i%4)+'"><button type="button" class="work-preview" data-preview="'+path+'" aria-label="'+name[+zh]+'" hidden></button><div>'+

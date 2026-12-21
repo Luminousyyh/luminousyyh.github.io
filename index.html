@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#faf9f5">
 <title>Yuhao Yao · Research and projects</title>
-<meta name="description" content="Yuhao Yao at Zhejiang University. Explore CoRe, Sentifox, wb-exec and a preprint on prime triples along Pythagorean square shifts.">
+<meta name="description" content="Yuhao Yao at Zhejiang University. Explore 3D vision with VGGT, desktop and collaborative agents, recursive reasoning and prime triples.">
 <meta name="author" content="Yuhao Yao">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Yuhao Yao · Research and projects">
-<meta property="og:description" content="Recursive reasoning, multi-agent systems and additive number theory at Zhejiang University.">
+<meta property="og:description" content="Interactive studies in 3D vision, recursive reasoning and number theory, plus open-source agents at Zhejiang University.">
 <meta property="og:url" content="https://luminousyyh.github.io/">
 <link rel="canonical" href="https://luminousyyh.github.io/">
 <link rel="icon" type="image/svg+xml" href="tabby.svg">
@@ -22,7 +22,7 @@
 <script defer src="core-sample.js"></script>
 <script defer src="core-updates.js?v=traces2"></script>
 <script defer src="winter.js?v=hello3"></script>
-<script defer src="site.js?v=portfolio8"></script>
+<script defer src="site.js?v=frames1"></script>
 <script defer src="reader.js?v=tabby1"></script>
 <link rel="stylesheet" href="reader.css?v=tabby1">
 <script defer src="lettering.js?v=hello3"></script>
@@ -30,11 +30,11 @@
 <script defer src="paper-ink.js?v=tabby1"></script>
 <script defer src="core-motion.js?v=traces2"></script>
 <script defer src="prime-counts.js?v=tabby1"></script>
-<link rel="stylesheet" href="portfolio.css?v=5">
+<link rel="stylesheet" href="portfolio.css?v=frames1">
 <link rel="preload" href="fonts/pen-math.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="inpainting.css?v=pen3">
 <script defer src="inpainting.js?v=pen3"></script>
-<script defer src="prime-motion.js?v=portfolio7"></script>
+<script defer src="prime-motion.js?v=frames1"></script>
 <script defer src="wb-motion.js?v=4"></script>
 </head>
 <body>
@@ -103,6 +103,7 @@
 <symbol id="mark-wave" viewBox="0 0 36 36"><path d="M3 18h30M18 4v28" stroke-dasharray="2 4"/><path stroke="var(--tone)" d="M2 18C6 2 14 2 18 18S30 34 34 18"/></symbol>
 <symbol id="mark-transport" viewBox="0 0 36 36"><path d="M9 9l18 7M9 27l18-11m-18 11h18"/><g stroke="var(--tone)"><circle cx="6" cy="8" r="3"/><circle cx="6" cy="27" r="3"/><circle cx="30" cy="16" r="3"/><circle cx="30" cy="27" r="3"/></g></symbol>
 <symbol id="mark-plugin" viewBox="0 0 36 36"><path d="M8 13h20v5a10 10 0 0 1-20 0ZM18 28v5"/><path stroke="var(--tone)" d="M13 13V4m10 9V4"/></symbol>
+<symbol id="mark-frames" viewBox="0 0 36 36"><rect x="3" y="9" width="25" height="22" rx="3"/><path d="M9 4h20q4 0 4 4v17M4 26l8-8 6 6 4-4 6 6"/><circle cx="21" cy="15" r="2.4" stroke="var(--tone)"/></symbol>
 </defs></svg>
 <main>
 <section id="about" class="wrap">
@@ -116,7 +117,7 @@
       <svg viewBox="0 0 906 114" aria-hidden="true" hidden></svg>
     </button>
     <div class="intro">
-      <p data-zh="我研究递归模型如何解题、智能体如何协作，也关注加法数论中的素数三元组。">I study how recursive models solve puzzles, how agents share work, and how primes line up under square shifts.</p>
+      <p data-zh="我研究模型如何从照片重建三维场景、如何推理解题，也在做能与人协作的桌面智能体。">I study how models reconstruct 3D scenes and solve puzzles. I also build desktop agents that work alongside people.</p>
       <div class="actions">
         <button id="playback" class="primary"><svg class="icon"><use href="#pause"/></svg><span>Pause</span></button>
         <button id="resample"><svg class="icon"><use href="#refresh"/></svg><span data-zh="重新采样">Resample</span></button>
@@ -178,7 +179,11 @@
       <img class="portrait" src="avatar.jpg" width="94" height="94" alt="Yuhao Yao · @Luminousyyh">
     </a>
     <h2>Yuhao Yao</h2><p class="school"><a href="https://www.zju.edu.cn/" target="_blank" rel="noopener"><span class="seal"><img src="zju.png" alt="" width="318" height="253"></span><span data-zh="浙江大学">Zhejiang University</span></a></p>
-    <p data-zh="我在浙江大学读书。最近，我用数独研究模型什么时候会丢掉正确答案，也在用 Ask Ubuntu 的公开记录研究社区成员如何互相回应。">I’m a student at Zhejiang University. I use Sudoku to study when a model loses a correct answer. I also trace how people respond to each other in the Ask Ubuntu community.</p>
+    <p data-zh="我在浙江大学读书。一张无关的照片为什么会影响其他七个视角？模型解出数独后为什么又会改错？我也研究智能体协作和加法数论中的素数三元组。">I’m a student at Zhejiang University. Why can one stray photo affect seven other views? Why can a solver lose a correct answer? I also study how agents collaborate and how prime triples line up under square shifts.</p>
+    <div class="recent-links">
+      <a href="#one-bad-frame"><span data-zh="三维视觉研究">3D vision study</span><svg class="icon" aria-hidden="true"><use href="#go"/></svg></a>
+      <a href="#project-lowgear"><span data-zh="体验 Lowgear v0.6.0">Try Lowgear v0.6.0</span><svg class="icon" aria-hidden="true"><use href="#go"/></svg></a>
+    </div>
     <a href="https://github.com/Luminousyyh"><svg class="icon"><use href="#github"/></svg>@Luminousyyh</a>
     <div class="email"><a href="mailto:yaoyuhao03@zju.edu.cn"><svg class="icon"><use href="#mail"/></svg>yaoyuhao03@zju.edu.cn</a>
     <button id="copyEmail" aria-label="Copy email address"><svg class="icon"><use href="#copy"/></svg></button></div>
@@ -187,6 +192,29 @@
   <div class="content">
     <section id="research">
       <h2><small>01.</small><span data-zh="研究成果">Research</span></h2>
+      <div class="paper-meta" id="one-bad-frame" data-zh="三维视觉　/　2026.12　/　课程研究报告">3D vision　/　Dec 2026　/　Course report</div>
+      <h3 class="pen-title"><a href="https://github.com/Luminousyyh/one-bad-frame/blob/main/innovation_v2/report_v2/assignment1_v2.pdf"><img src="frame-title.svg" alt="When One Bad Frame Becomes the Reference: Disentangling Failure Mechanisms and Selective Re-Anchoring in VGGT"></a></h3>
+      <p data-zh="把一张无关照片放在第一位，VGGT 对另外七个视角的相机位姿估计也会失准。固定八张图片，只把一类参考标记从第 0 帧换到第 4 帧，哪一类能减轻这种影响？">Put an unrelated photo first and VGGT can misjudge the camera poses of the other seven views. Keep all eight images fixed and move just one type of reference token from view 0 to view 4. Which change helps?</p>
+      <figure id="frame-study" hidden>
+        <div class="frame-tabs">
+          <button type="button" aria-pressed="false" data-mode="camera"><i></i><span data-zh="相机标记">Camera token</span></button>
+          <button type="button" aria-pressed="true" data-mode="registers"><i></i><span data-zh="寄存器标记">Registers</span></button>
+          <button type="button" class="frame-play"></button>
+        </div>
+        <div class="frame-film"></div>
+        <div class="frame-readout">
+          <div><span data-zh="位姿 AUC@30° 损失减少量">Reduction in pose AUC@30° penalty</span><strong></strong></div>
+          <div><span data-zh="配对 95% 置信区间">Paired 95% interval</span><output aria-live="off"></output></div>
+        </div>
+        <figcaption></figcaption>
+      </figure>
+      <p data-zh="在 TUM RGB-D 的 36 组留出样本上，交换四个寄存器标记使异常帧造成的位姿 AUC 损失平均减少 58.41 个百分点。只交换相机标记，变化为 −0.07 个百分点。报告还测试了让多个视角投票决定是否更换参考帧的方法。">Across 36 held-out TUM RGB-D windows, swapping the four register tokens reduced the distractor penalty by 58.41 percentage points. Swapping only the camera token changed it by −0.07 points. The report also tests when to switch the reference using a vote across views.</p>
+      <div class="links core-links">
+        <a href="https://github.com/Luminousyyh/one-bad-frame/blob/main/innovation_v2/report_v2/assignment1_v2.pdf">PDF ↗</a>
+        <a href="https://github.com/Luminousyyh/one-bad-frame/tree/main/innovation_v2/src/anchor_study" data-zh="源代码 ↗">Code ↗</a>
+        <a href="https://github.com/Luminousyyh/one-bad-frame/blob/main/innovation_v2/report_v2/measurements.tex" data-zh="测量结果 ↗">Measurements ↗</a>
+        <a href="https://github.com/Luminousyyh/one-bad-frame/tree/main/innovation_v2" data-zh="实验设计 ↗">Study design ↗</a>
+      </div>
       <div class="paper-meta" data-zh="CoRe　/　2026.12.17　/　预印本">CoRe　/　Dec 17, 2026　/　Preprint</div>
       <h3 class="pen-title"><a href="https://github.com/Luminousyyh/CoRE/blob/main/paper/CoRe.pdf"><img src="core-title.svg" alt="Competitive Recursive Reasoners: Learning from Competing Trajectories and Reading Out Their Answers"></a></h3>
       <figure id="core-motion" hidden aria-label="CoRe">

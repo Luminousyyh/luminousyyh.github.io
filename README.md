@@ -2,14 +2,22 @@
 
 [**luminousyyh.github.io ↗**](https://luminousyyh.github.io/) · [Research](https://luminousyyh.github.io/#research) · [Projects](https://luminousyyh.github.io/#projects) · [Notes](https://luminousyyh.github.io/#notes)
 
-I’m Yuhao Yao, a student at Zhejiang University. My projects explore recursive reasoning, multi-agent systems and additive number theory.
+I’m Yuhao Yao, a student at Zhejiang University. I study 3D vision, recursive reasoning, collaborative agents and additive number theory.
 
 | Featured work | Explore |
 |:--|:--|
+| [One Bad Frame](https://github.com/Luminousyyh/one-bad-frame/tree/main/innovation_v2) | [Switch the reference tokens in VGGT](https://luminousyyh.github.io/#one-bad-frame) |
+| [Lowgear](https://github.com/Luminousyyh/lowgear) | [Explore the desktop agent](https://luminousyyh.github.io/lowgear/) · [Windows x64 release](https://github.com/Luminousyyh/lowgear/releases/tag/v0.6.0) |
 | [CoRe](https://github.com/Luminousyyh/CoRE) | [Inspect a solver’s board at each training update](https://luminousyyh.github.io/#core-motion) |
 | [Sentifox](https://github.com/Luminousyyh/Sentifox) | [Inspect 60 DeepSeek agents choosing reviewers](https://luminousyyh.github.io/Sentifox/) |
 | [wb-exec](https://github.com/Luminousyyh/skill-wb-exec) | Delegate a coding task and inspect the resulting diff |
 | [Prime Triples](https://github.com/Luminousyyh/pythagorean-prime-triples) | [Read the Hexagon preprint](https://hexagonmath.org/2612.02892) · [Explore the shared shifts](https://luminousyyh.github.io/#prime-triples) |
+
+### Which reference token matters?
+
+The [interactive figure](https://luminousyyh.github.io/#one-bad-frame) uses the paired estimates and intervals in the [course report’s measurement file](https://github.com/Luminousyyh/one-bad-frame/blob/f18faf493ee6b5e0d980c757f11297abefa4e316/innovation_v2/report_v2/measurements.tex). The illustrated city and mountains stand in for the distractor and seven intact views. Switch between the two transfers to compare the measured changes in the pose AUC penalty across 36 held-out windows.
+
+The [Lowgear preview](https://luminousyyh.github.io/#project-lowgear) illustrates the [two-window voice test](https://github.com/Luminousyyh/lowgear/blob/v0.6.0/tools/voice_acceptance.py). The dark pointer represents the user and the orange one represents the agent. The web page has no access to the microphone or desktop.
 
 ### A Sudoku you can scrub
 
@@ -23,19 +31,19 @@ The [generator](tools/record_updates.py) uses the [CoRe code at c9cf39a](https:/
 
 ### A shared square shift
 
-The [second interactive figure](https://luminousyyh.github.io/#prime-motion) moves 9 and 16 tiles into a 5 × 5 square. Each represents 2k². Switch to **Prime triples** and choose a bar to see exact counts and two witnesses using the same k. The witnesses may use different a values.
+The [square-shift figure](https://luminousyyh.github.io/#prime-motion) moves 9 and 16 tiles into a 5 × 5 square. Each represents 2k². Switch to **Prime triples** and choose a bar to see exact counts and two witnesses using the same k. The witnesses may use different a values.
 
 Run `python tools/prime_counts.py` to regenerate [the finite example](prime-counts.js) for N = 5,000,000. The program sieves up to N and counts both sides in the central third. At k ≥ 330 the common pair would have negative sum. **Additive energy** compares ordered pair sums for two illustrative five-element sets. No conclusion about the exceptional set follows from these examples.
 
 ### How the homepage works
 
-- The [project browser](https://luminousyyh.github.io/#project-browser) cycles through Featured, Tools & web, Models & signals, and Forks. Choose a group to hold it or open the repository index to jump to a project. The profile README and the empty repository have direct links only.
+- The [project browser](https://luminousyyh.github.io/#project-browser) cycles through Featured, Studies, More code, and Web & forks. Choose a group to hold it or open the repository index to jump to a project. The empty repository has a direct link only.
 - Each stream samples a short introduction from hand-written alternatives. Select a score or a histogram to follow one project. Scrub or use the step buttons to inspect individual tokens. Select the same stream again to return to the group. The probabilities are simulated. Each of the two target terms earns half a point.
 - The silver tabby in the header and above the open book blinks, twitches its ears, sways its tail and follows the pointer. Click or tap for a wave, a wink, a jump or a heart. The winter tree is drawn on a character grid in `winter.js`.
 - Handwriting and token playback loop while visible. Use Pause to stop the automatic motion. The page respects the browser’s reduced-motion setting.
 - Click the line from John Donne under the heading to replay the handwriting, or drag across it to control the pen. The curves in `lettering.js` are drawn for this line, with a varying pen width inspired by [Charles Babbage’s handwriting](https://www.historyforsale.com/charles-babbage-autograph-note-signed-5-23/dc350482).
 - Each [project preview](https://luminousyyh.github.io/#projects) can be paused independently. CoRe samples the recorded training updates. SentiFox animates the 60 invitations and 48 accepted reviews in [run 675ad971527d](https://github.com/Luminousyyh/Sentifox/blob/2e422abe/latest.json). The wb-exec patch is illustrative. Prime Triples reuses the paper’s geometry.
-- Both paper headings use original hand lettering. When served over HTTP, the headings retrace their strokes at the edge of the viewport and stay complete in the reading area, on hover and on focus. The static images include full alt text. The PDFs retain conventional typography.
+- The research headings use original hand lettering. When served over HTTP, the headings retrace their strokes at the edge of the viewport and stay complete in the reading area, on hover and on focus. The static images include full alt text. The PDFs retain conventional typography.
 - [Notes](https://luminousyyh.github.io/#notes) lets each visitor write, edit, tag and move notes in their own browser. Drag the tape or use arrow keys. Arrange preserves the contents. Undo restores the last deletion before reload. Export a JSON backup to move notes to another device. Import adds new entries without overwriting the board. Clearing site data removes local notes. No server receives note content. There is no analytics service or model API.
 
 ### Editing
