@@ -6,6 +6,9 @@ I’m Yuhao Yao, a student at Zhejiang University. I study 3D vision, recursive 
 
 | Featured work | Explore |
 |:--|:--|
+| [VisibilityOT](https://github.com/Luminousyyh/VisibilityOT) | [Move an object along two rays](https://luminousyyh.github.io/#visibility-ot) · [Query depth](https://luminousyyh.github.io/vision/queries.html) · [Total opacity](https://luminousyyh.github.io/vision/terminal.html) |
+| [One Bit, Two Views](https://github.com/Luminousyyh/OneBitTwoViews) | [Choose which camera view to keep](https://luminousyyh.github.io/vision/camera.html) |
+| [Slot-JEPA Geometry](https://github.com/Luminousyyh/Slot-JEPA-Geometry) | [Shift the grid to compare two actions](https://luminousyyh.github.io/vision/grids.html) |
 | [One Bad Frame](https://github.com/Luminousyyh/one-bad-frame/tree/main/innovation_v2) | [Switch the reference tokens in VGGT](https://luminousyyh.github.io/#one-bad-frame) |
 | [Lowgear](https://github.com/Luminousyyh/lowgear) | [Explore the desktop agent](https://luminousyyh.github.io/lowgear/) · [Windows x64 release](https://github.com/Luminousyyh/lowgear/releases/tag/v0.6.0) |
 | [CoRe](https://github.com/Luminousyyh/CoRE) | [Inspect a solver’s board at each training update](https://luminousyyh.github.io/#core-motion) |

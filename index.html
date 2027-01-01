@@ -22,7 +22,7 @@
 <script defer src="core-sample.js"></script>
 <script defer src="core-updates.js?v=traces2"></script>
 <script defer src="winter.js?v=hello3"></script>
-<script defer src="site.js?v=essays1"></script>
+<script defer src="site.js?v=vision1"></script>
 <link rel="stylesheet" href="essays.css">
 <script defer src="reader.js?v=tabby1"></script>
 <link rel="stylesheet" href="reader.css?v=tabby1">
@@ -37,6 +37,8 @@
 <script defer src="inpainting.js?v=pen3"></script>
 <script defer src="prime-motion.js?v=frames1"></script>
 <script defer src="wb-motion.js?v=4"></script>
+<link rel="stylesheet" href="vision/course.css?v=1">
+<script defer src="vision/course.js?v=1"></script>
 </head>
 <body>
 <svg style="position:absolute;pointer-events:none" width="0" height="0" aria-hidden="true"><defs>
@@ -182,7 +184,7 @@
     <h2>Yuhao Yao</h2><p class="school"><a href="https://www.zju.edu.cn/" target="_blank" rel="noopener"><span class="seal"><img src="zju.png" alt="" width="318" height="253"></span><span data-zh="浙江大学">Zhejiang University</span></a></p>
     <p data-zh="我在浙江大学读书。一张无关的照片为什么会影响其他七个视角？模型解出数独后为什么又会改错？我也研究智能体协作和加法数论中的素数三元组。">I’m a student at Zhejiang University. Why can one stray photo affect seven other views? Why can a solver lose a correct answer? I also study how agents collaborate and how prime triples line up under square shifts.</p>
     <div class="recent-links">
-      <a href="#one-bad-frame"><span data-zh="三维视觉研究">3D vision study</span><svg class="icon" aria-hidden="true"><use href="#go"/></svg></a>
+      <a href="#visibility-ot"><span data-zh="三维视觉研究">3D vision studies</span><svg class="icon" aria-hidden="true"><use href="#go"/></svg></a>
       <a href="#project-lowgear"><span data-zh="体验 Lowgear v0.6.0">Try Lowgear v0.6.0</span><svg class="icon" aria-hidden="true"><use href="#go"/></svg></a>
     </div>
     <a href="https://github.com/Luminousyyh"><svg class="icon"><use href="#github"/></svg>@Luminousyyh</a>
@@ -193,6 +195,104 @@
   <div class="content">
     <section id="research">
       <h2><small>01.</small><span data-zh="研究成果">Research</span></h2>
+      <div id="vision-course">
+        <article id="visibility-ot">
+          <div class="paper-meta" data-zh="三维视觉　/　2026.12　/　课程研究 · 主项目">3D vision　/　Dec 2026　/　Featured course project</div>
+          <h3 class="pen-title"><a href="https://github.com/Luminousyyh/VisibilityOT"><img src="vision/visibility-title.svg" width="303" height="85" alt="VisibilityOT"></a></h3>
+          <p data-zh="压缩三维场景后，再在栏杆后面放一颗球，摄像机还能看到多少球面颜色？下面两条射线的颜色、平均深度、方差和背景透射率完全相同。拖动滑杆，把球从近处移到远处。">Compress a 3D scene, then put a ball behind a railing. How much of its color reaches the camera? These two rays match in RGB, mean depth, variance and background transmission. Move the ball along them.</p>
+          <figure class="ray-lab" id="visibility-lab">
+            <div class="ray-top">
+              <span data-zh="球面颜色的可见比例">Visible fraction of the ball’s color</span>
+              <button type="button" id="ray-reset" data-zh="重置">Reset</button>
+            </div>
+            <div class="ray-body">
+              <svg id="ray-plot" viewBox="0 0 430 178" aria-hidden="true">
+                <g class="ray-lines"><path d="M44 14H414M44 81H414M44 148H414M44 14V148M118 14V148M192 14V148M266 14V148M340 14V148M414 14V148"/></g>
+                <g class="ray-ticks" text-anchor="end"><text x="37" y="18">100%</text><text x="37" y="85">50%</text><text x="37" y="152">0%</text></g>
+                <g class="ray-ticks" text-anchor="middle"><text x="44" y="168">0</text><text x="118" y="168">1</text><text x="192" y="168">2</text><text x="266" y="168">3</text><text x="340" y="168">4</text><text x="414" y="168">5 m</text></g>
+                <rect id="ray-gap" x="192" y="46.16" width="74" height="42.88"/>
+                <path id="ray-p-line" class="ray-curve p-ray" d="M44 14H118V38.12H192V46.16H266V118.52H340V121.2H414"/>
+                <path id="ray-q-line" class="ray-curve q-ray" stroke-dasharray="6 5" d="M44 14H118V16.68H192V89.04H266V97.08H340V121.2H414"/>
+                <path id="ray-cursor" d="M229 5V149"/>
+                <circle id="ray-p-dot" class="p-ray" cx="229" cy="46.16" r="5.5"/>
+                <circle id="ray-q-dot" class="q-ray" cx="229" cy="89.04" r="5.5"/>
+              </svg>
+              <div class="ray-labels">
+                <div class="p-ray"><i aria-hidden="true"></i><span>P</span><output id="ray-p" for="ray-depth">76%</output></div>
+                <div class="q-ray"><i aria-hidden="true"></i><span>Q</span><output id="ray-q" for="ray-depth">44%</output></div>
+              </div>
+            </div>
+            <figcaption class="ray-settings">
+              <label for="ray-depth" data-zh="插入深度">Insertion depth</label>
+              <input id="ray-depth" type="range" min="0" max="5" step="0.1" value="2.5">
+              <output id="ray-value" for="ray-depth">2.5 m</output>
+            </figcaption>
+          </figure>
+          <p data-zh="在 2.5 米处，两条射线的可见度相差 32 个百分点。保留 10% 的高斯点时，拟合整条曲线让 8 个场景的平均可见度误差降低了 6.9%。另一次测试把漏光代价加倍后，13 个场景中只剩 3 个受益。误差以原始渲染器为参照。">At 2.5 m the rays differ by 32 percentage points. With 10% of the Gaussians retained, fitting the whole curve reduced mean visibility error by 6.9% across eight scenes, measured against the full renderer. In a separate test, doubling the cost of light leakage left only three wins in 13 scenes.</p>
+          <div class="links vision-links">
+            <a href="https://github.com/Luminousyyh/VisibilityOT/blob/main/MomentFailure/Report.pdf" data-zh="主报告 PDF ↗">Main paper ↗</a>
+            <a href="https://github.com/Luminousyyh/VisibilityOT" data-zh="代码与结果 ↗">Code &amp; results ↗</a>
+            <a href="https://github.com/Luminousyyh/VisibilityOT/blob/main/MomentFailure/Talk.pdf" data-zh="幻灯片 ↗">Slides ↗</a>
+            <a href="https://github.com/Luminousyyh/VisibilityOT/blob/main/REPRODUCE.md" data-zh="复现指南 ↗">Reproduce ↗</a>
+          </div>
+          <div class="vision-papers">
+            <div><span data-zh="只查询一次，该选哪个深度？">Which depth should we query?</span>
+              <div class="links"><a href="https://github.com/Luminousyyh/VisibilityOT/blob/main/VisibilityQueries/Report.pdf">PDF ↗</a><a href="https://github.com/Luminousyyh/VisibilityOT/blob/main/VisibilityQueries/Talk.pdf" data-zh="幻灯片 ↗">Slides ↗</a><a href="vision/queries.html" data-zh="演示 ↗">Demo ↗</a></div>
+            </div>
+            <div><span data-zh="总不透明度遗漏了什么？">What does total opacity miss?</span>
+              <div class="links"><a href="https://github.com/Luminousyyh/VisibilityOT/blob/main/TerminalVisibility/Report.pdf">PDF ↗</a><a href="https://github.com/Luminousyyh/VisibilityOT/blob/main/TerminalVisibility/Talk.pdf" data-zh="幻灯片 ↗">Slides ↗</a><a href="vision/terminal.html" data-zh="演示 ↗">Demo ↗</a></div>
+            </div>
+          </div>
+        </article>
+        <div class="vision-pair">
+          <article id="one-bit-two-views">
+            <div class="paper-meta" data-zh="主动视觉　/　课程研究">Active vision　/　Course project</div>
+            <h3 class="pen-title"><a href="https://github.com/Luminousyyh/OneBitTwoViews"><img src="vision/camera-title.svg" width="447" height="85" alt="One Bit, Two Views"></a></h3>
+            <a class="vision-preview" href="vision/camera.html" aria-labelledby="camera-caption">
+              <svg viewBox="0 0 320 120" aria-hidden="true">
+                <g text-anchor="middle" class="vote-letters"><text x="79" y="22">L L R L</text><text x="241" y="22">L L R L</text></g>
+                <path d="M160 9V112" stroke="var(--rule)"/>
+                <g fill="var(--b)"><rect x="17" y="39" width="98.7" height="14" rx="2"/><rect x="179" y="39" width="66.2" height="14" rx="2"/></g>
+                <g fill="var(--a)"><rect x="17" y="63" width="80.3" height="14" rx="2"/><rect x="179" y="63" width="75.6" height="14" rx="2"/></g>
+                <g font-size="10"><text x="120" y="50">91%</text><text x="102" y="74">74%</text><text x="250" y="50">61%</text><text x="259" y="74">70%</text></g>
+                <g font-size="15" font-weight="600" text-anchor="middle"><text x="79" y="103" fill="var(--b)">→ LLLL</text><text x="241" y="103" fill="var(--a)">→ LRRR</text></g>
+              </svg>
+              <span id="camera-caption" data-zh="方向相同，最佳方案相反">Same votes, opposite plans</span>
+            </a>
+            <p data-zh="相机只能记住一比特，之后才知道要检查哪个零件。四个零件的方向判断都正确，为什么有时仍该听一个零件的？">The camera keeps one bit before it learns which part to inspect. If every vote points the right way, when should one part outvote two others?</p>
+            <div class="links">
+              <a href="https://github.com/Luminousyyh/OneBitTwoViews/blob/main/Report.pdf">PDF ↗</a>
+              <a href="https://github.com/Luminousyyh/OneBitTwoViews" data-zh="代码 ↗">Code ↗</a>
+              <a href="https://github.com/Luminousyyh/OneBitTwoViews/blob/main/Talk.pdf" data-zh="幻灯片 ↗">Slides ↗</a>
+              <a href="vision/camera.html" data-zh="演示 ↗">Demo ↗</a>
+            </div>
+          </article>
+          <article id="slot-jepa-geometry">
+            <div class="paper-meta" data-zh="表征学习　/　课程研究">Representation　/　Course project</div>
+            <h3 class="pen-title"><a href="https://github.com/Luminousyyh/Slot-JEPA-Geometry"><img src="vision/grids-title.svg" width="498" height="85" alt="Slot-JEPA Geometry"></a></h3>
+            <a class="vision-preview" href="vision/grids.html" aria-labelledby="grid-caption">
+              <svg viewBox="0 0 320 120" aria-hidden="true">
+                <g fill="none" stroke="var(--rule)"><path d="M160 9V112M25 13H133V85H25ZM61 13V85M97 13V85M25 49H133M187 13H295V85H187ZM223 13V85M259 13V85M187 49H295"/></g>
+                <g fill="none" stroke="var(--muted)" stroke-dasharray="3 2"><rect x="61" y="49" width="36" height="36"/><rect x="232" y="58" width="18" height="18"/></g>
+                <g fill="var(--b)" fill-opacity=".24" stroke="var(--b)" stroke-width="1.6"><rect x="75.4" y="34.6" width="36" height="36"/><rect x="248.2" y="41.8" width="18" height="18"/></g>
+                <g fill="var(--a)" fill-opacity=".21" stroke="var(--a)" stroke-width="1.6"><rect x="86.2" y="49" width="36" height="36"/><rect x="253.6" y="58" width="18" height="18"/></g>
+                <path d="M79 67l14.4 -14.4M241 67l16.2 -16.2" stroke="var(--b)" stroke-width="2.5"/>
+                <path d="M79 67h25.2M241 67h21.6" stroke="var(--a)" stroke-width="2.5"/>
+                <g fill="var(--ink)"><circle cx="79" cy="67" r="3"/><circle cx="241" cy="67" r="3"/></g>
+                <g font-size="13" text-anchor="middle"><text x="79" y="106">w = 1 <tspan fill="var(--b)" font-weight="600">→ A</tspan></text><text x="241" y="106">w = ½ <tspan fill="var(--a)" font-weight="600">→ B</tspan></text></g>
+              </svg>
+              <span id="grid-caption" data-zh="格内质量相同，最佳动作相反">Same cell masses, opposite actions</span>
+            </a>
+            <p data-zh="两个方块在每个格子里留下相同的质量分布，离目标更近的动作却不同。把网格平移一点，能分辨这两个动作吗？">Two squares give the same cell masses, yet different actions bring them closer to the goal. Can a small shift of the grid tell the actions apart?</p>
+            <div class="links">
+              <a href="https://github.com/Luminousyyh/Slot-JEPA-Geometry/blob/main/Report.pdf">PDF ↗</a>
+              <a href="https://github.com/Luminousyyh/Slot-JEPA-Geometry" data-zh="代码 ↗">Code ↗</a>
+              <a href="https://github.com/Luminousyyh/Slot-JEPA-Geometry/blob/main/Talk.pdf" data-zh="幻灯片 ↗">Slides ↗</a>
+              <a href="vision/grids.html" data-zh="演示 ↗">Demo ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
       <div class="paper-meta" id="one-bad-frame" data-zh="三维视觉　/　2026.12　/　课程研究报告">3D vision　/　Dec 2026　/　Course report</div>
       <h3 class="pen-title"><a href="https://github.com/Luminousyyh/one-bad-frame/blob/main/innovation_v2/report_v2/assignment1_v2.pdf"><img src="frame-title.svg" alt="When One Bad Frame Becomes the Reference: Disentangling Failure Mechanisms and Selective Re-Anchoring in VGGT"></a></h3>
       <p data-zh="把一张无关照片放在第一位，VGGT 对另外七个视角的相机位姿估计也会失准。固定八张图片，只把一类参考标记从第 0 帧换到第 4 帧，哪一类能减轻这种影响？">Put an unrelated photo first and VGGT can misjudge the camera poses of the other seven views. Keep all eight images fixed and move just one type of reference token from view 0 to view 4. Which change helps?</p>

@@ -1,0 +1,72 @@
+/* 3D vision course projects */
+#vision-course article {min-width:0;scroll-margin-top:12px}
+#vision-course .pen-title img {height:auto}
+#visibility-ot .pen-title {margin:12px 0 4px}
+#visibility-ot .pen-title a {width:min(250px,80%)}
+#vision-course .ray-lab {margin:18px 0;border:1px solid var(--rule);border-radius:13px;overflow:hidden;background:color-mix(in srgb,var(--surface) 42%,transparent)}
+.ray-top,.ray-settings,.ray-labels>div,.vision-papers>div {display:flex;align-items:center;justify-content:space-between}
+.ray-top {gap:8px;padding:8px 17px;color:var(--ink);font-size:14px;font-weight:560}
+.ray-top button {font:500 12px var(--mono);min-height:30px;color:var(--accent);padding:0 5px}
+.ray-top button:hover {text-decoration:underline;text-underline-offset:3px}
+.ray-body,.vision-preview {
+  background:radial-gradient(var(--dots) .85px,transparent 1px) 0 0/13px 13px,var(--wash);
+}
+.ray-body {display:grid;grid-template-columns:minmax(0,1fr) minmax(126px,25%);align-items:center;gap:3%;padding:14px 4.4% 10px 1.8%;border-block:1px solid var(--rule)}
+#ray-plot {width:100%;display:block;cursor:ew-resize;touch-action:pan-y;user-select:none}
+.ray-lines {stroke:var(--rule);fill:none}
+.ray-ticks {fill:var(--mid);font:500 11.5px var(--mono)}
+#ray-gap {fill:var(--b);opacity:.14}
+.ray-curve {fill:none;stroke:currentColor;stroke-width:2.8;stroke-linejoin:round}
+.p-ray {color:var(--b)}
+.q-ray {color:var(--a)}
+#ray-cursor {stroke:var(--ink);stroke-dasharray:3 3;stroke-width:1.4}
+#ray-plot circle {fill:currentColor;stroke:var(--paper);stroke-width:2}
+.ray-labels {display:grid;gap:18px;padding-bottom:13px}
+.ray-labels>div {font:500 16px var(--mono);gap:8px}
+.ray-labels output {color:inherit;margin-left:auto;font:500 clamp(21px,2.2vw,32px)/1 var(--mono);letter-spacing:-.05em}
+.ray-labels i {width:21px;border-top:3px solid}
+.ray-labels .q-ray i {border-top-style:dashed}
+.ray-settings {gap:16px;padding:8px 16px}
+.ray-settings label {white-space:nowrap}
+.ray-settings input {flex:1 1 0;width:0;min-width:44px;accent-color:var(--accent);height:31px;margin:0;cursor:pointer}
+.ray-settings output {color:var(--ink);white-space:nowrap}
+#vision-course .vision-links {margin-bottom:14px}
+.vision-papers {border-block:1px solid var(--rule);padding:5px 0}
+.vision-papers>div {gap:2px 12px;flex-wrap:wrap;font-size:14px;padding:5px 0;color:var(--mid)}
+.vision-papers .links,.vision-pair .links {gap:4px 16px;margin:0;font-size:13px}
+.vision-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.3vw,34px);margin:28px 0;padding-bottom:27px;border-bottom:1px solid var(--rule)}
+.vision-pair article {display:flex;flex-direction:column}
+.vision-pair .pen-title {display:flex;align-items:center;height:60px;margin:9px 0}
+.vision-pair .pen-title a {width:min(100%,285px)}
+#one-bit-two-views .pen-title a {width:min(92%,260px)}
+.vision-preview {display:block;border-radius:11px;border:1px solid var(--rule);overflow:hidden;text-align:center;color:var(--mid);font-size:12px;font-weight:500}
+.vision-preview:hover {border-color:var(--accent)}
+.vision-preview svg {display:block;width:100%;fill:var(--mid);font-family:var(--mono);padding:4px 4px 0}
+.vision-preview .vote-letters {font:500 15px var(--mono)}
+.vision-preview span {display:block;border-top:1px solid var(--rule);background:var(--paper);padding:9px 3px}
+.vision-pair p {font-size:14px;margin:13px 0 11px;flex:1}
+#vision-course .vision-pair .links {gap:6px clamp(9px,1.1vw,16px)}
+@media (max-width:650px) {
+  .vision-pair {grid-template-columns:1fr;gap:28px}
+  .vision-preview svg {max-height:150px}
+  .vision-papers>div {flex-direction:column;align-items:flex-start;gap:7px;padding:10px 0}
+  .vision-papers>div+div {border-top:1px dotted var(--rule)}
+  .ray-body {display:flex;flex-direction:column;padding:12px 7px 15px;gap:12px}
+  .ray-labels {display:flex;gap:32px;padding:0;justify-content:center}
+  .ray-labels output {font-size:21px}
+  .ray-labels>div {font-size:14px}
+  .ray-settings {gap:10px;padding:7px 11px}
+  .ray-top {padding:6px 11px;font-size:13px}
+  #vision-course .vision-pair .links {gap:8px 16px}
+  #vision-course .vision-links {gap:9px 15px;font-size:13px}
+  .ray-ticks {font-size:13px}
+}
+@media (max-width:370px) {
+  .ray-settings label,.ray-settings output {font-size:11px}
+  .ray-labels {gap:19px}
+  .vision-preview span {font-size:11px}
+}
+@media (min-width:921px) and (max-width:1050px) {
+  #vision-course .vision-pair .links {font-size:12px;gap:7px}
+  .vision-pair .paper-meta {min-height:34px}
+}

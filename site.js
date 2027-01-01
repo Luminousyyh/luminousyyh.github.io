@@ -121,7 +121,12 @@ const groups=[
  {label:['More code','更多代码'],items:[harnessProject,gateProject,lstmProject,ddsProject]},
  {label:['Web & forks','网页与 Fork'],items:[siteProject,profileProject,potProject,pluginsProject]}
 ];
-const directoryOnly=[['villani','Empty repository','空仓库']];
+const directoryOnly=[
+ ['VisibilityOT','Occlusion after compression','压缩后的遮挡'],
+ ['OneBitTwoViews','Active vision','主动视觉'],
+ ['Slot-JEPA-Geometry','Shifted grids','移位网格'],
+ ['villani','Empty repository','空仓库']
+];
 let groupIndex=0,cycling=true;
 const currentProjects=()=>groups[groupIndex].items;
 function projectMark(row){
