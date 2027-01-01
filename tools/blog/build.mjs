@@ -62,7 +62,7 @@ function page(l,path,title,desc,contents,article=false){
 <link rel="icon" type="image/svg+xml" href="/tabby.svg">
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 ${headers}
-<link rel="stylesheet" href="/blog/reading.css">
+<link rel="stylesheet" href="/blog/reading.css?v=ot3">
 <script defer src="/blog/reading.js"></script>
 </head>
 <body id="top">
@@ -89,11 +89,11 @@ function makeLists(l){
   }).join('\n');
   const desc=t('从一个具体问题出发，写下数学和机器学习中的推导与思考。','Notes on mathematics and machine learning, one question at a time.');
   const pageHead=(name,intro)=>`<header class="lead"><h1>${name}</h1><p>${intro}</p></header>`;
-  const rows=posts.slice().sort((a,b)=>b.date.localeCompare(a.date)||a.id-b.id).map(p=>
+  const rows=posts.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).map(p=>
     `<article class="essay">
 <div class="by"><a href="${u('series')}#${p.series}">${volume(p,l)}</a><time datetime="${p.date}">${p.date.replaceAll('-','.')}</time></div>
 <div class="synopsis"><div>
-<h2><a href="${u(p.slug)}">${l==='zh'&&p.id===1?esc(p.title[l]).replace('没变，','没变，<br class="phrase">'):esc(p.title[l])}</a></h2>
+<h2><a href="${u(p.slug)}">${l==='zh'&&p.id===1?esc(p.title[l]).replace('没变，','没变，<br class="phrase">'):esc(p.title[l]).replace('Flow Matching','Flow&nbsp;Matching')}</a></h2>
 <p>${esc(p.abstract[l])}</p>
 <a class="read" href="${u(p.slug)}">${t('阅读全文','Read essay')} →</a>
 </div><img class="sketch" src="/blog/fig/cover-${p.id}.svg" alt="" width="216" height="160"></div>
@@ -103,11 +103,9 @@ function makeLists(l){
   const seriesTitle=t('系列专栏','Series'),seriesIntro=t('按写作顺序，从第一篇读起。','Read each series in sequence.');
   const questions=t([
     '扩散模型中，知道了每一时刻的分布，能不能确定一粒沙子走过的路？',
-    '做流匹配时，把每对噪声和样本用直线连起来，学出的流也会走直线吗？',
     '两个大模型的词表不同，做知识蒸馏时，该怎样给一个词元到另一个词元的运输定价？'
   ],[
     'If we know the distribution at every time in a diffusion model, can we recover the path of a single grain?',
-    'In flow matching, if we connect each noise sample to a data point by a straight line, will the learned flow also follow straight lines?',
     'When two language models use different vocabularies, how should we price transport between tokens for knowledge distillation?'
   ]);
   const after=`<section class="group questions"><h2>${t('留给后面的问题','Questions for later')}</h2><ul>${questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul></section>`;
@@ -119,7 +117,7 @@ function makeLists(l){
   const archiveIntro=t(`共 ${posts.length} 篇文章，每篇都有中文和英文版。`,`${posts.length} essays, each available in English and Chinese.`);
   const years=[...new Set(posts.map(p=>p.date.slice(0,4)))].sort().reverse();
   const archive=years.map(y=>{
-    const rows=posts.filter(p=>p.date.startsWith(y)).sort((a,b)=>b.date.localeCompare(a.date)||a.id-b.id)
+    const rows=posts.filter(p=>p.date.startsWith(y)).sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id)
       .map(p=>`<li><time datetime="${p.date}">${p.date.slice(5).replace('-','.')}</time><a href="${u(p.slug)}">${esc(titleOf(p,l))}</a></li>`);
     return `<section class="group"><h2>${y}</h2><ol>${rows.join('')}</ol></section>`;
   }).join('\n');
@@ -135,11 +133,11 @@ ${[others[i-1],others[i+1]].map((o,i)=>o?`<a rel="${i?'next':'prev'}" href="${u(
 </nav>`;
   const head=`<header class="entry-head">
 <a class="volume" href="${u('series')}#${p.series}">${volume(p,l)}</a>
-<h1>${l==='zh'&&p.id===1?esc(p.title[l]).replace('没变，','没变，<br class="phrase">'):esc(p.title[l])}</h1>
+<h1>${l==='zh'&&p.id===1?esc(p.title[l]).replace('没变，','没变，<br class="phrase">'):l==='zh'&&p.id===3?esc(p.title[l]).replace('，Flow Matching','，<br class="phrase">Flow&nbsp;Matching'):esc(p.title[l])}</h1>
 <div class="meta"><a href="/">Yuhao Yao</a><time datetime="${p.date}">${fullDate(p.date,l)}</time><span class="topics">${tagLinks}</span></div>
 </header>`;
   page(l,p.slug,titleOf(p,l),p.abstract[l],
-    `<article>${head}<div class="body-text">\n${data.out}</div></article>\n${footer}`,p);
+    `<article class="${p.slug}">${head}<div class="body-text">\n${data.out}</div></article>\n${footer}`,p);
 }
 
 for(const l of locales)makeLists(l);

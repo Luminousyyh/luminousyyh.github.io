@@ -127,7 +127,10 @@ export function typeset(post,lang,dir){
       continue;
     }
     assert(!block.includes('$$')&&!block.includes('](fig')&&!block.includes('\n## '),'Check Markdown '+block);
-    out+=md.render(block,env);
+    if(block.startsWith('| ')){
+      const label=zh?'数值复核结果':'Numerical checks';
+      out+=`<div class="measurements" tabindex="0" role="region" aria-label="${label}">${md.render(block,env).replaceAll('<th ', '<th scope="col" ')}</div>`;
+    }else out+=md.render(block,env);
   }
   assert(inBib&&refs.size,'Missing bibliography');
   assert.equal(post.anchors.length,items.length-1);

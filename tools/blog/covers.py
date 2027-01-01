@@ -1,4 +1,4 @@
-"""Two small plots used on the index. No external dependencies."""
+"""Small plots used on the index. No external dependencies."""
 from math import sin, cos, pi, log, asin, acos, tan, atan2
 from pathlib import Path
 
@@ -64,3 +64,24 @@ body+=f'<circle cx="108" cy="80" r="64" stroke="{teal}" stroke-width="1.5"/>'
 body+=path([(108,3),(108,80-64*cos(theta))],ink,1.1)
 body+=f'<circle cx="108" cy="{80-64*cos(theta):.2f}" r="2.4" fill="{ink}"/></g>'
 svg(2,body)
+
+# The exact path in Eq. (17), equal coordinate scales, and the perpendicular in Fig. 6.
+def pos(x,y):
+    return 43+(x-1)*146,36+(1-y)*146
+def trajectory(t):
+    return pos(((1-t)**2+4*t*t)**.5,((1-t)**2+.25*t*t)**.5)
+purple='#765398'
+mid=trajectory(.5)
+delta=(3-5**.5)/5
+foot=pos(5**.5/2+delta,5**.5/4+2*delta)
+body=path([trajectory(t) for t in mesh(0,1,96)],'none',0,'fill="#dfefea"')
+body+=path([trajectory(0),trajectory(1)],clay,1.8,'stroke-dasharray="6 5"')
+body+=path([mid,foot],purple,1.55,'stroke-dasharray="3 3"')
+body+=path([trajectory(t) for t in mesh(0,1,96)],teal,3.2)
+for t,r,c in [(0,4.6,teal),(.2,3,'#fcfbf7'),(.8,3,'#fcfbf7'),(1,4.6,'#fcfbf7')]:
+    x,y=trajectory(t)
+    body+=f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" stroke="{teal}" stroke-width="2" fill="{c}"/>'
+x,y=mid
+body+=path([(x-6,y),(x,y-6),(x+6,y),(x,y+6),(x-6,y)],'#fcfbf7',1.35,f'fill="{purple}"')
+body+=f'<g font-family="Georgia,serif" font-size="16" font-style="italic"><text x="26" y="22" fill="{ink}">(1, 1)</text><text x="159" y="136" fill="{ink}">(2, ½)</text><text x="21" y="127" fill="{purple}">t = ½</text></g>'
+svg(3,body)

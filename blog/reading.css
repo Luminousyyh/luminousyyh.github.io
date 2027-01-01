@@ -127,7 +127,38 @@ time,.number{font:400 .95em var(--mono);color:var(--sub);font-variant-numeric:ta
 .bibliography li>span{color:var(--accent);font:13px/2 var(--mono)}
 .body-text .bibliography .back{text-decoration:none!important}
 .further{display:flex;justify-content:space-between;align-items:baseline;gap:28px;border-top:1px solid var(--line);padding-top:28px}
-.further a:first-child{font:570 22px/1.45 var(--serif)}
+.further a[rel]{font:570 22px/1.45 var(--serif)}
+.measurements{width:100%;overflow-x:auto;margin:1.45em 0;scrollbar-width:thin}
+.measurements:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.measurements table{border-collapse:collapse;width:100%;font:14px/1.5 var(--mono);letter-spacing:normal;white-space:nowrap}
+.measurements th,.measurements td{padding:9px 12px;border-block:1px solid var(--line)}
+.measurements th{font:550 13px/1.5 var(--sans);color:var(--teal);border-top-color:var(--teal)}
+.measurements td:first-child{font:550 14px/1.4 var(--sans)}
+.measurements tbody tr:nth-child(5){border-top:2px solid #adbaaf}
+.measurements tbody tr:last-child{background:#eaf2ed}
+.measurements tbody tr:last-child td{border-bottom-color:var(--teal)}
+.measurements .katex{font-size:1.14em}
+@media(max-width:620px){
+  .measurements th,.measurements td{padding:8px 7px}
+  .measurements th{font-size:12px;white-space:normal;line-height:1.28;vertical-align:bottom;text-wrap:balance}
+  .measurements table,.measurements td:first-child{font-size:12.5px}
+  .measurements td:first-child,.measurements th:first-child{position:sticky;left:0;background:var(--paper);z-index:1}
+  .measurements tr:last-child td:first-child{background:#eaf2ed}
+  .ot-3 .entry-head h1:lang(zh-CN){font-size:clamp(19px,6vw,27px)}
+}
+@media(max-width:455px){
+  .measurements th,.measurements td{padding:8px 4px}
+  .measurements th,.measurements td:first-child{font-size:12px}
+  .measurements th:first-child,.measurements td:first-child{padding-left:1px}
+  .measurements th:last-child,.measurements td:last-child{padding-right:1px}
+  .measurements{margin-inline:-3px;width:calc(100% + 6px)}
+}
+@media(max-width:360px){
+  .measurements table{font-size:11.75px;letter-spacing:-.03em}
+  .measurements th,.measurements td{padding-inline:3px}
+  .measurements th,.measurements td:first-child{font-size:11.5px}
+  .measurements:lang(en){margin-inline:-10px;width:calc(100% + 20px)}
+}
 .further small{display:block;font:500 13px/1.4 var(--sans);margin-bottom:9px;color:var(--accent)}
 .further .back-list{flex:none;font-size:14px}
 @media(max-width:775px){
@@ -171,9 +202,10 @@ time,.number{font:400 .95em var(--mono);color:var(--sub);font-variant-numeric:ta
   .body-text figcaption{padding-inline:6px;font-size:13px}
   .equation{margin:.85em 0;gap:6px}
   .tex .katex-display{font-size:.89em}
+  .ot-3 .tex .katex-display>.katex{font-size:clamp(14.5px,3.94vw,17.75px)}
   .eqno{font-size:12px}
   .further{flex-direction:column;gap:16px}
-  .further a:first-child{font-size:20px}
+  .further a[rel]{font-size:20px}
   .body-text .bibliography{font-size:14px}
   .bibliography li{gap:4px;grid-template-columns:2em minmax(0,1fr)}
   .group li{gap:10px}
@@ -189,8 +221,8 @@ time,.number{font:400 .95em var(--mono);color:var(--sub);font-variant-numeric:ta
   .panels .panel:nth-child(2) img{margin-left:-100%}
   .panels .panel:nth-child(3) img{margin-left:-200%}
   /* The z label extends to the right of each of the two axes. */
-  #fig-6 .panels .panel:first-child img{width:188%}
-  #fig-6 .panels .panel:nth-child(2) img{width:188%;margin-left:-98%}
+  .ot-2 #fig-6 .panels .panel:first-child img{width:188%}
+  .ot-2 #fig-6 .panels .panel:nth-child(2) img{width:188%;margin-left:-98%}
 }
 @media print{
   :root{background:white;color:black}

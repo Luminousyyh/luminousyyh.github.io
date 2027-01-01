@@ -5,6 +5,7 @@ export const series = {
 };
 export const tags = {
   probability: { zh: '概率论', en: 'Probability' },
+  generative: { zh: '生成模型', en: 'Generative models' },
   optimization: { zh: '最优化', en: 'Optimization' },
   geometry: { zh: '几何', en: 'Geometry' },
   computation: { zh: '数值计算', en: 'Numerical methods' }
@@ -36,6 +37,20 @@ export const posts = [
     abstract: {
       zh: '球面上每一处都离甲更近，乙却要负责一半的面积。该把哪一半分给乙？从一条球带和一个半球的差别，推到半离散最优传输，再到 128 维空间里检验分区的质量。',
       en: 'Two points must each supply half of a sphere. Every spot is closer to the first. Which half should the other one get? A belt and a hemisphere lead us to semi-discrete transport and a test of mass balance in 128 dimensions.'
+    }
+  },
+  {
+    id: 3, slug: 'ot-3', series: 'ot', part: { zh: '三', en: 'III' },
+    anchors: ['one-step','energy','continuity','no-crossing','flow-matching','conditional-mean','marginals','gaussian','acceleration','costs','rotation','reflow'],
+    date: '2027-01-01', tags: ['probability','generative','optimization'], figures: 9,
+    panels: {1:2,2:3,3:2,4:2,5:3,6:2,8:3,9:3},
+    title: {
+      zh: '每对样本都走直线，Flow Matching 为什么会拐弯？',
+      en: 'If Every Pair Moves in a Straight Line, Why Can the Learned Flow Bend?'
+    },
+    abstract: {
+      zh: '把一团高斯噪声拉宽一倍、压矮一半。训练时每一粒沙子都匀速直走，照学到的第一支箭头走满一秒，怎么全到了原点？从一粒沙子的半程位置算起，看看动态最优传输和流匹配究竟差在哪里。',
+      en: 'Take a Gaussian cloud, double its width and halve its height. Every training pair moves at constant velocity. Why does one full step along the learned arrow send the entire cloud to the origin? A single grain at half time tells us how flow matching and dynamic optimal transport can part ways.'
     }
   }
 ];
