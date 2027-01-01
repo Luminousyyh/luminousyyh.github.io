@@ -1,6 +1,6 @@
 # Yuhao Yao · Personal site
 
-[**luminousyyh.github.io ↗**](https://luminousyyh.github.io/) · [Research](https://luminousyyh.github.io/#research) · [Projects](https://luminousyyh.github.io/#projects) · [Notes](https://luminousyyh.github.io/#notes)
+[**luminousyyh.github.io ↗**](https://luminousyyh.github.io/) · [Research](https://luminousyyh.github.io/#research) · [Projects](https://luminousyyh.github.io/#projects) · [Blog](https://luminousyyh.github.io/blog/en/) · [Notes](https://luminousyyh.github.io/#notes)
 
 I’m Yuhao Yao, a student at Zhejiang University. I study 3D vision, recursive reasoning, collaborative agents and additive number theory.
 
@@ -45,6 +45,12 @@ Run `python tools/prime_counts.py` to regenerate [the finite example](prime-coun
 - Each [project preview](https://luminousyyh.github.io/#projects) can be paused independently. CoRe samples the recorded training updates. SentiFox animates the 60 invitations and 48 accepted reviews in [run 675ad971527d](https://github.com/Luminousyyh/Sentifox/blob/2e422abe/latest.json). The wb-exec patch is illustrative. Prime Triples reuses the paper’s geometry.
 - The research headings use original hand lettering. When served over HTTP, the headings retrace their strokes at the edge of the viewport and stay complete in the reading area, on hover and on focus. The static images include full alt text. The PDFs retain conventional typography.
 - [Notes](https://luminousyyh.github.io/#notes) lets each visitor write, edit, tag and move notes in their own browser. Drag the tape or use arrow keys. Arrange preserves the contents. Undo restores the last deletion before reload. Export a JSON backup to move notes to another device. Import adds new entries without overwriting the board. Clearing site data removes local notes. No server receives note content. There is no analytics service or model API.
+
+### Technical blog
+
+[中文随笔](https://luminousyyh.github.io/blog/) · [Essays in English](https://luminousyyh.github.io/blog/en/)
+
+Both editions are static HTML with local equation fonts. The [article sources and build instructions](tools/blog/README.md) cover the series, archive, topics, references and matching section links between languages.
 
 ### Editing
 

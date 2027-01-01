@@ -1,0 +1,35 @@
+#blog .blog-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 22%;
+  gap: 4%;
+  align-items: center;
+  padding: 6px 0 24px;
+}
+#blog .blog-item + .blog-item { border-top:1px solid var(--rule); padding-top:24px }
+#blog img { display:block; width:100%; height:auto }
+#blog h3 { line-height:1.24; font-size:clamp(24px,2.15vw,31px); text-wrap:balance; margin:9px 0 }
+:lang(zh-CN) #blog h3 { font-size:clamp(21px,1.92vw,26px); letter-spacing:normal; line-height:1.47 }
+#blog h3 a:hover { color:var(--accent) }
+.winter #blog img { background:#fcfbf7; border-radius:5px }
+@media (min-width:741px) and (max-width:1030px) {
+  .navrow { gap:9px }
+  .navrow nav { gap:3px }
+  .navrow nav a { padding-inline:8px }
+  .navrow .tools { gap:9px; padding-left:8px }
+}
+@media (min-width:741px) and (max-width:810px) {
+  .navrow .theme span { display:none }
+  .navrow nav a { padding-inline:6px }
+}
+@media(max-width:740px) {
+  .navrow nav { gap:2px; padding-inline:4px }
+  .navrow nav a { padding-inline:6px }
+}
+@media(max-width:510px) {
+  #blog .blog-item { display:block }
+  #blog .blog-item img { display:none }
+}
+@media(max-width:365px) {
+  .navrow nav {font-size:12px}
+  .navrow nav a {padding-inline:4px}
+}

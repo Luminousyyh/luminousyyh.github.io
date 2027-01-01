@@ -22,7 +22,8 @@
 <script defer src="core-sample.js"></script>
 <script defer src="core-updates.js?v=traces2"></script>
 <script defer src="winter.js?v=hello3"></script>
-<script defer src="site.js?v=frames1"></script>
+<script defer src="site.js?v=essays1"></script>
+<link rel="stylesheet" href="essays.css">
 <script defer src="reader.js?v=tabby1"></script>
 <link rel="stylesheet" href="reader.css?v=tabby1">
 <script defer src="lettering.js?v=hello3"></script>
@@ -56,7 +57,7 @@
   <div class="wrap navrow">
     <a href="#about" class="brand"><span class="reader-mini" aria-hidden="true"></span>Yuhao Yao</a>
     <nav id="nav" aria-label="Main">
-      <a href="#about" class="current" data-zh="关于">About</a><a href="#research" data-zh="研究">Research</a><a href="#projects" data-zh="项目">Projects</a><a href="#notes" data-zh="便签">Notes</a>
+      <a href="#about" class="current" data-zh="关于">About</a><a href="#research" data-zh="研究">Research</a><a href="#projects" data-zh="项目">Projects</a><a href="#blog" data-zh="博客">Blog</a><a href="#notes" data-zh="便签">Notes</a>
     </nav>
     <div class="tools">
       <button class="theme" id="theme"><svg class="icon"><use href="#snow"/></svg><span>Winter</span></button>
@@ -369,8 +370,28 @@
       </details>
       <a class="all" href="https://github.com/Luminousyyh?tab=repositories" data-zh="查看全部 GitHub 仓库 ↗">All repositories on GitHub ↗</a>
     </section>
+    <section id="blog">
+      <h2><small>03.</small><span data-zh="技术博客">Technical blog</span></h2>
+      <article class="blog-item">
+        <div>
+          <div class="paper-meta" data-zh="最优传输（一）　/　2027.01.01">Optimal Transport I　/　2027.01.01</div>
+          <h3><a href="blog/en/ot-1/" data-blog="ot-1/" data-zh="距离平方之后，最近的点没变，最优匹配怎么就变了？">Why Does Squaring the Distance Change the Optimal Matching?</a></h3>
+          <p data-zh="从山顶的一堆沙子算起，看看最优配对如何翻转，以及怎样用一张价目表证明没有更省的方案。">When does moving a pile of sand away from its destination save money? A triangle and a price list give a proof.</p>
+        </div>
+        <img alt="" src="blog/fig/cover-1.svg" width="216" height="160" loading="lazy">
+      </article>
+      <article class="blog-item">
+        <div>
+          <div class="paper-meta" data-zh="最优传输（二）　/　2027.01.01">Optimal Transport II　/　2027.01.01</div>
+          <h3><a href="blog/en/ot-2/" data-blog="ot-2/" data-zh="有限个点，如何均匀地铺满一个超球面？">How Can a Finite Set of Points Cover a Hypersphere Uniformly?</a></h3>
+          <p data-zh="为什么同样的两堆沙子，有时分得南北半球，有时分得球带与两顶球冠？从半离散对偶推到 128 维的数值检验。">A belt or a hemisphere? Two points lead to semi-discrete transport and a numerical check in 128 dimensions.</p>
+        </div>
+        <img alt="" src="blog/fig/cover-2.svg" width="216" height="160" loading="lazy">
+      </article>
+      <a class="all" href="blog/en/" data-blog="" data-zh="阅读全部文章 →">All essays →</a>
+    </section>
     <section id="notes">
-      <h2><small>03.</small><span data-zh="便签">Notes</span></h2>
+      <h2><small>04.</small><span data-zh="便签">Notes</span></h2>
       <div class="notes-guide">
         <button type="button" id="new-note" data-zh="＋ 新建便签">＋ New note</button>
         <button type="button" id="reset" data-zh="整理位置">Arrange</button>

@@ -490,6 +490,7 @@ function display(animate){
  $('#copyEmail').setAttribute('aria-label',lang('Copy email address','复制邮箱'));
  $('#menu').setAttribute('aria-label',lang('Menu','菜单'));
  for(const [el,en] of translations)el.innerHTML=zh?el.dataset.zh:en;
+ for(const link of $$('a[data-blog]'))link.href=(zh?'blog/':'blog/en/')+link.dataset.blog;
  $('#lang').setAttribute('aria-label',lang('切换到中文','Switch to English'));
  renderProjects();renderDirectory();
  setSeason();buildRuns(animate);scrollSection()

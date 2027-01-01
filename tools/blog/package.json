@@ -1,0 +1,13 @@
+{
+  "name": "yuhao-blog",
+  "private": true,
+  "type": "module",
+  "description": "Build bilingual static essays with locally typeset mathematics.",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "katex": "0.19.8",
+    "markdown-it": "15.3.0"
+  }
+}
